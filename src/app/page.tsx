@@ -1,0 +1,73 @@
+import Link from "next/link";
+import Mascot from "@/components/Mascot";
+
+const tools = [
+  {
+    tag: "Coming soon",
+    title: "Start your trucking company",
+    body: "A step-by-step checklist. One step per page, in the right order. Each step links to the official page where you actually file.",
+  },
+  {
+    tag: "Coming soon",
+    title: "Deadline tracker",
+    body: "Enter your details and get your own calendar of the dates that matter. Green means on track. Amber means soon. Red means go now.",
+  },
+  {
+    tag: "Coming soon",
+    title: "DOT / MC lookup",
+    body: "Check what public records show for a carrier. Handy before you book a load or sign with a broker.",
+  },
+];
+
+export default function Home() {
+  return (
+    <>
+      <section className="hero">
+        <div className="container">
+          <div>
+            <h1>Starting a trucking company? Grab a coffee. We&apos;ve got the radio.</h1>
+            <p className="hero-lede">
+              Truckling is a free, friendly guide for small U.S. trucking companies. Plain English. Short steps.
+              No sales pitch. Just a calm dispatcher in your corner.
+            </p>
+            <div className="hero-actions">
+              <Link href="/about" className="btn">Why I built this</Link>
+              <Link href="/disclaimer" className="btn btn-ghost">What we are (and aren&apos;t)</Link>
+            </div>
+          </div>
+          <div className="hero-art">
+            <Mascot size={220} />
+            <p className="speech">&ldquo;Breathe. One step at a time. I&apos;ll tell you what&apos;s next.&rdquo;</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <h2>What&apos;s on the board</h2>
+          <div className="cards">
+            {tools.map((t) => (
+              <div className="card" key={t.title}>
+                <span className="tag">{t.tag}</span>
+                <h3>{t.title}</h3>
+                <p>{t.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section" style={{ paddingTop: 0 }}>
+        <div className="container"><div className="prose">
+          <h2>The ground rules</h2>
+          <ul>
+            <li><strong>Free.</strong> No fees. Ever.</li>
+            <li><strong>Independent.</strong> We&apos;re not the government. You file directly with the agencies.</li>
+            <li><strong>Private.</strong> We never ask for your SSN, USDOT PIN or passwords.</li>
+            <li><strong>Honest.</strong> Every rule links back to the official source, so you can check us.</li>
+          </ul>
+        </div></div>
+      </section>
+    </>
+  );
+}

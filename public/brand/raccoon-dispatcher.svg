@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Raccoon dispatcher wearing a headset">
+  <!-- TEMPORARY placeholder mascot. Replace this file with the final artwork. -->
+  <!-- ears -->
+  <path d="M42 70 L52 22 L86 52 Z" fill="#6B7076"/>
+  <path d="M158 70 L148 22 L114 52 Z" fill="#6B7076"/>
+  <path d="M52 60 L56 36 L74 52 Z" fill="#F4E4C9"/>
+  <path d="M148 60 L144 36 L126 52 Z" fill="#F4E4C9"/>
+  <!-- head -->
+  <ellipse cx="100" cy="108" rx="66" ry="58" fill="#8A9096"/>
+  <!-- muzzle / cheeks -->
+  <path d="M40 118 Q100 186 160 118 Q150 160 100 168 Q50 160 40 118 Z" fill="#F4E4C9"/>
+  <!-- mask -->
+  <path d="M36 98 Q60 76 92 96 Q100 102 108 96 Q140 76 164 98 Q160 124 128 122 Q112 120 100 110 Q88 120 72 122 Q40 124 36 98 Z" fill="#22262A"/>
+  <!-- forehead stripe -->
+  <path d="M92 58 Q100 50 108 58 L104 92 Q100 96 96 92 Z" fill="#22262A" opacity=".85"/>
+  <!-- eyes -->
+  <circle cx="72" cy="102" r="9" fill="#fff"/>
+  <circle cx="128" cy="102" r="9" fill="#fff"/>
+  <circle cx="74" cy="103" r="4.5" fill="#22262A"/>
+  <circle cx="130" cy="103" r="4.5" fill="#22262A"/>
+  <!-- nose + smile -->
+  <ellipse cx="100" cy="130" rx="9" ry="6" fill="#22262A"/>
+  <path d="M88 142 Q100 152 112 142" stroke="#22262A" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  <!-- headset band -->
+  <path d="M34 104 Q30 34 100 32 Q170 34 166 104" stroke="#0F5E63" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <!-- ear cups -->
+  <rect x="22" y="92" width="22" height="34" rx="9" fill="#0F5E63"/>
+  <rect x="156" y="92" width="22" height="34" rx="9" fill="#0F5E63"/>
+  <!-- mic boom -->
+  <path d="M34 124 Q40 156 80 152" stroke="#0F5E63" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <circle cx="84" cy="151" r="7" fill="#E8692C"/>
+</svg>
