@@ -11,11 +11,15 @@ export const site = {
   copyrightYear: "2026",
   // TODO(Sam): set up this inbox, or give me the address you want shown.
   contactEmail: "hello@trucklinghq.com",
-  // Mascot artwork. To swap in the final art, drop the new file into /public/brand/
-  // and change this path. Any .svg, .png or .webp works.
-  mascot: {
-    src: "/brand/raccoon-dispatcher.svg",
-    alt: "Truckling's raccoon dispatcher wearing a headset",
+  // Mascot artwork lives in /public/brand/. To swap a pose, replace the file (or change its src/size here).
+  // The poses were cut from art/mascot-sheet.webp with scripts/split-mascots.mjs.
+  mascots: {
+    badge: { src: "/brand/raccoon-badge.png", w: 477, h: 456, alt: "Truckling's raccoon dispatcher in a headset" },
+    badgeTruck: { src: "/brand/raccoon-badge-truck.png", w: 481, h: 464, alt: "Truckling's raccoon dispatcher with a semi truck behind him" },
+    sunglasses: { src: "/brand/raccoon-sunglasses.png", w: 494, h: 489, alt: "The raccoon dispatcher in sunglasses with arms crossed" },
+    wink: { src: "/brand/raccoon-wink.png", w: 417, h: 488, alt: "The raccoon dispatcher winking with a thumbs-up" },
+    laptop: { src: "/brand/raccoon-laptop.png", w: 498, h: 452, alt: "The raccoon dispatcher working on a laptop" },
+    thumbsUp: { src: "/brand/raccoon-thumbs-up.png", w: 474, h: 465, alt: "The raccoon dispatcher giving a thumbs-up" },
   },
   independenceNotice:
     "Independent guide. Not affiliated with FMCSA, USDOT or any government agency. File directly at motus.dot.gov.",

@@ -9,9 +9,10 @@ const tools: { tag: string; title: string; body: string; href?: string }[] = [
     href: "/start",
   },
   {
-    tag: "Coming soon",
+    tag: "Ready",
     title: "Deadline tracker",
     body: "Enter your details and get your own calendar of the dates that matter. Green means on track. Amber means soon. Red means go now.",
+    href: "/tracker",
   },
   {
     tag: "Coming soon",
@@ -37,7 +38,7 @@ export default function Home() {
             </div>
           </div>
           <div className="hero-art">
-            <Mascot size={220} />
+            <Mascot pose="badgeTruck" size={280} />
             <p className="speech">&ldquo;Breathe. One step at a time. I&apos;ll tell you what&apos;s next.&rdquo;</p>
           </div>
         </div>

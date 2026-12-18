@@ -80,6 +80,13 @@ If a fact isn't here, it isn't on the site.
 - Suspension for 5,000 miles or less (7,500 agricultural).
 - Stamped Schedule 1 is proof of payment for state registration.
 
+### Drug & Alcohol Clearinghouse (clearinghouse.fmcsa.dot.gov/FAQ/Topics/queries-and-consent-requests)
+- Employers query current CDL drivers at least once within a 365-day period from the last query (rolling), or another 12-month period they choose that meets 49 CFR 382.701(b).
+- A pre-employment query is required for new drivers (full query; driver gives electronic consent in the Clearinghouse).
+- Owner-operators must query themselves; they must designate a C/TPA, who may run queries for them.
+- Applies only to drivers who need a CDL/CLP and are subject to Part 382 testing.
+- Query fees apply; registration is free.
+
 ## Could NOT verify (left off the site)
 - How the biennial schedule applies to new Motus numbers with letter suffixes. FMCSA's schedule uses the digits; no official page addresses suffixes directly. The site tells users to check the due date shown in their Motus company record.
 - When FMCSA will end the temporary biennial-update suspension.

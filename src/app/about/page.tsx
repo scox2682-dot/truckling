@@ -14,7 +14,7 @@ export default function About() {
     <>
       <PageHead title="Hi, I'm Sam." intro={`I built Truckling from ${site.location}.`} />
       <div className="container page-body prose">
-        <Mascot size={110} />
+        <Mascot pose="sunglasses" size={200} />
         <p>
           Starting a trucking company should be about trucks, loads and customers. Instead, a lot of it is
           paperwork: forms, numbers, filings and deadlines, spread across a bunch of different websites.

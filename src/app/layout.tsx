@@ -15,7 +15,6 @@ export const metadata: Metadata = {
     template: "%s | Truckling",
   },
   description: site.description,
-  icons: { icon: site.mascot.src },
 };
 
 export const viewport: Viewport = {

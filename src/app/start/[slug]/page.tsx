@@ -42,7 +42,7 @@ export default async function StepPage({ params }: PageProps<"/start/[slug]">) {
           <IndependenceNotice />
 
           <div className="radio">
-            <Mascot size={56} />
+            <Mascot pose="wink" size={72} decorative />
             <p>{step.radio}</p>
           </div>
 

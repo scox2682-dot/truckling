@@ -1,17 +1,30 @@
 import Image from "next/image";
 import { site } from "@/lib/site";
 
-// Every mascot on the site goes through this component, so swapping the art
-// only means changing site.mascot.src in src/lib/site.ts.
-export default function Mascot({ size = 120, className }: { size?: number; className?: string }) {
+export type Pose = keyof typeof site.mascots;
+
+// Every mascot on the site goes through this component. Art and sizes live in src/lib/site.ts.
+// `size` is the height in pixels; width follows the artwork's shape.
+export default function Mascot({
+  pose = "badge",
+  size = 120,
+  className,
+  decorative = false,
+}: {
+  pose?: Pose;
+  size?: number;
+  className?: string;
+  decorative?: boolean;
+}) {
+  const m = site.mascots[pose];
   return (
     <Image
-      src={site.mascot.src}
-      alt={site.mascot.alt}
-      width={size}
+      src={m.src}
+      alt={decorative ? "" : m.alt}
+      width={Math.round((m.w / m.h) * size)}
       height={size}
       className={className}
-      priority={size > 100}
+      priority={size > 150}
     />
   );
 }

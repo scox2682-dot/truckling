@@ -3,6 +3,7 @@ import Mascot from "./Mascot";
 
 const links = [
   { href: "/start", label: "Start a company" },
+  { href: "/tracker", label: "Deadlines" },
   { href: "/about", label: "About" },
 ];
 
@@ -11,7 +12,7 @@ export default function SiteHeader() {
     <header className="site-header">
       <div className="container">
         <Link href="/" className="brand" aria-label="Truckling home">
-          <Mascot size={40} />
+          <Mascot pose="badge" size={44} decorative />
           <span className="brand-name">
             Truck<span>ling</span>
           </span>
