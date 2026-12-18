@@ -1,0 +1,41 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import PageHead from "@/components/PageHead";
+import IndependenceNotice from "@/components/IndependenceNotice";
+import { steps } from "@/content/checklist";
+
+export const metadata: Metadata = {
+  title: "Start your trucking company: step-by-step checklist",
+  description:
+    "A plain-English checklist for starting a small U.S. trucking company: USDOT number, Motus account, MC authority, BOC-3, insurance, UCR, IFTA and Form 2290.",
+};
+
+export default function StartIndex() {
+  return (
+    <>
+      <PageHead
+        title="Start your trucking company"
+        intro="One step per page, in a sensible order. Each step links to the official site where you actually file."
+      />
+      <div className="container page-body">
+        <div className="prose">
+          <IndependenceNotice />
+        </div>
+        <ol className="step-list">
+          {steps.map((s, i) => (
+            <li key={s.slug}>
+              <Link href={`/start/${s.slug}`} className="step-link">
+                <span className="step-num">{i + 1}</span>
+                <span>
+                  <strong>{s.title}</strong>
+                  <span className="step-short">{s.short}</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ol>
+        <p className="fine-muted">Your situation may skip some steps. Every step says who it applies to.</p>
+      </div>
+    </>
+  );
+}

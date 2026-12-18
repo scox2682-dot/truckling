@@ -1,11 +1,12 @@
 import Link from "next/link";
 import Mascot from "@/components/Mascot";
 
-const tools = [
+const tools: { tag: string; title: string; body: string; href?: string }[] = [
   {
-    tag: "Coming soon",
+    tag: "Ready",
     title: "Start your trucking company",
     body: "A step-by-step checklist. One step per page, in the right order. Each step links to the official page where you actually file.",
+    href: "/start",
   },
   {
     tag: "Coming soon",
@@ -31,8 +32,8 @@ export default function Home() {
               No sales pitch. Just a calm dispatcher in your corner.
             </p>
             <div className="hero-actions">
-              <Link href="/about" className="btn">Why I built this</Link>
-              <Link href="/disclaimer" className="btn btn-ghost">What we are (and aren&apos;t)</Link>
+              <Link href="/start" className="btn">Start the checklist</Link>
+              <Link href="/about" className="btn btn-ghost">Why I built this</Link>
             </div>
           </div>
           <div className="hero-art">
@@ -49,7 +50,7 @@ export default function Home() {
             {tools.map((t) => (
               <div className="card" key={t.title}>
                 <span className="tag">{t.tag}</span>
-                <h3>{t.title}</h3>
+                <h3>{t.href ? <Link href={t.href}>{t.title}</Link> : t.title}</h3>
                 <p>{t.body}</p>
               </div>
             ))}

@@ -2,7 +2,7 @@ import Link from "next/link";
 import Mascot from "./Mascot";
 
 const links = [
-  { href: "/", label: "Home" },
+  { href: "/start", label: "Start a company" },
   { href: "/about", label: "About" },
 ];
 

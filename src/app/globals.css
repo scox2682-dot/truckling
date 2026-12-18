@@ -97,6 +97,27 @@ img { max-width: 100%; height: auto; }
 .page-body > .prose, .page-body.prose > * { max-width: 720px; }
 .page-body.prose { max-width: var(--max); }
 
+/* Checklist */
+.step-list { list-style: none; padding: 0; margin: 24px 0; display: grid; gap: 10px; max-width: 760px; }
+.step-link { display: flex; gap: 14px; align-items: flex-start; background: var(--white); padding: 16px 18px; border-radius: var(--radius); box-shadow: var(--shadow); text-decoration: none; color: var(--charcoal); border-left: 4px solid var(--teal); }
+.step-link:hover { border-left-color: var(--orange); color: var(--charcoal); }
+.step-link strong { color: var(--teal); font-family: var(--font-nunito), sans-serif; font-size: 1.1rem; display: block; }
+.step-short { display: block; color: var(--muted); font-size: 0.95rem; }
+.step-num { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--orange); color: var(--white); font-weight: 800; display: grid; place-items: center; font-family: var(--font-nunito), sans-serif; }
+.eyebrow { font-size: 0.9rem; font-weight: 600; margin-bottom: 6px; }
+.verified { display: inline-block; background: var(--white); color: var(--teal) !important; font-size: 0.85rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; margin: 4px 0 0; }
+.radio { display: flex; gap: 12px; align-items: center; background: var(--sand); border-radius: var(--radius); padding: 12px 16px; margin: 20px 0 8px; }
+.radio p { margin: 0; font-style: italic; }
+.table-wrap { overflow-x: auto; margin-bottom: 1em; }
+table { border-collapse: collapse; width: 100%; background: var(--white); border-radius: 10px; overflow: hidden; font-size: 0.95rem; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #EADBC2; }
+th { background: var(--teal); color: var(--white); font-weight: 700; }
+.action { margin: 28px 0; }
+.sources { border-top: 2px dashed #E2CFAE; margin-top: 32px; padding-top: 8px; }
+.sources h2 { font-size: 1.2rem; }
+.fine-muted { color: var(--muted); font-size: 0.88rem; }
+.step-nav { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 32px; font-weight: 600; }
+
 /* Footer */
 .site-footer { background: var(--teal-dark); color: #E7EFEF; padding: 32px 0; font-size: 0.92rem; }
 .site-footer a { color: #fff; }

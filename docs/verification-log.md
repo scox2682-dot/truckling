@@ -1,0 +1,89 @@
+# Verification log
+
+Every fact on the checklist pages was checked against an official page on the date shown.
+If a fact isn't here, it isn't on the site.
+
+## Checked December 18, 2026
+
+### Motus (fmcsa.dot.gov)
+| Fact | Source |
+|---|---|
+| FMCSA Portal registration options closed Thursday, May 14, 2026 at 8:00 PM ET | fmcsa.dot.gov/registration/ask-fmcsa (topic: Motus), "Will the current FMCSA Portal go away?" |
+| Starting May 19, 2026, all customers (new and existing registrants) can create Motus profiles | same FAQ, "When can I create my user profile and company account?" |
+| FMCSA describes Motus as "launched on May 19" | fmcsa.dot.gov/registration/temporary-suspension-usdot-inactivation-motus |
+| Login.gov account required; no USDOT PIN needed | Motus FAQs "Will I need a Login.gov account…", "Will I need a USDOT PIN…" |
+| Identity verification (IDEMIA) required for new registrations | fmcsa.dot.gov/registration/registration-alerts |
+| FMCSA takes only debit/credit card payments since Sept 30, 2025 | registration-alerts |
+| No charge to get a USDOT number | ask-fmcsa "Who needs to get a USDOT number?" (updated Dec 15, 2026) |
+| Help line 1-800-832-5660 | registration-alerts, ask-fmcsa |
+| Biennial update enforcement and inactivation temporarily suspended for updates due on/after June 1, 2026 | temporary-suspension-usdot-inactivation-motus (updated Sept 10, 2026) |
+
+### USDOT number (fmcsa.dot.gov/registration/do-i-need-usdot-number, updated Sept 3, 2025)
+- Interstate + (GVWR/GCWR/GVW/GCW 10,001 lb or more; or >8 passengers incl. driver for compensation; or >15 passengers; or hazmat requiring a safety permit).
+- Intrastate hazmat carriers needing a safety permit also need one.
+- List of states requiring USDOT numbers for intrastate carriers (Arizona is on it).
+
+### Operating authority (ask-fmcsa, Operating Authority topic)
+- Needed for for-hire interstate carriers (in addition to USDOT number).
+- New applicants register in Motus; get USDOT + MC/MX/FF number. Requires a credit card.
+- $300 per authority type, non-refundable. $14 name change, $80 reinstatement.
+- "Typically granted within 25 business days"; vetting can extend it (status shows "Suspended").
+- Brokers: $75,000 BMC-84/BMC-85; about 4–6 weeks.
+- Authority is active once shown in FMCSA's L&I system; no paper copy needed in the truck (registration-alerts).
+
+### BOC-3
+- Process agent = someone who can receive court papers for you (fmcsa.dot.gov/registration/process-agents).
+- For-hire carriers must designate; brokers may designate themselves in states where they write contracts.
+- Blanket companies file BOC-3 electronically for all states (ask-fmcsa "What is a supporting company?").
+- Must stay on file after authority granted to avoid revocation (insurance-filing-requirements).
+- Motus "Pending – Process Agent (Form BOC-3) Filings" status (Motus Changes fact sheet, May 2026).
+
+### Insurance (fmcsa.dot.gov/registration/insurance-filing-requirements)
+- Insurer files the form for you (BMC-91, BMC-91X or BMC-82).
+- Property, non-hazmat: $300,000 under 10,001 lb GVWR; $750,000 at 10,001 lb+. Hazmat (certain): $1,000,000. Explosives etc.: $5,000,000. HHG: $750,000 + $5,000 cargo.
+- 20 days from FMCSA Register publication, then a 60-day warning before dismissal.
+- Business name and address must match exactly across filings.
+
+### USDOT suffixes (FMCSA "Changes to FMCSA Registrations in Motus" fact sheet PDF, May 2026)
+- B Broker, C Property Carrier, E Enterprise, F Freight Forwarder, H Household Goods, N Non-North America Domiciled, P Passenger, R Intrastate Carrier, V Private Carrier, X MX Long-Haul, Z MX Commercial Zone.
+- Only companies registering for the first time in Motus see them. Existing numbers don't change.
+- Not a vehicle marking requirement.
+- Cargo Tank, Intermodal Equipment Provider and Hazmat entities don't have their own suffixes.
+- New USDOT and docket numbers are randomized; one docket number per new authority.
+
+### Biennial update (fmcsa.dot.gov/faq/how-do-you-complete-biennial-update; /faq/when-am-i-required-file-biennial-update)
+- Every 24 months, by the last day of the month. Last digit 1–9 = Jan–Sept, 0 = Oct.
+- Next-to-last digit odd = odd years; even = even years.
+- Required even with no changes. Update within 12 months before due date counts.
+- Penalties up to $1,000/day, max $10,000; deactivation.
+- Motus company record shows the biennial due date.
+
+### UCR (plan.ucr.gov/fee-brackets, /do-i-need-to-register; ucr.gov)
+- Annual, with your base state, before January 1 of the registration year.
+- 2027 portal opened October 1, 2026. 2027 fees: 0–2 vehicles $55; 3–5 $167; 6–20 $333; 21–100 $1,163; 101–1,000 $5,548; 1,001+ $54,165. Brokers/leasing: $55.
+- Intrastate-only carriers and private passenger carriers don't register.
+- UCR asks carriers to declare all interstate CMVs because MCS-150 biennial updates are suspended (ucr.gov homepage).
+
+### IFTA (iftach.org/Carriers)
+- Qualified motor vehicle definition (2 axles + >26,000 lb; 3+ axles; or combination >26,000 lb).
+- Applies when a qualified vehicle runs in 2+ member jurisdictions. Apply through your base jurisdiction.
+- Two decals per qualified vehicle; carry a copy of the license.
+- Quarterly due dates: Apr 30, Jul 31, Oct 31, Jan 31. File even if you didn't operate. Weekend/holiday = next business day.
+- Keep records at least 4 years.
+
+### Form 2290 (irs.gov/trucker, /e-file-providers/e-file-form-2290, /instructions/i2290 rev. 07/2026)
+- Taxable gross weight 55,000 lb or more.
+- Tax period July 1–June 30 (current: July 1, 2026–June 30, 2027).
+- First used in July: file July 1–Aug 31. Otherwise by last day of the month after first use.
+- EIN required; can't use SSN; allow about 4 weeks for a new EIN.
+- E-file required for 25+ taxed vehicles; can't e-file on IRS.gov (use an approved provider).
+- Suspension for 5,000 miles or less (7,500 agricultural).
+- Stamped Schedule 1 is proof of payment for state registration.
+
+## Could NOT verify (left off the site)
+- How the biennial schedule applies to new Motus numbers with letter suffixes. FMCSA's schedule uses the digits; no official page addresses suffixes directly. The site tells users to check the due date shown in their Motus company record.
+- When FMCSA will end the temporary biennial-update suspension.
+- Click-by-click Motus screens (requires a login).
+- Exact IFTA license/decal fees (set by each state).
+- Form 2290 tax amounts by weight (we link to the IRS instead).
+- Whether FMCSA's process-agent page wording about "when all URS provisions are implemented" still applies under Motus.
