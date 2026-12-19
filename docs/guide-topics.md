@@ -13,51 +13,53 @@ These rules win if a task's own instructions say something different.
 5. **Use the name "Sam" only** in the guide, branch, commits and pull request. No last name, email address or other personal details.
 6. Mark the topic `drafted` on the draft's branch. It becomes `published` when the guide goes live.
 
-## Getting started
+## Write these next, in this order
 
-| Topic | Status |
-|---|---|
-| Do I need a USDOT number? | published |
-| Motus: FMCSA's new registration system, step by step | published |
-| MC authority: what it is and when you need it | todo |
-| BOC-3 explained | todo |
-| What your USDOT number suffix means | todo |
-| Box truck vs. semi: which rules apply to you | todo |
-| Hotshot trucking: the registration basics | todo |
-| How much does it cost to start a trucking company? | todo |
+The order comes from a check of what people search for (Google Trends and Google's search suggestions, December 19, 2026). Work from the top. Answer the questions in the last column, because those are close to what people type.
 
-## Deadlines
+| # | Topic | Status | Questions to answer |
+|---|---|---|---|
+| 1 | MC number vs. DOT number: which do you need? | todo | What is an MC number? Do I need both? What does each cost? How do I apply? (Covers MC authority too) |
+| 2 | Who needs a DOT medical card? | todo | Do non-CDL drivers need one? What does the physical cover? How long does it last? |
+| 3 | Starting a box truck business: what you need | todo | Do I need a DOT number for a box truck? A CDL? What insurance and inspections? |
+| 4 | Drug and Alcohol Clearinghouse for owner-operators | todo | How do I register? What is a query? Do I have to check myself? What is a C/TPA? |
+| 5 | Hotshot trucking: what you need | todo | Can I do it without a CDL? Do I need a DOT number and authority? What insurance? |
+| 6 | BOC-3: what it is and what it costs | todo | What does it mean? Who files it? How do I pick a process agent? |
+| 7 | Is this broker legit? How to check before you book | todo | How do I look up an MC number? What is double brokering? What are the warning signs? (Link to /lookup) |
+| 8 | CSA scores explained | todo | What do they mean? How do I look mine up? Do drivers have one? |
+| 9 | Detention pay: how it works | todo | What is it? Is there a law? How do I get paid? |
+| 10 | Hours of service and the short-haul exception | todo | What are the rules? Who can skip a logbook or ELD? |
+| 11 | Personal conveyance: what counts | todo | What are the rules? Is there a mileage limit? What are some examples? |
+| 12 | Form 2290 (heavy vehicle use tax) explained | todo | Who files? When is it due? What is Schedule 1? Searches peak in July and August, so publish by June. |
+
+## After those
+
+| Topic | Status | Questions to answer |
+|---|---|---|
+| DOT number inactive or authority revoked: what to do | todo | Why did it happen? How do I get it back? |
+| Insurance filings: what FMCSA needs to see | todo | How much do I need? Who files it? |
+| How much does it cost to start a trucking company? | todo | With one truck? Which costs come first? |
+| New entrant safety audit checklist | todo | What will they ask for? How do I upload it? |
+| Apportioned plates (IRP) explained | todo | Who needs them? What do they cost? How do I apply? |
+
+## Published
 
 | Topic | Status |
 |---|---|
 | When is my MCS-150 due? | published |
+| Do I need a USDOT number? | published |
+| Is this FMCSA email a scam? | published |
 | UCR explained: who needs it and what it costs | published |
 | IFTA for first-timers | published |
-| Form 2290 (heavy vehicle use tax) explained | todo |
-| Drug and Alcohol Clearinghouse: queries owners need to run | todo |
-| Your first-year compliance calendar | todo |
-
-## Scams and safety
-
-| Topic | Status |
-|---|---|
-| Is this FMCSA email a scam? | published |
-| Fake registration sites and how to spot them | todo |
-| Double brokering: what it is and how to protect yourself | todo |
-| How to check a broker or carrier before you book | todo |
-
-## Running the business
-
-| Topic | Status |
-|---|---|
-| What is a new entrant safety audit? | todo |
-| What are CSA scores and BASICs? | todo |
-| Insurance filings: what FMCSA needs to see | todo |
-| What to do if your authority gets revoked or deactivated | todo |
-
-## Truck health
-
-| Topic | Status |
-|---|---|
+| Motus: FMCSA's new registration system, step by step | published |
 | Heavy-duty turbo warning signs | published |
-| Rebuild vs. replace: what a turbo really costs | todo |
+
+## Not planned
+
+Few people search for these, or the site already covers them. Don't draft them.
+
+- What your USDOT number suffix means (covered in the checklist)
+- Double brokering on its own (part of topic 7)
+- Fake registration sites on their own (belongs in the scam email guide)
+- Your first-year compliance calendar (the deadline tracker does this)
+- Rebuild vs. replace: what a turbo really costs
