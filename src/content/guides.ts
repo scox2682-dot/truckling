@@ -462,7 +462,7 @@ export const guides: Guide[] = [
       },
       {
         heading: "Good to know",
-        paragraphs: ["Truckling's founder also owns a turbo parts business. Nothing is for sale on this page."],
+        paragraphs: ["Truckling's founder is also starting a turbo parts business. Nothing is for sale on this page."],
       },
     ],
     related: [
