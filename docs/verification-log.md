@@ -3,6 +3,20 @@
 Every fact on the checklist pages was checked against an official page on the date shown.
 If a fact isn't here, it isn't on the site.
 
+## Checked December 19, 2026
+
+### Guide: Do I need a USDOT number?
+Pages were read through a fetching tool that served saved copies taken between November 10 and December 18, 2026.
+Re-checked against the live pages on December 19, 2026. fmcsa.dot.gov's copy of 390.21 now gives "page not found," so marking was checked on https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-390/subpart-B/section-390.21 (current to December 17, 2026).
+- Four tests (10,001 lb weight rating or actual weight, whichever is greater; more than 8 passengers for compensation; more than 15 passengers; hazmat needing a safety permit, including intrastate), the three-part definition of interstate commerce, the list of 38 states plus Puerto Rico that require USDOT numbers for intrastate carriers (Arizona is on it), "unique identifier" for audits, compliance reviews, crash investigations and inspections, and the "Find Out Now" tool: fmcsa.dot.gov/registration/do-i-need-usdot-number (updated September 3, 2025).
+- No charge for a USDOT number: AskFMCSA "Who needs to get a USDOT number?" (updated December 15, 2026). AskFMCSA's short list says "over 10,000 lbs." and "9 to 15 passengers"; the guide follows the main page's wording.
+- Updated MCS-150 within 30 days of a change: AskFMCSA, legal name / form of business answer (updated December 11, 2026).
+- Private carriers need a USDOT number but not an MC number: fmcsa.dot.gov/faq/what-private-motor-carrier (updated May 26, 2023).
+- Can't run for hire without active operating authority; $300 for each authority: AskFMCSA page 5 (updated May 26, 2023).
+- Marking: legal name or single trade name from the MCS-150, number preceded by "USDOT," both sides of the power unit, sharply contrasting letters, readable at 50 feet in daylight while stationary, painted or removable: 49 CFR 390.21 on fmcsa.dot.gov. City and state not required: FMCSA "Highlights of the CMV Marking Final Rule" (updated March 10, 2014).
+- Apply in Motus; the old URS is permanently offline for new applications after May 14, 2026: AskFMCSA page 2 (updated May 21, 2026) and Registration Modernization FAQs.
+- The update every two years is only linked to the MCS-150 guide; its rules were checked December 18, 2026 (above).
+
 ## Checked December 18, 2026
 
 ### Motus (fmcsa.dot.gov)
@@ -140,6 +154,7 @@ If a fact isn't here, it isn't on the site.
 - "What to tell your mechanic" is general advice, not a sourced claim.
 
 ## Could NOT verify (left off the site)
+- USDOT number guide: any penalty for running without a USDOT number (no FMCSA page we opened states one); FMCSA's USDOT Wizard page itself (not opened, only the "Find Out Now" button that links to it).
 - UCR: fines for not registering (set by each state); whether the pending court challenge to the 2027 fees will change anything. The UCR Plan home page still listed the 2026 amounts in its 2027 fee box on December 18, 2026. The guide follows the fee page and the Federal Register.
 - IFTA: fees in states other than Arizona, and interest rates.
 - Motus: how long the ID check or an application takes, and current contact center hours (FMCSA pages disagree). The screens themselves need a login, so the steps come from FMCSA's job aids.

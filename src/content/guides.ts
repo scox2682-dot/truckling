@@ -67,6 +67,90 @@ export const guides: Guide[] = [
     lastVerified: VERIFIED,
   },
   {
+    slug: "usdot-number",
+    title: "Do I need a USDOT number?",
+    short: "Most trucks over 10,000 pounds that work across state lines do. Here's how to tell, and what it costs.",
+    radio: "Before we talk paperwork, tell me two things: how heavy is the rig, and where's the freight going?",
+    sections: [
+      {
+        heading: "The short answer",
+        paragraphs: [
+          "You need a USDOT number if your company does interstate business and runs a vehicle that meets any one of the tests below. Hauling certain hazardous materials counts even if you never leave your state.",
+          "Getting one is free. FMCSA says there's no charge for a USDOT number, so don't pay anyone who tells you otherwise.",
+        ],
+      },
+      {
+        heading: "The four tests",
+        bullets: [
+          "Weight: 10,001 pounds or more. FMCSA looks at the weight rating or the actual weight, of the truck alone or truck and trailer together, whichever is higher.",
+          "Passengers for pay: designed or used to carry more than 8 people, including the driver, for compensation.",
+          "Bigger passenger vehicles: designed or used to carry more than 15 people, including the driver.",
+          "Hazardous materials: carrying the types and amounts that need a federal hazmat safety permit. This one applies inside one state too.",
+        ],
+      },
+      {
+        heading: "What counts as interstate",
+        paragraphs: [
+          "It's wider than you might think. FMCSA counts a trip as interstate if it goes:",
+        ],
+        bullets: [
+          "From your state to another state or country.",
+          "Between two places in your state, but passing through another state or country on the way.",
+          "Between two places in your state, when the load's trip started or ends outside your state or the U.S.",
+        ],
+      },
+      {
+        heading: "Staying in one state?",
+        paragraphs: [
+          "You may still need one. FMCSA lists 38 states plus Puerto Rico that require a USDOT number for in-state commercial vehicles. Arizona, Texas, California, Florida and New York are all on the list. FMCSA's page has the full list. Check with your state's agency for its own rules.",
+        ],
+      },
+      {
+        heading: "Hauling your own goods?",
+        paragraphs: [
+          "A business that hauls its own goods, not other people's freight, is a private carrier. FMCSA says private carriers still need a USDOT number. They don't need operating authority (an MC number).",
+          "Hauling other people's freight for pay is different. Your USDOT number alone isn't enough. FMCSA says you can't run for hire until you also have active operating authority, which costs $300 for each type.",
+        ],
+      },
+      {
+        heading: "Why it matters",
+        paragraphs: [
+          "Your USDOT number is how FMCSA keeps track of your company's safety record: inspections, audits, crash reports and reviews all land under it.",
+        ],
+      },
+      {
+        heading: "Putting it on the truck",
+        paragraphs: [
+          "Once you have a number, it goes on the truck. Federal rules say each side of the power unit needs your legal name or one trade name (as it appears on your MCS-150) and your number, starting with \"USDOT.\"",
+          "The letters have to stand out sharply from the background and be readable from 50 feet in daylight while the truck is parked. Paint or a removable sign both work. You don't need your city and state.",
+        ],
+      },
+      {
+        heading: "How to get one",
+        paragraphs: [
+          "Apply in Motus at motus.dot.gov. FMCSA's older registration system is offline for new applications. Not sure what you need? FMCSA's page below has a button that helps you find out.",
+          "After you have it, keep your details current. If your company's address, phone or other details change, FMCSA wants an updated MCS-150 within 30 days. There's also a regular update every two years, which our MCS-150 guide explains.",
+        ],
+      },
+    ],
+    action: { label: "FMCSA: Do I need a USDOT number?", url: "https://www.fmcsa.dot.gov/registration/do-i-need-usdot-number" },
+    related: [
+      { label: "Checklist step: Do I need a USDOT number?", url: "/start/do-i-need-a-usdot-number" },
+      { label: "Motus, step by step", url: "/guides/motus-step-by-step" },
+      { label: "When is my MCS-150 due?", url: "/guides/mcs-150" },
+      { label: "Track your dates in the deadline tracker", url: "/tracker" },
+    ],
+    sources: [
+      { label: "FMCSA: Do I need a USDOT number?", url: "https://www.fmcsa.dot.gov/registration/do-i-need-usdot-number" },
+      { label: "FMCSA: Registration FAQs (AskFMCSA)", url: "https://www.fmcsa.dot.gov/registration/ask-fmcsa" },
+      { label: "FMCSA: What is a private motor carrier?", url: "https://www.fmcsa.dot.gov/faq/what-private-motor-carrier" },
+      { label: "eCFR: 49 CFR 390.21, marking of vehicles", url: "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-390/subpart-B/section-390.21" },
+      { label: "FMCSA: Highlights of the vehicle marking final rule", url: "https://www.fmcsa.dot.gov/regulations/highlights-commercial-motor-vehicle-marking-final-rule" },
+      { label: "FMCSA: Registration Modernization FAQs", url: "https://www.fmcsa.dot.gov/registration/modernization-faqs" },
+    ],
+    lastVerified: "December 19, 2026",
+  },
+  {
     slug: "fmcsa-scam-emails",
     title: "Is this FMCSA email a scam?",
     short: "How to spot a fake before you click.",

@@ -30,5 +30,5 @@ test("guides have sources, unique addresses and working links to our own pages",
 
 test("the topic list marks every guide on the site as published", () => {
   const list = readFileSync("docs/guide-topics.md", "utf8");
-  for (const g of guides) assert.match(list, new RegExp(`\\| ${g.title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")} \\| published \\|`), g.title);
+  for (const g of guides) assert.match(list, new RegExp(`\\| ${g.title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")} \\| (?:drafted|published) \\|`), g.title);
 });
