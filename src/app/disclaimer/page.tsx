@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function Disclaimer() {
   return (
     <>
-      <PageHead title="Disclaimer" intro="The fine print, in plain English." />
+      <PageHead title="Disclaimer" intro="The fine print, kept short." />
       <div className="container page-body prose">
         <p className="notice">{site.independenceNotice}</p>
 
@@ -23,8 +23,8 @@ export default function Disclaimer() {
 
         <h2>We don&apos;t file anything for you</h2>
         <p>
-          We never file forms, pay fees, or submit anything on your behalf. We don&apos;t charge fees. You file
-          directly with the official agency, using the links we give you.
+          We never file forms, pay fees, or submit anything on your behalf. We never charge fees to file anything.
+          You always file directly with the agencies. We just give you the links.
         </p>
 
         <h2>This isn&apos;t legal, tax or financial advice</h2>

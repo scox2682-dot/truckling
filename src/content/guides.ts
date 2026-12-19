@@ -19,6 +19,9 @@ export const guides: Step[] = [
           "The MCS-150 biennial update is due every 24 months. You file it by the last day of your month, even if nothing about your company changed.",
           "The last digit of your USDOT number gives you the month. The digit before it gives you the year: odd means every odd-numbered year, even means every even-numbered year.",
         ],
+      },
+      {
+        heading: "Find your month",
         table: {
           head: ["Last digit", "Due by the end of"],
           rows: [

@@ -7,7 +7,7 @@ import { steps } from "@/content/checklist";
 export const metadata: Metadata = {
   title: "Start your trucking company: step-by-step checklist",
   description:
-    "A plain-English checklist for starting a small U.S. trucking company: USDOT number, Motus account, MC authority, BOC-3, insurance, UCR, IFTA and Form 2290.",
+    "A clear, step-by-step checklist for starting a small U.S. trucking company: USDOT number, Motus account, MC authority, BOC-3, insurance, UCR, IFTA and Form 2290.",
 };
 
 export default function StartIndex() {

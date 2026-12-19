@@ -40,8 +40,8 @@ export default function Home() {
           <div>
             <h1>Starting a trucking company? Grab a coffee. We&apos;ve got the radio.</h1>
             <p className="hero-lede">
-              Truckling is a free, friendly guide for small U.S. trucking companies. Plain English. Short steps.
-              No sales pitch. Just a calm dispatcher in your corner.
+              Truckling is a free, friendly guide for small U.S. trucking companies. You get clear, step-by-step
+              guidance and a calm dispatcher in your corner.
             </p>
             <div className="hero-actions">
               <Link href="/start" className="btn">Start the checklist</Link>
@@ -76,7 +76,7 @@ export default function Home() {
         <div className="container"><div className="prose">
           <h2>The ground rules</h2>
           <ul>
-            <li><strong>Free.</strong> No fees. Ever.</li>
+            <li><strong>Free core tools.</strong> Our checklist, deadline tracker and lookup are free to use.</li>
             <li><strong>Independent.</strong> We&apos;re not the government. You file directly with the agencies.</li>
             <li><strong>Private.</strong> We never ask for your SSN, USDOT PIN or passwords.</li>
             <li><strong>Honest.</strong> Every rule links back to the official source, so you can check us.</li>

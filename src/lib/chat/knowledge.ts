@@ -83,9 +83,9 @@ export const pages: Page[] = [
     id: "about",
     title: "About Truckling",
     url: "/about",
-    summary: "Who built this, and why it's free.",
+    summary: "Who built this, and why.",
     keywords: "truckling who free cost sell about independent government",
-    text: "Truckling is a free, independent guide. It isn't a government site. It never files anything for you and never charges fees. Sam Cox built it in Mesa, Arizona.",
+    text: "Truckling is a free, independent guide. It isn't a government site. It never files anything for you, and it never charges fees to file anything. You always file directly with the agencies. Sam Cox built it in Mesa, Arizona.",
   },
 ];
 

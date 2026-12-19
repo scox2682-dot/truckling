@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import AdSlot from "@/components/AdSlot";
+import Sections from "@/components/Sections";
 import JsonLd from "@/components/JsonLd";
 import Mascot from "@/components/Mascot";
 import IndependenceNotice from "@/components/IndependenceNotice";
@@ -61,33 +61,8 @@ export default async function StepPage({ params }: PageProps<"/start/[slug]">) {
 
           <VideoSlot placement={`step:${step.slug}`} />
 
-          {step.sections.map((sec) => (
-            <section key={sec.heading}>
-              <h2>{sec.heading}</h2>
-              {sec.table && (
-                <div className="table-wrap">
-                  <table>
-                    <thead>
-                      <tr>{sec.table.head.map((h) => <th key={h}>{h}</th>)}</tr>
-                    </thead>
-                    <tbody>
-                      {sec.table.rows.map((r, i) => (
-                        <tr key={i}>{r.map((c, j) => <td key={j}>{c}</td>)}</tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              )}
-              {sec.paragraphs?.map((p, i) => <p key={i}>{p}</p>)}
-              {sec.bullets && (
-                <ul>
-                  {sec.bullets.map((b, i) => <li key={i}>{b}</li>)}
-                </ul>
-              )}
-            </section>
-          ))}
+          <Sections sections={step.sections} />
 
-          <AdSlot placement="article" />
 
           {step.action && (
             <p className="action">
@@ -117,7 +92,6 @@ export default async function StepPage({ params }: PageProps<"/start/[slug]">) {
             {next ? <Link href={`/start/${next.slug}`}>{next.title} →</Link> : <Link href="/start">Back to all steps →</Link>}
           </nav>
         </div>
-        <AdSlot placement="sidebar" />
       </div>
     </>
   );

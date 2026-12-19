@@ -11,16 +11,20 @@ export default function SiteFooter() {
           </p>
           <p className="fine">
             Truckling is not a government website. We are not affiliated with FMCSA, USDOT or any government
-            agency. We don&apos;t file anything for you, and we never charge fees. Always check the official
-            source before you file.
+            agency. We never charge fees to file anything. You always file directly with the agencies. Always
+            check the official source before you file.
           </p>
         </div>
         <div>
           <ul className="footer-links">
+            <li><Link href="/guides">Guides</Link></li>
             <li><Link href="/about">About</Link></li>
             <li><Link href="/privacy">Privacy</Link></li>
             <li><Link href="/disclaimer">Disclaimer</Link></li>
           </ul>
+          <p style={{ margin: "12px 0 0" }}>
+            <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
+          </p>
           <p className="fine" style={{ marginTop: 12 }}>
             © {site.copyrightYear} Truckling
           </p>

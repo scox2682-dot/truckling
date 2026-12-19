@@ -11,13 +11,13 @@ import path from "path";
 
 type Collection = "subscribers";
 
-function redisConfig() {
+export function redisConfig() {
   const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
   const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
   return url && token ? { url, token } : null;
 }
 
-async function redis(command: (string | number)[]) {
+export async function redis(command: (string | number)[]) {
   const cfg = redisConfig()!;
   const res = await fetch(cfg.url, {
     method: "POST",
@@ -33,11 +33,13 @@ export function storageReady() {
   return Boolean(redisConfig()) || process.env.NODE_ENV !== "production";
 }
 
+/** Today in Arizona, as YYYY-MM-DD. */
+export const today = () => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Phoenix" }).format(new Date());
+
 /** Add one to today's count for an event. No visitor details are kept. Does nothing without a database. */
 export async function addToTally(event: string) {
   if (!redisConfig()) return;
-  const day = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Phoenix" }).format(new Date());
-  await redis(["HINCRBY", `truckling:tally:${day}`, event, 1]);
+  await redis(["HINCRBY", `truckling:tally:${today()}`, event, 1]);
 }
 
 /** Save a record. `key` de-duplicates (e.g. the email address); without it every record is kept. */

@@ -93,7 +93,7 @@ export default function TurboHealth() {
           <p className="fine-muted">
             Last verified {lastVerified}. General information, not a diagnosis. Cummins, Holset and Garrett are
             trademarks of their owners. They don&apos;t sponsor
-            or endorse Truckling. Truckling&apos;s founder also owns a turbo parts business. Nothing is for sale on this page.
+            or endorse Truckling. Truckling&apos;s founder also owns a turbo parts business.
           </p>
         </div>
       </div>

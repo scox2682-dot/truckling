@@ -58,6 +58,12 @@ If a fact isn't here, it isn't on the site.
 - Penalties up to $1,000/day, max $10,000; deactivation.
 - Motus company record shows the biennial due date.
 
+### Scam emails guide (fmcsa.dot.gov/registration/fraud-alerts)
+- Official FMCSA forms don't require an SSN or USDOT PIN; one-day fine threats aren't FMCSA practice for registration.
+- Official MCS-150 only from FMCSA's forms page. "New MOTUS Portal" is bogus; real address is motus.dot.gov.
+- Official emails contain @dot.gov; safety@fmcsa.gov and audit@fmcsa.gov are fake.
+- FMCSA won't call right after you apply; contact details are public. Report to 1-800-832-5660, the FTC, or the FBI's IC3.
+
 ### UCR (plan.ucr.gov/fee-brackets, /do-i-need-to-register; ucr.gov)
 - Annual, with your base state, before January 1 of the registration year.
 - 2027 portal opened October 1, 2026. 2027 fees: 0–2 vehicles $55; 3–5 $167; 6–20 $333; 21–100 $1,163; 101–1,000 $5,548; 1,001+ $54,165. Brokers/leasing: $55.

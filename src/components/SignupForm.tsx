@@ -47,7 +47,7 @@ export default function SignupForm({ items }: { items: string[] }) {
   return (
     <form className="signup card" onSubmit={submit}>
       <h3>Get deadline reminders</h3>
-      <p>We&apos;ll send a heads-up before the dates above. Email only. No spam, no sales calls.</p>
+      <p>We&apos;ll send a heads-up before the dates above. Email only.</p>
       <label className="field">
         <span>Email</span>
         <input type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} maxLength={254} />

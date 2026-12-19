@@ -6,7 +6,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Truckling turns federal trucking rules into plain-English checklists, reminders and free tools. Built by Sam Cox in Mesa, Arizona.",
+    "Truckling turns federal trucking rules into step-by-step checklists, reminders and free tools. Built by Sam Cox in Mesa, Arizona.",
 };
 
 // Sam's own words.
@@ -22,7 +22,7 @@ export default function About() {
           over deadlines that can park a truck overnight.
         </p>
         <p>
-          Truckling exists to fix that. We turn federal trucking rules into plain-English checklists, reminders and
+          Truckling exists to fix that. We turn federal trucking rules into step-by-step checklists, reminders and
           free tools, so new truckers can get up to speed fast and experienced ones can stay on top of their deadlines
           without the headache.
         </p>
@@ -37,11 +37,16 @@ export default function About() {
 
         <h2>What we promise</h2>
         <ul>
-          <li>Plain English, no jargon</li>
+          <li>Clear, step-by-step guidance</li>
           <li>Every rule linked to its official source, with a &ldquo;last verified&rdquo; date</li>
-          <li>Free core tools, always</li>
+          <li>Free core tools: our checklist, deadline tracker and lookup</li>
           <li>We never ask for your SSN, USDOT PIN or passwords</li>
         </ul>
+
+        <p>
+          Truckling may feature partners and promotions we think are useful to truckers. They&apos;ll always be clearly
+          labeled.
+        </p>
 
         <p className="notice">
           Truckling is an independent guide. We are not affiliated with FMCSA, USDOT or any government agency, and

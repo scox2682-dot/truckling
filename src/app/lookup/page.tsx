@@ -7,7 +7,7 @@ import VideoSlot from "@/components/VideoSlot";
 export const metadata: Metadata = {
   title: "Free USDOT and MC number lookup",
   description:
-    "Look up a trucking company by USDOT or MC number. See its status, operating authority, insurance on file and fleet size from FMCSA's public data, in plain English.",
+    "Look up a trucking company by USDOT or MC number. See its status, operating authority, insurance on file and fleet size from FMCSA's public data.",
 };
 
 export default function LookupPage() {

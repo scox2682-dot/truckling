@@ -1,4 +1,10 @@
-// The one on/off switch for ad spots. OFF: visitors see nothing and no ad code loads.
-// Before turning this on: add the ad network's code to AdSlot.tsx, update the privacy page
-// (it says we don't use advertising cookies), and check the hosting plan allows ads.
+// Ad settings. Ads only ever appear on guide pages (/turbo-health and /guides/...), never on the
+// checklist, tracker, lookup, home page or account pages.
+//
+// To switch ads on: get approved by Google AdSense, fill in the three values below, make sure the
+// hosting plan allows commercial use, then set ADS_ON to true. These IDs are public, not secrets.
 export const ADS_ON = false;
+/** From AdSense > Account > Account information. Looks like "pub-" plus 16 digits. Also switches on /ads.txt. */
+export const ADSENSE_PUBLISHER = "";
+/** The ad unit numbers from AdSense > Ads > By ad unit. */
+export const AD_UNITS = { article: "", sidebar: "" };

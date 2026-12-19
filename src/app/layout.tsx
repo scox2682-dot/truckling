@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Nunito } from "next/font/google";
 import "./globals.css";
-import AdSlot from "@/components/AdSlot";
+import AskDispatcher from "@/components/AskDispatcher";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import VisitorStats from "@/components/VisitorStats";
@@ -32,9 +32,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         <a href="#main" className="skip-link">Skip to content</a>
         <SiteHeader />
-        <AdSlot placement="header" />
         <main id="main">{children}</main>
         <SiteFooter />
+        <AskDispatcher />
         <VisitorStats />
       </body>
     </html>

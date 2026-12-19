@@ -1,6 +1,6 @@
 # Truckling
 
-**A free, plain-English guide for people starting and running a small U.S. trucking company.**
+**A free, step-by-step guide for people starting and running a small U.S. trucking company.**
 
 Visit: [trucklinghq.com](https://trucklinghq.com)
 
