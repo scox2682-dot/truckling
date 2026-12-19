@@ -2,6 +2,17 @@
 
 Status is one of: `todo`, `drafted`, `published`. Guides live in `src/content/guides.ts`.
 
+## Rules for drafts
+
+These rules win if a task's own instructions say something different.
+
+1. **Look for waiting drafts first.** Check the open pull requests and every `guide/` branch, not just this table. A topic that has one is taken, so pick the next `todo` topic. If two or more drafts are waiting, don't write another. Say which ones are waiting.
+2. **Never merge, deploy or publish.** Merging a pull request does not publish the site: GitHub isn't connected to it. A guide goes live only after Sam approves it and it's deployed by hand.
+3. **Put the draft on a `guide/<slug>` branch and open a pull request.** Sam doesn't review on GitHub. End with a short message: the guide's title, what to double-check, and "Open your Truckling chat and say: show me the Friday guide." Don't ask Sam to merge, run commands or request indexing.
+4. **If an official page won't open** (fmcsa.dot.gov and motus.dot.gov often block automated visits), don't use memory or an unofficial site instead. Leave that fact out of the guide. List it in the pull request under "Still to check," with the page address.
+5. **Use the name "Sam" only** in the guide, branch, commits and pull request. No last name, email address or other personal details.
+6. Mark the topic `drafted` on the draft's branch. It becomes `published` when the guide goes live.
+
 ## Getting started
 
 | Topic | Status |

@@ -31,6 +31,10 @@ New carriers drown in paperwork: USDOT numbers, MC authority, BOC-3, UCR, IFTA. 
 - **Private by design.** No SSNs, USDOT PINs or passwords, ever. Tracker details stay in your browser unless you sign in, and then only three things are saved. The lookup leaves out owners' names, phones, emails and street addresses.
 - **Independent.** Truckling is not affiliated with FMCSA, USDOT or any government agency. It never files anything for you.
 
+## Adding a guide
+
+Before drafting one, read and follow the rules in [docs/guide-topics.md](docs/guide-topics.md). Drafts wait on a branch until Sam approves them.
+
 ## Who built it
 
 [Sam](https://trucklinghq.com/about), a business developer in Mesa, Arizona, with [Claude Code](https://claude.com/claude-code).
