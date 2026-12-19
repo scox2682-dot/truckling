@@ -134,7 +134,8 @@ export default function Privacy() {
         <h2>Who helps us run the site</h2>
         <p>
           The site is hosted by Vercel. Email signups, feedback, chat questions{accountsOn && <> and saved company details</>} are stored with Upstash, a database
-          service. These companies process data for us under their own privacy terms.
+          service. When you email us at {site.contactEmail}, a service called{" "}
+          <a href="https://improvmx.com/privacy-policy/">ImprovMX</a> forwards your message to our Gmail inbox. These companies process data for us under their own privacy terms.
         </p>
 
         <h2>Your choices</h2>
