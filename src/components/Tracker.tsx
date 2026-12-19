@@ -8,6 +8,7 @@ import {
 import { CHANGED, SYNCED, signedInHere } from "@/lib/company-local";
 import { count } from "@/lib/count";
 import SignupForm from "./SignupForm";
+import { emailedOnly } from "@/lib/reminders";
 
 const STORE_KEY = "truckling-tracker-v1";
 
@@ -195,7 +196,7 @@ export default function Tracker() {
             )}
           </div>
         )}
-        {loaded && <SignupForm items={cards.map((c) => c.id)} />}
+        {loaded && emailedOnly(cards.map((c) => c.id)).length > 0 && <SignupForm items={emailedOnly(cards.map((c) => c.id))} />}
       </div>
     </div>
   );

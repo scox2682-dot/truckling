@@ -1,25 +1,16 @@
-import { currentUser } from "@clerk/nextjs/server";
 import type { Metadata } from "next";
-import { after, connection } from "next/server";
-import { notFound } from "next/navigation";
+import { after } from "next/server";
 import PageHead from "@/components/PageHead";
-import { accountsOn } from "@/lib/accounts";
+import TestReminder from "@/components/TestReminder";
 import { readChatStats } from "@/lib/chat/ai";
 import { MONTHLY_CAP_DOLLARS } from "@/lib/chat/settings";
 import { markSeen, readFeedback } from "@/lib/feedback";
-import { redisConfig } from "@/lib/storage";
+import { mailReady, remindersOn } from "@/lib/mail";
+import { ownerOnly } from "@/lib/owner";
+import { redis } from "@/lib/storage";
 
 export const metadata: Metadata = { robots: { index: false, follow: false } };
 export const instant = false; // private, and different every time
-
-/** Only the owner, signed in with the verified address in ADMIN_EMAIL. Everyone else sees "page not found". */
-async function ownerOnly() {
-  await connection();
-  const owner = process.env.ADMIN_EMAIL?.trim().toLowerCase();
-  if (!accountsOn || !owner || !redisConfig()) notFound();
-  const email = (await currentUser())?.primaryEmailAddress;
-  if (email?.verification?.status !== "verified" || email.emailAddress.toLowerCase() !== owner) notFound();
-}
 
 const when = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeStyle: "short", timeZone: "America/Phoenix" });
 
@@ -37,12 +28,12 @@ const Questions = ({ rows, empty }: { rows: { question: string; count: number }[
 
 export default async function DispatchLog() {
   await ownerOnly();
-  const [s, feedback] = await Promise.all([readChatStats(), readFeedback()]);
+  const [s, feedback, subscribers] = await Promise.all([readChatStats(), readFeedback(), redis(["HLEN", "truckling:subscribers"])]);
   const newest = feedback.messages[0]?.at;
   if (newest && newest > feedback.last) after(() => markSeen(newest));
   return (
     <>
-      <PageHead title="Dispatch log" intro="Feedback and chat questions. Only you can see this page." />
+      <PageHead title="Dispatch log" intro="Feedback, reminder emails and chat questions. Only you can see this page." />
       <div className="container page-body">
         <h2>Feedback</h2>
         <p><strong>{feedback.fresh} new</strong> since your last visit. {feedback.messages.length} in all.</p>
@@ -57,6 +48,13 @@ export default async function DispatchLog() {
             </p>
           </div>
         ))}
+
+        <h2>Reminder emails</h2>
+        <p>
+          {remindersOn ? "On. They go out once a day, in the morning." : "Off. Nobody gets reminders yet."}{" "}
+          {subscribers.result} signed up.
+        </p>
+        {mailReady() ? <TestReminder /> : <p className="fine-muted">Email isn&apos;t connected yet.</p>}
 
         <h2>Ask the Dispatcher, {s.month}</h2>
         <dl className="facts card">

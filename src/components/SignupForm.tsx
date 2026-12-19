@@ -3,14 +3,16 @@
 import { useState } from "react";
 import Mascot from "./Mascot";
 
+const LIVE = process.env.NEXT_PUBLIC_REMINDERS === "on";
+
 const COPY = {
   reminders: {
     title: "Get deadline reminders",
-    intro: "We'll send a heads-up before the dates above. Email only.",
+    intro: "We'll email you about two weeks before, and again in the last three days. This covers any UCR, IFTA and Form 2290 dates above. MCS-150 and Clearinghouse dates depend on your own details, so add those to your calendar with the button above.",
     consent: "Yes, email me deadline reminders. I can ask to be removed anytime.",
     button: "Remind me",
-    done: "We'll email you before your deadlines once reminders start. Want off the list? Just email us.",
-    stored: "We store your email and which reminders you want. Nothing else.",
+    done: (LIVE ? "We'll email you before your deadlines." : "We'll email you before your deadlines once reminders start.") + " Every reminder has a link to stop them.",
+    stored: "We store your email, which reminders you want and when you signed up.",
   },
   turbo: {
     title: "Want to know more?",

@@ -1,7 +1,7 @@
 import { cleanEmail, isBot } from "@/lib/forms";
+import { underDailyLimit } from "@/lib/limit";
+import { emailedOnly } from "@/lib/reminders";
 import { addToTally, saveRecord, storageReady } from "@/lib/storage";
-
-const ALLOWED_ITEMS = new Set(["biennial", "ucr", "ifta", "hvut", "clearinghouse"]);
 
 export async function POST(req: Request) {
   let body: Record<string, unknown>;
@@ -24,13 +24,20 @@ export async function POST(req: Request) {
     return Response.json({ ok: false, error: "Please tick the box so we know it's OK to email you." }, { status: 400 });
   }
   const turbo = body.list === "turbo";
-  const items = Array.isArray(body.items) ? body.items.filter((i): i is string => typeof i === "string" && ALLOWED_ITEMS.has(i)) : [];
+  const items = emailedOnly(body.items);
+  if (!turbo && !items.length) {
+    return Response.json({ ok: false, error: "Tick UCR, IFTA or Form 2290 in the tracker first, so we know what to remind you about." }, { status: 400 });
+  }
 
   if (!storageReady()) {
     return Response.json({ ok: false, error: "Signups aren't switched on yet. Check back soon!" }, { status: 503 });
   }
 
   try {
+    // Stops one visitor from signing up lots of other people.
+    if (!(await underDailyLimit(req, "signup", 5))) {
+      return Response.json({ ok: false, error: "That's a lot of signups for one day. Try again tomorrow, or email us." }, { status: 429 });
+    }
     // Only the email, what they signed up for, and when. No USDOT number or other details.
     // Two separate lists: agreeing to one never adds someone to the other.
     const signedUpAt = new Date().toISOString();

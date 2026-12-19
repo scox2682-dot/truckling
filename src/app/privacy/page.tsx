@@ -26,7 +26,8 @@ export default function Privacy() {
         <ul>
           <li>
             <strong>Your email address</strong>, only if you sign up for deadline reminders. We use it to send
-            those reminders and nothing else.
+            those reminders and nothing else. Every reminder has a link that takes you off the list and deletes your email
+            from it. To avoid sending one twice, we keep a scrambled record of what we sent for about two months.
           </li>
           <li>
             <strong>Your email address for turbo news</strong>, only if you join that list on the Turbo Health page. Sam,
@@ -84,8 +85,8 @@ export default function Privacy() {
         </p>
         <p>
           There&apos;s a limit of 10 questions a day. To count them, we keep a scrambled version of your internet
-          address for one day. It isn&apos;t linked to your questions. The feedback form has a daily limit that works the
-          same way.
+          address for one day. It isn&apos;t linked to your questions. The feedback and email signup forms have daily
+          limits that work the same way.
         </p>
         {process.env.CHAT_AI === "on" && (
           <p>
@@ -135,7 +136,8 @@ export default function Privacy() {
         <p>
           The site is hosted by Vercel. Email signups, feedback, chat questions{accountsOn && <> and saved company details</>} are stored with Upstash, a database
           service. When you email us at {site.contactEmail}, a service called{" "}
-          <a href="https://improvmx.com/privacy-policy/">ImprovMX</a> forwards your message to our Gmail inbox. These companies process data for us under their own privacy terms.
+          <a href="https://improvmx.com/privacy-policy/">ImprovMX</a> forwards your message to our Gmail inbox. Reminder emails are
+          sent through <a href="https://resend.com/legal/privacy-policy">Resend</a>. These companies process data for us under their own privacy terms.
         </p>
 
         <h2>Your choices</h2>
