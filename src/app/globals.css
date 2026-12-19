@@ -64,6 +64,12 @@ img { max-width: 100%; height: auto; }
   .nav-more { display: none; }
   .nav a { padding: 8px 6px; font-size: 0.9rem; white-space: nowrap; }
 }
+@media (max-width: 400px) {
+  .nav a { padding: 8px 4px; font-size: 0.84rem; }
+}
+@media (max-width: 345px) {
+  .nav { flex-wrap: wrap; justify-content: flex-start; column-gap: 12px; }
+}
 .nav a:hover, .nav a[aria-current="page"] { background: var(--sand); color: var(--teal); }
 
 /* Buttons */

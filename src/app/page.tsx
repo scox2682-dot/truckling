@@ -25,6 +25,12 @@ const tools: { tag: string; title: string; body: string; href?: string }[] = [
   },
   {
     tag: "Ready",
+    title: "Guides",
+    href: "/guides",
+    body: "Learn one thing at a time: UCR, IFTA, Motus, spotting fake FMCSA emails and more. Every answer links to its source.",
+  },
+  {
+    tag: "Ready",
     title: "Turbo Health",
     href: "/turbo-health",
     body: "Is it the turbo, or something cheaper? Five signs to watch for, and what to check first.",
