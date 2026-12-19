@@ -19,6 +19,17 @@ export const homeData = {
   "@graph": [{ "@type": "WebSite", name: site.name, url: site.url, description: site.description }, publisher],
 };
 
+/** Tells Google about a guide's video. Google requires the upload date, so we skip this without one. */
+export const videoData = (v: { id: string; title: string; description: string; uploaded: string }) => ({
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  name: v.title,
+  description: v.description,
+  thumbnailUrl: `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`,
+  uploadDate: isoDay(v.uploaded),
+  embedUrl: `https://www.youtube.com/embed/${v.id}`,
+});
+
 export const articleData = (a: { title: string; description: string; path: string; lastVerified: string; parent?: { name: string; path: string } }) => ({
   "@context": "https://schema.org",
   "@graph": [

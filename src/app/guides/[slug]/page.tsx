@@ -6,8 +6,9 @@ import IndependenceNotice from "@/components/IndependenceNotice";
 import JsonLd from "@/components/JsonLd";
 import Mascot from "@/components/Mascot";
 import Sections from "@/components/Sections";
-import { getGuide, guides } from "@/content/guides";
-import { articleData } from "@/lib/seo";
+import VideoPlayer from "@/components/VideoPlayer";
+import { getGuide, guides, guideVideo } from "@/content/guides";
+import { articleData, videoData } from "@/lib/seo";
 
 // Every guide is prerendered at build time, so a blocking route is fine here.
 export const instant = false;
@@ -22,19 +23,27 @@ export async function generateMetadata({ params }: PageProps<"/guides/[slug]">):
 export default async function GuidePage({ params }: PageProps<"/guides/[slug]">) {
   const g = getGuide((await params).slug);
   if (!g) notFound();
+  const video = guideVideo(g.slug);
+  const kind = g.sourceKind ?? "official";
   return (
     <>
       <JsonLd data={articleData({ title: g.title, description: g.short, path: `/guides/${g.slug}`, lastVerified: g.lastVerified, parent: { name: "Guides", path: "/guides" } })} />
+      {video?.uploaded && <JsonLd data={videoData({ ...video, uploaded: video.uploaded, title: g.title, description: g.short })} />}
       <section className="page-head">
         <div className="container">
           <p className="eyebrow"><Link href="/guides">Guides</Link></p>
           <h1>{g.title}</h1>
           <p>{g.short}</p>
-          <p className="verified">Last verified against official sources: {g.lastVerified}</p>
+          <p className="verified">Last verified against {kind} sources: {g.lastVerified}</p>
         </div>
       </section>
       <div className="container page-body">
         <div className="prose">
+          {video && (
+            <section className="videos" aria-label="Video">
+              <VideoPlayer id={video.id} title={g.title} wide={!video.short} />
+            </section>
+          )}
           <IndependenceNotice />
           <div className="radio">
             <Mascot pose="wink" size={72} decorative />
@@ -46,11 +55,20 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
               <a className="btn" href={g.action.url} target="_blank" rel="noopener noreferrer">{g.action.label} ↗</a>
             </p>
           )}
+          {g.related && (
+            <section>
+              <h2>Next on Truckling</h2>
+              <ul>{g.related.map((r) => <li key={r.url}><Link href={r.url}>{r.label}</Link></li>)}</ul>
+            </section>
+          )}
           <section className="sources">
-            <h2>Official sources</h2>
+            <h2>{kind === "official" ? "Official sources" : "Where this comes from"}</h2>
             <ul>{g.sources.map((s) => <li key={s.url}><a href={s.url} target="_blank" rel="noopener noreferrer">{s.label}</a></li>)}</ul>
             <p className="fine-muted">
-              Last verified {g.lastVerified}. Rules change. If the official page says something different, the official page wins.
+              Last verified {g.lastVerified}.{" "}
+              {kind === "official"
+                ? "Rules change. If the official page says something different, the official page wins."
+                : "General information, not a diagnosis. Cummins, Holset and Garrett are trademarks of their owners. They don't sponsor or endorse Truckling."}
             </p>
           </section>
           {/* Below the sources on purpose, so an ad never sits next to official links or steps. */}

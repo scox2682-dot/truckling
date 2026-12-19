@@ -18,10 +18,10 @@ test("the log drops emails, links and long numbers", () => {
 
 test("questions land on the right page", () => {
   const cases: [string, string][] = [
-    ["when is my mcs150 due", "mcs-150"], ["what does a process agent do", "boc-3"], ["how much is ucr for 4 trucks", "ucr"],
-    ["I got a weird email from fmcsa is it real", "fmcsa-scam-emails"], ["fuel tax due dates", "ifta"], ["heavy vehicle use tax", "form-2290"],
+    ["when is my mcs150 due", "mcs-150"], ["what does a process agent do", "boc-3"], ["how much is ucr for 4 trucks", "ucr-explained"],
+    ["I got a weird email from fmcsa is it real", "fmcsa-scam-emails"], ["fuel tax due dates", "ifta-for-first-timers"], ["heavy vehicle use tax", "form-2290"],
     ["how much liability insurance do i need", "insurance-filings"], ["how long does mc authority take", "operating-authority"],
-    ["my turbo is whistling", "turbo-health"], ["clearinghouse query", "tracker"], ["do I need a dot number for my pickup", "do-i-need-a-usdot-number"],
+    ["my turbo is whistling", "turbo-warning-signs"], ["clearinghouse query", "tracker"], ["do I need a dot number for my pickup", "do-i-need-a-usdot-number"],
     ["what do the letters after my number mean", "usdot-number-suffixes"],
   ];
   for (const [q, id] of cases) assert.equal(search(q)[0]?.page.id, id, q);

@@ -1,12 +1,19 @@
-import type { Step } from "./checklist.ts";
+import type { Source, Step } from "./checklist.ts";
+import { guideVideos, parseVideo } from "./videos.ts";
 
 // Stand-alone guides at /guides/<slug>. Same rule as the checklist: check every fact on an
 // official page, log it in docs/verification-log.md, and update lastVerified when you re-check.
+// Topics still to write are in docs/guide-topics.md. Videos are added in src/content/videos.ts.
+
+export type Guide = Step & {
+  related?: Source[]; // our own pages to read next
+  sourceKind?: "manufacturer"; // leave out when the sources are government or registration bodies
+};
 
 const VERIFIED = "December 18, 2026";
 const FRAUD = { label: "FMCSA: Fraud Alerts", url: "https://www.fmcsa.dot.gov/registration/fraud-alerts" };
 
-export const guides: Step[] = [
+export const guides: Guide[] = [
   {
     slug: "mcs-150",
     title: "When is my MCS-150 due?",
@@ -49,6 +56,10 @@ export const guides: Step[] = [
       },
     ],
     action: { label: "Go to Motus (motus.dot.gov)", url: "https://motus.dot.gov/" },
+    related: [
+      { label: "Work out your date in the deadline tracker", url: "/tracker" },
+      { label: "Motus, step by step", url: "/guides/motus-step-by-step" },
+    ],
     sources: [
       { label: "FMCSA: When am I required to file a biennial update?", url: "https://www.fmcsa.dot.gov/faq/when-am-i-required-file-biennial-update" },
       { label: "FMCSA: Temporary suspension of the biennial update requirement", url: "https://www.fmcsa.dot.gov/registration/temporary-suspension-biennial-update-requirement" },
@@ -103,6 +114,373 @@ export const guides: Step[] = [
     sources: [FRAUD],
     lastVerified: VERIFIED,
   },
+  {
+    slug: "ucr-explained",
+    title: "UCR explained: who needs it and what it costs",
+    short: "A yearly registration for anyone running trucks across state lines. 2027 starts at $55.",
+    radio: "New year, new UCR. Get it done before the ball drops and it's off your plate.",
+    sections: [
+      {
+        heading: "The short answer",
+        paragraphs: [
+          "If you haul across state lines, plan on registering for UCR every year. It stands for Unified Carrier Registration. For 2027, it costs $55 if you run up to two vehicles, and more for bigger fleets.",
+          "Register and pay before January 1, 2027. The 2027 registration is open now at ucr.gov.",
+        ],
+      },
+      {
+        heading: "Who needs it",
+        bullets: [
+          "For-hire carriers that cross state lines.",
+          "Private carriers that cross state lines. Hauling your own goods or tools doesn't get you out of it.",
+          "Brokers, freight forwarders and leasing companies.",
+        ],
+      },
+      {
+        heading: "Who doesn't",
+        bullets: [
+          "Carriers that only do business inside one state.",
+          "Private carriers of passengers, like a church or a school driving its own people.",
+        ],
+      },
+      {
+        heading: "What it costs",
+        table: {
+          head: ["Vehicles you own or operate", "2026 fee", "2027 fee"],
+          rows: [
+            ["0–2", "$46", "$55"],
+            ["3–5", "$138", "$167"],
+            ["6–20", "$276", "$333"],
+            ["21–100", "$963", "$1,163"],
+            ["101–1,000", "$4,592", "$5,548"],
+            ["1,001 or more", "$44,836", "$54,165"],
+          ],
+        },
+        paragraphs: [
+          "Brokers and leasing companies pay the lowest fee, $55 for 2027. The fee is for the whole company, not for each truck.",
+        ],
+      },
+      {
+        heading: "Which vehicles count",
+        paragraphs: [
+          "Count the trucks and tractors, not the trailers by themselves. UCR counts vehicles that move under their own power and weigh 10,001 pounds or more. That's the weight rating or the actual weight, whichever is higher. If a pickup reaches 10,001 pounds with its trailer hooked up, it counts.",
+          "Some lighter vehicles count too: ones hauling enough hazardous material to need placards, or built for more than 10 people including the driver.",
+          "Only run lighter trucks? UCR says that alone doesn't excuse you from registering. It usually puts you in the lowest fee group.",
+          "FMCSA has paused biennial updates, so its truck counts may be old. UCR asks you to list every commercial vehicle you run across state lines when you register.",
+        ],
+      },
+      {
+        heading: "Based in Arizona or another state that isn't in UCR?",
+        paragraphs: [
+          "You still register if you cross state lines. Arizona, Florida, Hawaii, Maryland, Nevada, New Jersey, Oregon, Vermont, Wyoming and Washington, D.C. don't take part, so you use another state as your \"base state.\"",
+          "Have an office in a state that does take part? Use that one. If not, UCR lists the states you can pick. From Arizona, that includes California, Colorado, New Mexico and Utah.",
+        ],
+      },
+      {
+        heading: "How to register",
+        bullets: [
+          "Go to ucr.gov and enter your USDOT number.",
+          "Check your details and the number of vehicles.",
+          "Pay the fee, and save your receipt.",
+        ],
+      },
+      {
+        heading: "If you're late",
+        paragraphs: [
+          "You still owe the fee. The UCR Board has asked states to start checking for 2027 on January 1, 2027, and a state can take action against a company that hasn't registered.",
+          "You don't have to carry proof in the truck, but you can keep the receipt there. Questions? UCR's help line is 1-833-827-7526.",
+        ],
+      },
+    ],
+    action: { label: "Register at ucr.gov", url: "https://www.ucr.gov/" },
+    related: [
+      { label: "Checklist step: Register for UCR", url: "/start/ucr" },
+      { label: "See your own UCR date in the deadline tracker", url: "/tracker" },
+    ],
+    sources: [
+      { label: "UCR Plan: Fee Brackets", url: "https://plan.ucr.gov/fee-brackets/" },
+      { label: "UCR Plan: Do I need to register?", url: "https://plan.ucr.gov/do-i-need-to-register/" },
+      { label: "UCR Plan: Frequently Asked Questions", url: "https://plan.ucr.gov/frequently-asked-questions/" },
+      { label: "UCR Plan: Participating States", url: "https://plan.ucr.gov/participating-states/" },
+      { label: "UCR Dispatch, December 2026: enforcement date", url: "https://plan.ucr.gov/ucr-dispatch-december-2026/" },
+      { label: "Federal Register: 2027 UCR fees", url: "https://www.federalregister.gov/documents/2026/09/01/2026-17893/fees-for-the-unified-carrier-registration-plan-and-agreement" },
+    ],
+    lastVerified: VERIFIED,
+  },
+  {
+    slug: "ifta-for-first-timers",
+    title: "IFTA for first-timers",
+    short: "One license, four fuel tax returns a year. Here's how to start and what to save.",
+    radio: "Write down your miles and keep your fuel receipts. Do that, and the rest is just adding up.",
+    sections: [
+      {
+        heading: "The short answer",
+        paragraphs: [
+          "IFTA is the International Fuel Tax Agreement. If you run a heavy truck in two or more member states or provinces, you get one IFTA license from your home state. Then you file one fuel tax return every quarter, instead of one for each state.",
+          "Already have a license? Renewals for 2027 must be filed with your base state before the end of 2026.",
+        ],
+      },
+      {
+        heading: "Does your truck count?",
+        paragraphs: ["IFTA is for a truck that does business in two or more member states or provinces and fits any one of these:"],
+        bullets: [
+          "It has two axles and weighs more than 26,000 pounds.",
+          "It has three or more axles, at any weight.",
+          "It's part of a combination that weighs more than 26,000 pounds.",
+        ],
+      },
+      {
+        heading: "Where it applies",
+        paragraphs: [
+          "All 48 connected states and the 10 Canadian provinces are members. A motor home used only for personal fun doesn't count.",
+        ],
+      },
+      {
+        heading: "Getting started",
+        bullets: [
+          "Find your base state. It's usually where your trucks are registered and where you keep your records.",
+          "Apply there. Each state sets its own forms and fees. Arizona, for example, charges $10 to apply and $10 a year to renew.",
+          "Put a copy of the license in each truck, and put on the two decals you get for each one.",
+        ],
+      },
+      {
+        heading: "Only cross state lines now and then?",
+        paragraphs: [
+          "You may be able to buy fuel trip permits instead of getting a license. You'd need one for each member state you drive in. If you need to travel before your license arrives, ask your base state about permits first.",
+        ],
+      },
+      {
+        heading: "When returns are due",
+        table: {
+          head: ["Months", "Return due"],
+          rows: [
+            ["January–March", "April 30"],
+            ["April–June", "July 31"],
+            ["July–September", "October 31"],
+            ["October–December", "January 31"],
+          ],
+        },
+        paragraphs: [
+          "If the date lands on a weekend or holiday, it moves to the next business day. January 31, 2027 is a Sunday, so that return is due Monday, February 1.",
+          "File even if you didn't drive that quarter. Your base state gives you the return and the tax rates.",
+          "If you file late, pay too little or don't file, your base state can charge $50 or 10% of the tax you owe, whichever is more. It can add other penalties under its own laws.",
+        ],
+      },
+      {
+        heading: "What to save from every trip",
+        bullets: [
+          "Start and end dates, where you started and finished, and the route you took.",
+          "Odometer readings at the start and end.",
+          "Total miles, and miles in each state.",
+          "Which truck it was.",
+          "Every fuel receipt, with the date, gallons, fuel type and seller.",
+        ],
+      },
+      {
+        heading: "How long to keep it",
+        paragraphs: [
+          "Keep it all for at least four years from the day the return was due or the day you filed, whichever is later. In an audit, it's up to you to back up your numbers.",
+        ],
+      },
+      {
+        heading: "Renewing every year",
+        paragraphs: [
+          "The license and decals are good for one calendar year. If you filed your 2027 renewal on time, you can keep running on your 2026 license and decals through the end of February 2027. That extra time is for putting on the new decals, not for filing late.",
+        ],
+      },
+    ],
+    action: { label: "Find your base state's IFTA office", url: "https://www.iftach.org/Carriers/" },
+    related: [
+      { label: "Checklist step: Get your IFTA license", url: "/start/ifta" },
+      { label: "See your IFTA dates in the deadline tracker", url: "/tracker" },
+    ],
+    sources: [
+      { label: "IFTA, Inc.: Carrier Information", url: "https://www.iftach.org/Carriers/" },
+      { label: "IFTA, Inc.: 2027 Renewal Grace Period memo (PDF)", url: "https://www.iftach.org/bulletins/2027%20Renewal%20Grace%20Period.pdf" },
+      { label: "IFTA Procedures Manual, January 2026 (PDF)", url: "https://www.iftach.org/manuals/2026/PM/Procedures%20Manual%20-%2001-05-26.pdf" },
+      { label: "IFTA Articles of Agreement, January 2025 (PDF)", url: "https://www.iftach.org/manuals/2025/AA/Articles%20of%20Agreement%20-1-1-2025.pdf" },
+      { label: "Arizona Department of Transportation: Motor Carrier Services FAQ", url: "https://azdot.gov/mvd/motor-carrier-services-faq" },
+    ],
+    lastVerified: VERIFIED,
+  },
+  {
+    slug: "motus-step-by-step",
+    title: "Motus: FMCSA's new registration system, step by step",
+    short: "What to have ready, how to sign in, and how to claim a number you already have.",
+    radio: "Phone charged? License in your hand? Good. That's most of it.",
+    sections: [
+      {
+        heading: "The short answer",
+        paragraphs: [
+          "Motus is where you now handle your FMCSA registration. Go to motus.dot.gov, sign in with Login.gov, prove who you are, and fill in your profile. Then either register a new company or link the USDOT number you already have.",
+          "It opened to everyone on May 19, 2026. The older FMCSA registration tools are closed.",
+        ],
+      },
+      {
+        heading: "Have these ready",
+        bullets: [
+          "An email address for Login.gov. An account there is free.",
+          "A phone, tablet or computer with a camera.",
+          "A government ID, such as a driver's license or passport.",
+          "Your legal business name and address, exactly as your state has them.",
+          "A debit or credit card if you're applying for operating authority.",
+        ],
+      },
+      {
+        heading: "Step 1: Sign in",
+        paragraphs: [
+          "Type motus.dot.gov into your browser and choose \"Sign In Login.gov.\" Expect a second check, like a code sent to your phone or email.",
+          "Already have a USDOT number? Use the same Login.gov email the company official used in the old FMCSA Portal. With a different email, you may not be able to claim your number.",
+        ],
+      },
+      {
+        heading: "Step 2: Prove who you are",
+        paragraphs: [
+          "Scan the code on the screen with your phone and follow the steps. No camera? FMCSA has enrollment centers where you can do this in person.",
+        ],
+      },
+      {
+        heading: "Step 3: Fill in your profile",
+        paragraphs: [
+          "Your name comes straight from your ID. Add your address and phone number. FMCSA suggests keeping your public business email out of this profile, because your business details are open to the public.",
+        ],
+      },
+      {
+        heading: "Step 4: New company? Register it",
+        paragraphs: [
+          "Choose the new registration option. You'll set up your company account, then apply for what you need. Not sure if that's a USDOT number, operating authority or both? FMCSA's USDOT Wizard asks a few questions and tells you.",
+          "A USDOT number is free. Operating authority is $300 for each type, and you don't get it back.",
+        ],
+      },
+      {
+        heading: "Step 4: Already have a number? Claim it",
+        bullets: [
+          "Choose \"Link USDOT Number\" when Motus shows it.",
+          "Enter the code Motus sends to your Login.gov email.",
+          "Confirm you're the owner, a partner or an officer, and sign with your name.",
+          "Check your company details and fix anything old.",
+          "Choose \"Certify\" and accept the last statement. Motus then tells you the claim is complete.",
+        ],
+      },
+      {
+        heading: "Can't link your number?",
+        paragraphs: [
+          "Some carriers signed up as a \"Transportation Service Provider\" by mistake, which can block the link. Choose the gear icon, then \"Close Account,\" and Motus should offer your number.",
+          "Closing that account is permanent, so check that it's the wrong type first. Still stuck? Send FMCSA a ticket with your USDOT number, the owner's name and Login.gov email, and proof you own the company.",
+        ],
+      },
+      {
+        heading: "After you're in",
+        paragraphs: [
+          "Motus is also where you change your address, add authority, do your biennial update and check on an application. FMCSA has paused enforcement of biennial updates due on or after June 1, 2026, but you can still file.",
+          "FMCSA's contact center is 1-800-832-5660. You don't need a USDOT PIN for Motus, so be careful with anyone who asks for yours.",
+        ],
+      },
+    ],
+    action: { label: "Go to Motus (motus.dot.gov)", url: "https://motus.dot.gov/" },
+    related: [
+      { label: "Checklist step: Set up your Motus account", url: "/start/motus-account" },
+      { label: "Find your MCS-150 date in the deadline tracker", url: "/tracker" },
+      { label: "Is this FMCSA email a scam?", url: "/guides/fmcsa-scam-emails" },
+    ],
+    sources: [
+      { label: "FMCSA: Move into Motus", url: "https://www.fmcsa.dot.gov/registration/move-motus" },
+      { label: "FMCSA: Quick-Start Guide to Your First Login", url: "https://www.fmcsa.dot.gov/registration/motus-quick-start-job-aid-guide-your-first-login" },
+      { label: "FMCSA: How to Claim a USDOT Number in Motus", url: "https://www.fmcsa.dot.gov/registration/claim-usdot-number-motus-job-aid" },
+      { label: "FMCSA: Registration Alerts", url: "https://www.fmcsa.dot.gov/registration/registration-alerts" },
+      { label: "FMCSA: Registration Modernization FAQs", url: "https://www.fmcsa.dot.gov/registration/modernization-faqs" },
+      { label: "FMCSA: Registration FAQs (costs)", url: "https://www.fmcsa.dot.gov/registration/ask-fmcsa" },
+      { label: "FMCSA: Biennial update pause", url: "https://www.fmcsa.dot.gov/registration/temporary-suspension-biennial-update-requirement" },
+    ],
+    lastVerified: VERIFIED,
+  },
+  {
+    slug: "turbo-warning-signs",
+    title: "Heavy-duty turbo warning signs",
+    short: "Five signs to take seriously, and the cheaper things to check first.",
+    radio: "Hear a new noise up front? Don't talk yourself into one more load. Let's take a look.",
+    sourceKind: "manufacturer",
+    sections: [
+      {
+        heading: "The short answer",
+        paragraphs: [
+          "Watch for five things: lost power, a new noise, more smoke, oil use or leaks, and an engine running hot or burning extra fuel. Any of them can point to the turbo.",
+          "They can also come from something cheaper, like a dirty air filter or a loose hose. So check those before you buy a turbo.",
+          "If the turbo is noisy or you think it's damaged, stop running the engine and call a mechanic. Cummins warns that carrying on can end in total engine failure.",
+        ],
+      },
+      {
+        heading: "The five signs, and what to check first",
+        table: {
+          head: ["What you notice", "Check first"],
+          rows: [
+            ["Less pull on hills, or slow to respond", "Air filter, intake hoses, fuel system, blocked exhaust or DPF"],
+            ["A new whistle, whine or scrape", "Pipe joints, brackets, the intercooler and the exhaust manifold gasket"],
+            ["More smoke than usual", "Air filter, blocked intake, injectors and fuel pump"],
+            ["Using or leaking oil", "Oil drain line, crankcase breather and the type of oil"],
+            ["Running hot or burning extra fuel", "Air filter, air leaks before the engine and blocked exhaust"],
+          ],
+        },
+      },
+      {
+        heading: "About that whistle",
+        paragraphs: [
+          "Often the noise is just air or exhaust gas leaking from a joint. That can be a simple fix.",
+          "A scrape is more worrying. The wheels inside the turbo may be touching the housing. Have a mechanic check it before the truck goes anywhere.",
+        ],
+      },
+      {
+        heading: "Oil is the usual suspect",
+        paragraphs: [
+          "Garrett, a turbo maker, says more than 90% of turbo failures are oil-related. Either the turbo didn't get enough oil, or the oil was dirty.",
+          "Oil around the turbo doesn't prove the turbo is bad. If the drain line is blocked, oil backs up and leaks out. A new turbo won't fix that.",
+        ],
+      },
+      {
+        heading: "What to tell your mechanic",
+        bullets: [
+          "When it started, and whether it came on slowly or all at once.",
+          "When it happens: cold start, pulling a hill or at idle.",
+          "The color of the smoke, if there is any.",
+          "How much oil you've been adding.",
+          "Your last oil and filter change, and any recent engine work.",
+        ],
+      },
+      {
+        heading: "Fix the cause, not just the turbo",
+        paragraphs: [
+          "Ask what made it fail before you pay for another one. Cummins says that if the root cause isn't fixed, the problem will still be there.",
+        ],
+      },
+      {
+        heading: "Help the next one last",
+        bullets: [
+          "Let the engine idle two to three minutes before you shut it down. Cummins says this cools the bearings.",
+          "Change oil and filters on your engine maker's schedule, with the oil they recommend.",
+          "Take it easy on a cold start, so oil reaches the turbo before you work the engine.",
+          "If your engine manual says something different, follow the manual.",
+        ],
+      },
+      {
+        heading: "Good to know",
+        paragraphs: ["Truckling's founder also owns a turbo parts business. Nothing is for sale on this page."],
+      },
+    ],
+    related: [
+      { label: "Turbo Health: causes, and how to choose between a rebuild and a replacement", url: "/turbo-health" },
+      { label: "Startup checklist", url: "/start" },
+      { label: "Keep up with your paperwork dates in the deadline tracker", url: "/tracker" },
+    ],
+    sources: [
+      { label: "Cummins: Holset Turbocharger Troubleshooting Matrix", url: "https://www.cummins.com/sites/default/files/2019-04/5544153_0718.pdf" },
+      { label: "Cummins: Holset Turbocharger Failure Diagnosis Guidelines", url: "https://www.cummins.com/sites/default/files/2019-04/5544148_0718.pdf" },
+      { label: "Garrett: Why do turbochargers fail?", url: "https://www.garrettmotion.com/news/newsroom/article/why-do-turbochargers-fail" },
+      { label: "Garrett: Turbo diagnostics", url: "https://www.garrettmotion.com/turbo-replacement/turbo-diagnostics" },
+    ],
+    lastVerified: VERIFIED,
+  },
 ];
 
 export const getGuide = (slug: string) => guides.find((g) => g.slug === slug) ?? null;
+
+/** The guide's video, or null if there's no link yet. */
+export const guideVideo = (slug: string) => parseVideo(guideVideos[slug]);

@@ -30,6 +30,10 @@ const KEYWORDS: Record<string, string> = {
   "form-2290": "heavy vehicle use tax hvut schedule 1 irs 2290 ein",
   "usdot-number-suffixes": "suffix letters after number motus bcf",
   "mcs-150": "mcs150 biennial update due date two years usdot",
+  "ucr-explained": "unified carrier registration cost who base state arizona",
+  "ifta-for-first-timers": "fuel tax first time start renew renewal receipts records permit penalty",
+  "motus-step-by-step": "motus login claim link sign in identity verification how",
+  "turbo-warning-signs": "turbo signs symptoms noise",
   "fmcsa-scam-emails": "scam fraud phishing fake email call text letter suspicious real legit",
 };
 

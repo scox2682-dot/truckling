@@ -94,6 +94,10 @@ function Gate({ steps }: { steps: Step[] }) {
       <p>
         Sign in below to save your checklist and deadlines. No password needed. The checklist, tracker and lookup all work without an account, too.
       </p>
+      <p>
+        We&apos;ll email you a link. <strong>Open it on this same device, in this same browser.</strong> If your email app opens
+        it somewhere else, copy the link and paste it here instead. Then come back to this tab.
+      </p>
       <SignIn routing="hash" withSignUp fallbackRedirectUrl="/my-company" signUpFallbackRedirectUrl="/my-company" />
     </>
   );

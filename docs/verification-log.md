@@ -108,7 +108,42 @@ If a fact isn't here, it isn't on the site.
 - More than 90% of failures are oil-related; cold-start advice; warning about reconditioned units with non-original parts: Garrett, "Why do turbochargers fail?" First checks: Garrett, "Turbo diagnostics".
 - Meaning of "remanufactured": FTC guides, 16 CFR 20.3. Text read on Cornell LII; the site links to eCFR.
 
+### Guide: UCR explained (opened December 18, 2026)
+- 2026 and 2027 fee tables; brokers and leasing companies in the lowest bracket; pay before January 1; fee still due after, with possible state enforcement; help line 1-833-827-7526: plan.ucr.gov/fee-brackets.
+- 2027 fees effective October 1, 2026: Federal Register 2026-17893 (record read through the Federal Register's own API).
+- Who must register, private passenger carriers and intrastate-only not required, own goods and light vehicles still required, lighter vehicles ordinarily in the lowest bracket: plan.ucr.gov/do-i-need-to-register.
+- Vehicle definition (self-propelled; 10,001 lb alone or with trailer; placarded hazmat; more than 10 passengers), no proof needed in the truck, base-state rules for non-participating states: plan.ucr.gov/frequently-asked-questions. 41 participating states: plan.ucr.gov/participating-states.
+- UCR Board recommends states begin 2027 enforcement January 1, 2027: UCR Dispatch, December 11, 2026.
+- List every interstate commercial vehicle while biennial updates are paused: ucr.gov.
+
+### Guide: IFTA for first-timers (opened December 18, 2026)
+- Qualified vehicle, members (48 contiguous states, 10 provinces), base jurisdiction, license copy, two decals, trip permits, due dates, zero-activity returns, fuel and distance records, four-year retention: iftach.org/Carriers.
+- 2027 renewals must be filed before the end of 2026; January–February grace period covers displaying credentials only: IFTA memo, October 1, 2026.
+- Trip record contents (P540) and burden of proof in an audit (P520): IFTA Procedures Manual, January 2026.
+- Penalty of $50 or 10% of delinquent taxes, whichever is greater (R1220), trip permits (R310), recreational vehicles excluded (R249): IFTA Articles of Agreement, January 2025.
+- Arizona: $10 application, $10 yearly renewal, calendar-year credentials, permit needed for each member state without a license: azdot.gov Motor Carrier Services FAQ.
+- January 31, 2027 is a Sunday, so the return is due February 1 under the next-business-day rule.
+
+### Guide: Motus, step by step (opened December 18, 2026)
+- Three-step overview, USDOT Wizard, what Motus is for: fmcsa.dot.gov/registration/move-motus (updated May 18, 2026).
+- What to have ready, sign-in button, second check, identity step, enrollment centers, profile tips, the three starting choices: Motus Quick-Start job aid, May 2026.
+- Claiming steps and the same-email rule: How to Claim Your USDOT Number job aid, May 2026.
+- Service-provider mix-up and how to close that account, card-only payments: Registration Alerts (updated October 12, 2026).
+- No USDOT PIN; Login.gov required; old registration tools closed: Registration Modernization FAQs.
+- Launch date and biennial update pause: temporary suspension page (updated September 10, 2026).
+- USDOT number is free: AskFMCSA (that answer updated December 15, 2026). $300 per authority type: checked earlier the same day, listed above.
+
+### Guide: Heavy-duty turbo warning signs (opened December 18, 2026)
+- Symptoms, other causes, first checks: Cummins bulletin 5544153 and Garrett "Turbo diagnostics".
+- Don't run a suspect or noisy turbo, noise often from leaks, two to three minute idle, fix the root cause: Cummins bulletin 5544148.
+- More than 90% oil-related: Garrett, "Why do turbochargers fail?"
+- "What to tell your mechanic" is general advice, not a sourced claim.
+
 ## Could NOT verify (left off the site)
+- UCR: fines for not registering (set by each state); whether the pending court challenge to the 2027 fees will change anything. The UCR Plan home page still listed the 2026 amounts in its 2027 fee box on December 18, 2026. The guide follows the fee page and the Federal Register.
+- IFTA: fees in states other than Arizona, and interest rates.
+- Motus: how long the ID check or an application takes, and current contact center hours (FMCSA pages disagree). The screens themselves need a login, so the steps come from FMCSA's job aids.
+- Turbo: what repairs cost, how long a turbo lasts, and what each smoke color means.
 - Turbo prices, typical turbo lifespan in miles, and which smoke color points to which fault.
 - The live QCMobile connection. It is written from FMCSA's docs but has not run against the real service, because we don't have a key yet.
 - How the biennial schedule applies to new Motus numbers with letter suffixes. FMCSA's schedule uses the digits; no official page addresses suffixes directly. The site tells users to check the due date shown in their Motus company record.
