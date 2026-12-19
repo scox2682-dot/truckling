@@ -35,6 +35,49 @@ New carriers drown in paperwork: USDOT numbers, MC authority, BOC-3, UCR, IFTA. 
 
 Before drafting one, read and follow the rules in [docs/guide-topics.md](docs/guide-topics.md). Drafts wait on a branch until Sam approves them.
 
+## How it's built
+
+### The site
+
+Truckling is a Next.js site hosted on Vercel. Here's what happens when someone looks up a carrier:
+
+```mermaid
+flowchart TD
+    A["You enter a USDOT or MC number"] --> B["Truckling checks the format"]
+    B --> C["Quick check:<br>monthly company file + authority file"]
+    B --> D["Full check:<br>company census file + authority file"]
+    C --> E["Basics show first"]
+    D --> F["USDOT status and safety rating fill in"]
+    E --> G["One results page, with the data's date<br>and links to confirm it on FMCSA's sites"]
+    F --> G
+```
+
+Both checks start at the same time, because the full file can be slow. All of the data comes from FMCSA's public files, and answers are saved for a few hours so repeat lookups are faster.
+
+### The videos
+
+Short videos hosted by the raccoon are in the works. Each one gets checked by software before a person signs off:
+
+```mermaid
+flowchart TD
+    A["Script, with facts checked<br>against the live site"] --> B["Raccoon art, clips and voice<br>made in Higgsfield"]
+    A --> C["Screens captured<br>from the real site"]
+    B --> D["Rough cut put together<br>with ffmpeg"]
+    C --> D
+    D --> E["Automatic check"]
+    E --> F{"Sam reviews it"}
+    F -->|"Needs work"| D
+    F -->|"Approved"| G["Ready to publish"]
+```
+
+The automatic check reuses the speech-to-text setup from a video clipping app Sam built earlier. It:
+
+- **Listens twice.** One pass knows trucking terms like USDOT and FMCSA, and the other doesn't. Where they disagree, a viewer might mishear the word too.
+- **Looks for mistakes** like dead air, black screens and frozen frames, and measures the loudness.
+- **Saves timestamped stills,** so every scene can be looked over without scrubbing through the video.
+
+It reports problems and never changes the video. The checker runs on Sam's computer and isn't part of this repo.
+
 ## Who built it
 
 [Sam](https://trucklinghq.com/about), a business developer in Mesa, Arizona, with [Claude Code](https://claude.com/claude-code).
