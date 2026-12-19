@@ -39,6 +39,11 @@ export default function Disclaimer() {
           rule that applies to you. Only the agencies can decide that.
         </p>
 
+        <h2>Turbo tips</h2>
+        <p>
+          Our Turbo Health tips are general information, not a diagnosis. Have a qualified mechanic check your truck.
+        </p>
+
         <h2>Check the source</h2>
         <p>
           We work hard to keep information accurate and show the date we last checked it. But mistakes happen,

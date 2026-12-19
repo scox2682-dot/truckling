@@ -27,10 +27,6 @@ export default function Privacy() {
             those reminders and nothing else.
           </li>
           <li>
-            <strong>Quote requests</strong>, only if you fill out a &ldquo;Request a quote&rdquo; form. We keep
-            what you type so we can reply.
-          </li>
-          <li>
             <strong>Details you type into our tools</strong>, like a USDOT number for a lookup. We use
             it to fetch public records and show you results. We leave out owner names, phone numbers, emails and street
             addresses, even when the public files include them. What you enter in the deadline tracker stays in your
@@ -57,7 +53,7 @@ export default function Privacy() {
 
         <h2>Who helps us run the site</h2>
         <p>
-          The site is hosted by Vercel. Email signups and quote requests are stored with a third-party database
+          The site is hosted by Vercel. Email signups are stored with a third-party database
           service. These companies process data for us under their own privacy terms.
         </p>
 

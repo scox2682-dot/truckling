@@ -2,14 +2,14 @@ import "server-only";
 import { promises as fs } from "fs";
 import path from "path";
 
-// Where signups and quote requests are saved.
+// Where email signups are saved.
 //
 // On Vercel: connect a free Upstash Redis database (Vercel dashboard → Storage → Upstash for Redis).
 // Vercel then adds KV_REST_API_URL and KV_REST_API_TOKEN to the project automatically.
 //
 // On your own computer, with no database connected, records go to the .data/ folder (never committed).
 
-type Collection = "subscribers" | "quotes";
+type Collection = "subscribers";
 
 function redisConfig() {
   const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;

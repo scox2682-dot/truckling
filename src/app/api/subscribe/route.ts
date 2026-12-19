@@ -1,6 +1,6 @@
+import { cleanEmail, isBot } from "@/lib/forms";
 import { saveRecord, storageReady } from "@/lib/storage";
 
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const ALLOWED_ITEMS = new Set(["biennial", "ucr", "ifta", "hvut", "clearinghouse"]);
 
 export async function POST(req: Request) {
@@ -11,13 +11,13 @@ export async function POST(req: Request) {
     return Response.json({ ok: false, error: "Something went wrong. Try again?" }, { status: 400 });
   }
 
-  // Honeypot: real people never fill in this hidden field.
-  if (typeof body.website === "string" && body.website.trim() !== "") {
-    return Response.json({ ok: true });
+  if (!body || typeof body !== "object") {
+    return Response.json({ ok: false, error: "Something went wrong. Try again?" }, { status: 400 });
   }
+  if (isBot(body)) return Response.json({ ok: true });
 
-  const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
-  if (!email || email.length > 254 || !EMAIL.test(email)) {
+  const email = cleanEmail(body.email);
+  if (!email) {
     return Response.json({ ok: false, error: "That email doesn't look right. Mind checking it?" }, { status: 400 });
   }
   if (body.consent !== true) {

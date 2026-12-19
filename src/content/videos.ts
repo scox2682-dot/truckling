@@ -8,15 +8,17 @@ export const videos: {
   home: Video[];
   tracker: Video[];
   lookup: Video[];
+  turbo: Video[];
   steps: Record<string, Video[]>; // key: checklist step slug, e.g. "motus-account"
 } = {
   home: [],
   tracker: [],
   lookup: [],
+  turbo: [],
   steps: {},
 };
 
-export type Placement = "home" | "tracker" | "lookup" | `step:${string}`;
+export type Placement = "home" | "tracker" | "lookup" | "turbo" | `step:${string}`;
 
 export const videosFor = (p: Placement): Video[] =>
-  p.startsWith("step:") ? (videos.steps[p.slice(5)] ?? []) : videos[p as "home" | "tracker" | "lookup"];
+  p.startsWith("step:") ? (videos.steps[p.slice(5)] ?? []) : videos[p as "home" | "tracker" | "lookup" | "turbo"];

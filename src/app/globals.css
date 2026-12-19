@@ -61,6 +61,7 @@ img { max-width: 100%; height: auto; }
 @media (max-width: 479px) {
   .site-header .container { row-gap: 0; }
   .nav { width: 100%; flex-wrap: nowrap; justify-content: space-between; gap: 0; margin: 0 -6px; }
+  .nav-more { display: none; }
   .nav a { padding: 8px 6px; font-size: 0.9rem; white-space: nowrap; }
 }
 .nav a:hover, .nav a[aria-current="page"] { background: var(--sand); color: var(--teal); }
@@ -195,6 +196,12 @@ legend { font-weight: 700; margin-bottom: 8px; }
 .video-cover { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 16px; color: var(--white); font: inherit; cursor: pointer; }
 .video-title { font-family: var(--font-nunito), sans-serif; font-weight: 800; font-size: 1.15rem; line-height: 1.25; }
 .video-placeholder { border: 2px dashed #C9B48E; border-radius: var(--radius); padding: 14px 18px; margin: 20px 0; color: var(--muted); font-size: 0.9rem; }
+
+/* Turbo Health */
+.turbo .card ul { margin: 0; padding-left: 1.2em; }
+.turbo tbody th { background: var(--sand); color: var(--teal); }
+.turbo td { min-width: 150px; vertical-align: top; }
+.check-first { font-weight: 700; margin-bottom: 4px; }
 
 /* Footer */
 .site-footer { background: var(--teal-dark); color: #E7EFEF; padding: 32px 0; font-size: 0.92rem; }

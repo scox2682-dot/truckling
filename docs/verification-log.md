@@ -95,7 +95,15 @@ If a fact isn't here, it isn't on the site.
 - "Data as of" is the older of the two files' Last-Modified dates.
 - QCMobile API paths and fields: mobile.fmcsa.dot.gov/QCDevsite/docs/qcApi and /apiElements.
 
+### Turbo Health (manufacturer and FTC sources)
+- Symptoms, and that other parts often cause them: Cummins Holset Troubleshooting Matrix, bulletin 5544153 Rev 03 (7/18).
+- Don't run an engine with a suspect or noisy turbo; causes of failure; idle 2 to 3 minutes before shutdown; fix the root cause: Cummins Holset Failure Diagnosis Guidelines, bulletin 5544148 Rev 06 (7/18).
+- New vs. reman vs. rebuild (cost direction, core return, downtime): Cummins bulletin 5410813 (5/18). It describes Cummins' own products, so the site uses "usually" and gives no percentages.
+- More than 90% of failures are oil-related; cold-start advice; warning about reconditioned units with non-original parts: Garrett, "Why do turbochargers fail?" First checks: Garrett, "Turbo diagnostics".
+- Meaning of "remanufactured": FTC guides, 16 CFR 20.3. Text read on Cornell LII; the site links to eCFR.
+
 ## Could NOT verify (left off the site)
+- Turbo prices, typical turbo lifespan in miles, and which smoke color points to which fault.
 - The live QCMobile connection. It is written from FMCSA's docs but has not run against the real service, because we don't have a key yet.
 - How the biennial schedule applies to new Motus numbers with letter suffixes. FMCSA's schedule uses the digits; no official page addresses suffixes directly. The site tells users to check the due date shown in their Motus company record.
 - When FMCSA will end the temporary biennial-update suspension.
