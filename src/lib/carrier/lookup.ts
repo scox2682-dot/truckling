@@ -26,7 +26,9 @@ type Row = Record<string, unknown>;
 
 async function openData(dataset: string, params: Record<string, string>) {
   const url = `${OPEN_DATA}/${dataset}.json?${new URLSearchParams({ $limit: "100", ...params })}`;
-  const res = await fetchWithRetry(url);
+  // A free app token gives us our own request limit. Without one we share a small one with other sites.
+  const token = process.env.OPEN_DATA_APP_TOKEN?.trim();
+  const res = await fetchWithRetry(url, { headers: token ? { "X-App-Token": token } : undefined });
   if (!res.ok) throw new Error(`Open data ${dataset} returned ${res.status}`);
   return { rows: (await res.json()) as Row[], modified: res.headers.get("last-modified") };
 }
