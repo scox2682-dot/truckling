@@ -109,7 +109,7 @@ export function searchReply(question: string): Reply {
     links: [
       { label: "Startup checklist", url: "/start" },
       { label: "Deadline tracker", url: "/tracker" },
-      { label: "FMCSA contact center", url: "https://www.fmcsa.dot.gov/ask" },
+      { label: "FMCSA contact center", url: "https://www.fmcsa.dot.gov/contact-us" },
     ],
   };
 }

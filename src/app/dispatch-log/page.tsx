@@ -8,7 +8,7 @@ import { readChatStats } from "@/lib/chat/ai";
 import { MONTHLY_CAP_DOLLARS } from "@/lib/chat/settings";
 import { redisConfig } from "@/lib/storage";
 
-export const metadata: Metadata = { title: "Dispatch log", robots: { index: false, follow: false } };
+export const metadata: Metadata = { robots: { index: false, follow: false } };
 export const instant = false; // private, and different every time
 
 /** Only the owner, signed in with the verified address in ADMIN_EMAIL. Everyone else sees "page not found". */
