@@ -1,0 +1,14 @@
+// Prints tool use and signups for the last 30 days. Run with: npm run stats
+// Reads the database settings from .env.local (never committed).
+const url = process.env.KV_REST_API_URL, token = process.env.KV_REST_API_TOKEN;
+if (!url || !token) throw new Error("No database settings found in .env.local");
+const redis = async (cmd) => (await (await fetch(url, { method: "POST", headers: { Authorization: `Bearer ${token}` }, body: JSON.stringify(cmd) })).json()).result;
+
+const totals = {};
+for (let i = 0; i < 30; i++) {
+  const day = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Phoenix" }).format(new Date(Date.now() - i * 864e5));
+  const flat = (await redis(["HGETALL", `truckling:tally:${day}`])) ?? [];
+  for (let j = 0; j < flat.length; j += 2) totals[flat[j]] = (totals[flat[j]] ?? 0) + Number(flat[j + 1]);
+}
+console.log("Last 30 days:", totals);
+console.log("People on the email list:", await redis(["HLEN", "truckling:subscribers"]));

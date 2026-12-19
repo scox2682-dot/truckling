@@ -1,6 +1,8 @@
 import Link from "next/link";
+import JsonLd from "@/components/JsonLd";
 import Mascot from "@/components/Mascot";
 import VideoSlot from "@/components/VideoSlot";
+import { homeData } from "@/lib/seo";
 
 const tools: { tag: string; title: string; body: string; href?: string }[] = [
   {
@@ -32,6 +34,7 @@ const tools: { tag: string; title: string; body: string; href?: string }[] = [
 export default function Home() {
   return (
     <>
+      <JsonLd data={homeData} />
       <section className="hero">
         <div className="container">
           <div>

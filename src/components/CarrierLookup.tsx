@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { Authority, Carrier } from "@/lib/carrier/normalize";
+import { count } from "@/lib/count";
 import { prettyIso } from "@/lib/deadlines";
 
 type State = { s: "idle" } | { s: "loading" } | { s: "error"; message: string } | { s: "done"; carrier: Carrier };
@@ -20,6 +21,7 @@ export default function CarrierLookup() {
   async function search(text: string, kind: "dot" | "mc") {
     const id = ++latest.current;
     setState({ s: "loading" });
+    count("lookup");
     const qs = new URLSearchParams({ q: text.trim(), type: kind });
     window.history.replaceState(null, "", `?${qs}`);
     let next: State;

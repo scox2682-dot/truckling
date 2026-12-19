@@ -7,9 +7,11 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "stats": "node --env-file=.env.local scripts/stats.mjs",
     "test": "node --test tests/*.test.mts"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",

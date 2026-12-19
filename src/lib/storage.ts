@@ -33,6 +33,13 @@ export function storageReady() {
   return Boolean(redisConfig()) || process.env.NODE_ENV !== "production";
 }
 
+/** Add one to today's count for an event. No visitor details are kept. Does nothing without a database. */
+export async function addToTally(event: string) {
+  if (!redisConfig()) return;
+  const day = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Phoenix" }).format(new Date());
+  await redis(["HINCRBY", `truckling:tally:${day}`, event, 1]);
+}
+
 /** Save a record. `key` de-duplicates (e.g. the email address); without it every record is kept. */
 export async function saveRecord(collection: Collection, record: Record<string, unknown>, key?: string) {
   const value = JSON.stringify(record);

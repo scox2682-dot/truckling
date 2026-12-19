@@ -1,8 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Nunito } from "next/font/google";
 import "./globals.css";
+import AdSlot from "@/components/AdSlot";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+import VisitorStats from "@/components/VisitorStats";
 import { site } from "@/lib/site";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
@@ -15,6 +17,9 @@ export const metadata: Metadata = {
     template: "%s | Truckling",
   },
   description: site.description,
+  alternates: { canonical: "./" },
+  openGraph: { type: "website", siteName: site.name, locale: "en_US", url: "./" },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
@@ -27,8 +32,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         <a href="#main" className="skip-link">Skip to content</a>
         <SiteHeader />
+        <AdSlot placement="header" />
         <main id="main">{children}</main>
         <SiteFooter />
+        <VisitorStats />
       </body>
     </html>
   );

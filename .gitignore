@@ -43,3 +43,5 @@ next-env.d.ts
 
 # local signup/quote storage (development only)
 .data/
+
+.vercel

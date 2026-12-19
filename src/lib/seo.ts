@@ -1,0 +1,45 @@
+import { site } from "./site";
+
+/** "December 18, 2026" → "2026-12-18" */
+export function isoDay(text: string): string {
+  return new Date(`${text} UTC`).toISOString().slice(0, 10);
+}
+
+const founder = { "@type": "Person", name: site.founder };
+const publisher = {
+  "@type": "Organization",
+  name: site.name,
+  url: site.url,
+  logo: `${site.url}${site.mascots.badge.src}`,
+  founder,
+};
+
+export const homeData = {
+  "@context": "https://schema.org",
+  "@graph": [{ "@type": "WebSite", name: site.name, url: site.url, description: site.description }, publisher],
+};
+
+export const articleData = (a: { title: string; description: string; path: string; lastVerified: string; parent?: { name: string; path: string } }) => ({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      headline: a.title,
+      description: a.description,
+      url: `${site.url}${a.path}`,
+      image: `${site.url}/opengraph-image.png`,
+      dateModified: isoDay(a.lastVerified),
+      author: founder,
+      publisher,
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [{ name: "Home", path: "" }, ...(a.parent ? [a.parent] : []), { name: a.title, path: a.path }].map((c, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: c.name,
+        item: `${site.url}${c.path}`,
+      })),
+    },
+  ],
+});

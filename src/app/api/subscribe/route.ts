@@ -1,5 +1,5 @@
 import { cleanEmail, isBot } from "@/lib/forms";
-import { saveRecord, storageReady } from "@/lib/storage";
+import { addToTally, saveRecord, storageReady } from "@/lib/storage";
 
 const ALLOWED_ITEMS = new Set(["biennial", "ucr", "ifta", "hvut", "clearinghouse"]);
 
@@ -32,6 +32,7 @@ export async function POST(req: Request) {
   try {
     // Only the email, which reminders they want, and when. No USDOT number or other details.
     await saveRecord("subscribers", { email, items, consent: true, signedUpAt: new Date().toISOString() }, email);
+    await addToTally("email_signup").catch(() => {});
   } catch (e) {
     console.error("subscribe failed", e);
     return Response.json({ ok: false, error: "We couldn't save that just now. Try again in a minute." }, { status: 500 });

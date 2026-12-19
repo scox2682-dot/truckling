@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { count } from "@/lib/count";
 import Mascot from "./Mascot";
 
 // Nothing loads from YouTube until someone presses play. Keeps pages fast and visits private.
@@ -18,7 +19,7 @@ export default function VideoPlayer({ id, title }: { id: string; title: string }
     );
   }
   return (
-    <button type="button" className="video video-cover" onClick={() => setPlaying(true)} aria-label={`Play video: ${title}`}>
+    <button type="button" className="video video-cover" onClick={() => { count("video_play"); setPlaying(true); }} aria-label={`Play video: ${title}`}>
       <Mascot pose="thumbsUp" size={120} decorative />
       <span className="video-title">{title}</span>
       <span className="btn">▶ Play</span>

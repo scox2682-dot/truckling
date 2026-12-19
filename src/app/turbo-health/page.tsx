@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
+import AdSlot from "@/components/AdSlot";
+import JsonLd from "@/components/JsonLd";
 import Mascot from "@/components/Mascot";
 import VideoSlot from "@/components/VideoSlot";
 import { causes, lastVerified, options, signs, sources } from "@/content/turbo";
+import { articleData } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Turbo Health: signs of a failing truck turbo",
@@ -12,6 +15,7 @@ export const metadata: Metadata = {
 export default function TurboHealth() {
   return (
     <div className="turbo">
+      <JsonLd data={articleData({ title: "Turbo Health: signs of a failing truck turbo", description: metadata.description!, path: "/turbo-health", lastVerified })} />
       <section className="page-head">
         <div className="container head-with-art">
           <div>
@@ -45,6 +49,7 @@ export default function TurboHealth() {
         </div>
 
         <VideoSlot placement="turbo" />
+        <AdSlot placement="article" />
 
         <div className="prose">
           <h2>What kills a turbo</h2>

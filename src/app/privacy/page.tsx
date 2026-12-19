@@ -33,8 +33,9 @@ export default function Privacy() {
             browser.
           </li>
           <li>
-            <strong>Basic visit counts.</strong> We use privacy-friendly analytics that count visits without
-            cookies and without tracking you across other sites.
+            <strong>Basic visit counts.</strong> We use Vercel&apos;s analytics to count visits, without cookies
+            and without tracking you across other sites. We also keep a plain tally of how often each tool gets used,
+            never who used it or what they typed.
           </li>
         </ul>
 

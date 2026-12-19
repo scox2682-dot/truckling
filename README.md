@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Truckling
 
-## Getting Started
+**A free, plain-English guide for people starting and running a small U.S. trucking company.**
 
-First, run the development server:
+Visit: [trucklinghq.com](https://trucklinghq.com)
+
+![Truckling home page, with a raccoon dispatcher in a headset](docs/screenshots/home.png)
+
+New carriers drown in paperwork: USDOT numbers, MC authority, BOC-3, UCR, IFTA. Miss a date and a truck can sit. Truckling turns all that into short steps, reminders and free tools, hosted by a raccoon dispatcher.
+
+## What it does
+
+| | |
+|---|---|
+| **Startup checklist** | Nine steps in order. Each one links to the official page where you file. |
+| **Deadline tracker** | Enter a USDOT number and get your own dates in green, amber or red, plus a calendar download. |
+| **DOT / MC lookup** | Look up a carrier's status, authority and insurance on file, from FMCSA's daily public data. |
+| **Turbo Health** | Is it the turbo, or something cheaper? What to check first. |
+
+<p>
+  <img src="docs/screenshots/tracker.png" width="49%" alt="Deadline tracker with color-coded due dates">
+  <img src="docs/screenshots/lookup.png" width="49%" alt="Carrier lookup result">
+</p>
+
+## Why you can trust it
+
+- **Every rule is checked against an official source** and shows a "last verified" date. See the [verification log](docs/verification-log.md), including what couldn't be confirmed.
+- **Private by design.** No SSNs, USDOT PINs or passwords, ever. Tracker details stay in your browser. The lookup leaves out owners' names, phones, emails and street addresses.
+- **Independent.** Truckling is not affiliated with FMCSA, USDOT or any government agency. It never files anything for you.
+
+## Who built it
+
+[Sam Cox](https://trucklinghq.com/about), a business developer in Mesa, Arizona, with [Claude Code](https://claude.com/claude-code).
+
+---
+
+<details>
+<summary><strong>For developers</strong></summary>
+
+Next.js 16 (App Router), React 19, TypeScript and plain CSS. Hosted on Vercel.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm test        # deadline rules, lookup parsing, form checks
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+No settings are needed to run it locally. Optional ones are listed in [.env.example](.env.example).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Where | What |
+|---|---|
+| `src/content/` | Checklist, turbo and video content |
+| `src/lib/deadlines.ts` | Deadline rules, tested in `tests/deadlines.test.mts` |
+| `src/lib/carrier/` | FMCSA open data lookup, with an optional live API |
+| `src/lib/ads.ts` | One switch for ad spots (off) |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+</details>
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+© 2026 Sam Cox. All rights reserved. The code is public to read. The Truckling name and raccoon artwork aren't free to reuse.

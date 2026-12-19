@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import AdSlot from "@/components/AdSlot";
+import JsonLd from "@/components/JsonLd";
 import Mascot from "@/components/Mascot";
 import IndependenceNotice from "@/components/IndependenceNotice";
 import VideoSlot from "@/components/VideoSlot";
 import { getStep, steps } from "@/content/checklist";
+import { articleData } from "@/lib/seo";
 
 // Every step page is prerendered at build time, so a blocking route is fine here.
 export const instant = false;
@@ -28,6 +31,15 @@ export default async function StepPage({ params }: PageProps<"/start/[slug]">) {
 
   return (
     <>
+      <JsonLd
+        data={articleData({
+          title: step.title,
+          description: step.short,
+          path: `/start/${step.slug}`,
+          lastVerified: step.lastVerified,
+          parent: { name: "Checklist", path: "/start" },
+        })}
+      />
       <section className="page-head">
         <div className="container">
           <p className="eyebrow">
@@ -75,6 +87,8 @@ export default async function StepPage({ params }: PageProps<"/start/[slug]">) {
             </section>
           ))}
 
+          <AdSlot placement="article" />
+
           {step.action && (
             <p className="action">
               <a className="btn" href={step.action.url} target="_blank" rel="noopener noreferrer">
@@ -103,6 +117,7 @@ export default async function StepPage({ params }: PageProps<"/start/[slug]">) {
             {next ? <Link href={`/start/${next.slug}`}>{next.title} →</Link> : <Link href="/start">Back to all steps →</Link>}
           </nav>
         </div>
+        <AdSlot placement="sidebar" />
       </div>
     </>
   );

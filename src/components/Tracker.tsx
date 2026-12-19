@@ -5,6 +5,7 @@ import {
   buildCards, monthName, prettyIso, toIcs, todayLocal, upcomingEvents, biennialSchedule,
   type DeadlineCard, type TrackerInput,
 } from "@/lib/deadlines";
+import { count } from "@/lib/count";
 import SignupForm from "./SignupForm";
 
 const STORE_KEY = "truckling-tracker-v1";
@@ -59,12 +60,16 @@ export default function Tracker() {
     });
   }, [input, today]);
 
-  const set = <K extends keyof TrackerInput>(k: K, v: TrackerInput[K]) => setInput((s) => ({ ...s, [k]: v }));
+  const set = <K extends keyof TrackerInput>(k: K, v: TrackerInput[K]) => {
+    count("tracker_used"); // just "someone used it", never what they typed
+    setInput((s) => ({ ...s, [k]: v }));
+  };
   const markDone = (key: string) => setInput((s) => ({ ...s, done: { ...s.done, [key]: true } }));
   const usdotSchedule = input.usdot ? biennialSchedule(input.usdot) : null;
 
   const downloadIcs = () => {
     if (!today) return;
+    count("calendar_download");
     const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
     const blob = new Blob([toIcs(upcomingEvents(input, today), stamp)], { type: "text/calendar" });
     const a = document.createElement("a");

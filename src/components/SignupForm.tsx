@@ -22,7 +22,6 @@ export default function SignupForm({ items }: { items: string[] }) {
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.ok) {
         setState("done");
-        (window as unknown as { plausible?: (e: string) => void }).plausible?.("Email Signup");
       } else {
         setState("error");
         setMessage(data.error || "Something went wrong. Try again?");
