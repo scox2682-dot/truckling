@@ -71,7 +71,7 @@ export default function CarrierLookup() {
       </form>
 
       <div aria-live="polite">
-        {state.s === "loading" && <p className="fine-muted">Checking the public records…</p>}
+        {state.s === "loading" && <p className="fine-muted">Checking the public records. This can take a few seconds…</p>}
         {state.s === "error" && <p className="notice notice-error">{state.message}</p>}
         {state.s === "done" && <Result c={state.carrier} />}
       </div>

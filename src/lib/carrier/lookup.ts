@@ -1,6 +1,7 @@
 import "server-only";
 import { cacheLife } from "next/cache";
 import { buildCarrier, normalizeLive, oldestDate, type Carrier, type Live, type Query } from "./normalize";
+import { fetchWithRetry } from "./retry";
 
 // Carrier lookup.
 //
@@ -25,7 +26,7 @@ type Row = Record<string, unknown>;
 
 async function openData(dataset: string, params: Record<string, string>) {
   const url = `${OPEN_DATA}/${dataset}.json?${new URLSearchParams({ $limit: "100", ...params })}`;
-  const res = await fetch(url, { signal: AbortSignal.timeout(8000) });
+  const res = await fetchWithRetry(url);
   if (!res.ok) throw new Error(`Open data ${dataset} returned ${res.status}`);
   return { rows: (await res.json()) as Row[], modified: res.headers.get("last-modified") };
 }
@@ -59,9 +60,8 @@ async function fromOpenData(kind: "dot" | "docket", prefix: string, number: stri
       carrier: buildCarrier(dot, census.rows[0] ?? null, auth.rows, oldestDate([census.modified, auth.modified])),
     };
   } catch (e) {
-    cacheLife("seconds"); // don't remember a failure
     console.error("lookup: open data failed:", e instanceof Error ? e.message : "unknown");
-    return { ok: false };
+    throw e; // a failure passed back this way is never remembered
   }
 }
 
@@ -88,7 +88,7 @@ async function fromLive(dot: string): Promise<Live | null> {
 }
 
 export async function lookupCarrier(q: Query): Promise<Outcome> {
-  const base = await fromOpenData(q.kind, q.kind === "docket" ? q.prefix : "", q.number);
+  const base = await fromOpenData(q.kind, q.kind === "docket" ? q.prefix : "", q.number).catch((): Outcome => ({ ok: false }));
   if (!base.ok || !base.carrier) return base;
   return { ok: true, carrier: { ...base.carrier, live: await fromLive(base.carrier.dot) } };
 }
