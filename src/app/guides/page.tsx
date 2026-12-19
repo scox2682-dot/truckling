@@ -5,7 +5,7 @@ import { guides } from "@/content/guides";
 
 export const metadata: Metadata = {
   title: "Trucking guides",
-  description: "Short answers to the questions truckers ask most: MCS-150 due dates, UCR fees, IFTA, Motus, fake FMCSA emails, and the signs of a failing turbo.",
+  description: "Short answers to the questions truckers ask most: who needs a USDOT number, MCS-150 due dates, UCR fees, IFTA, Motus, fake FMCSA emails, and the signs of a failing turbo.",
 };
 
 const all = [

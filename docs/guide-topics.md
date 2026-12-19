@@ -17,7 +17,7 @@ These rules win if a task's own instructions say something different.
 
 | Topic | Status |
 |---|---|
-| Do I need a USDOT number? | todo |
+| Do I need a USDOT number? | drafted |
 | Motus: FMCSA's new registration system, step by step | published |
 | MC authority: what it is and when you need it | todo |
 | BOC-3 explained | todo |

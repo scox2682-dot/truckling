@@ -7,6 +7,7 @@ export type GuideVideo = { link: string; uploaded: string };
 
 export const guideVideos: Record<string, GuideVideo> = {
   "mcs-150": { link: "", uploaded: "" },
+  "usdot-number": { link: "", uploaded: "" },
   "fmcsa-scam-emails": { link: "", uploaded: "" },
   "ucr-explained": { link: "", uploaded: "" },
   "ifta-for-first-timers": { link: "", uploaded: "" },
