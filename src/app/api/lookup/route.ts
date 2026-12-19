@@ -1,6 +1,8 @@
 import type { NextRequest } from "next/server";
-import { lookupCarrier } from "@/lib/carrier/lookup";
+import { lookupCarrier, quickCarrier } from "@/lib/carrier/lookup";
 import { parseQuery } from "@/lib/carrier/normalize";
+
+export const maxDuration = 60; // FMCSA's big census file is slow
 
 const reply = (body: object, status: number, cache: string) =>
   Response.json(body, { status, headers: { "Cache-Control": cache } });
@@ -14,6 +16,12 @@ export async function GET(req: NextRequest) {
       400,
       "no-store",
     );
+  }
+
+  // The page asks for this and the full answer together, and shows this one while it waits.
+  if (params.get("quick") === "1") {
+    const carrier = await quickCarrier(query);
+    return carrier ? reply({ ok: true, carrier }, 200, "public, s-maxage=3600") : reply({ ok: false }, 404, "no-store");
   }
 
   const result = await lookupCarrier(query);

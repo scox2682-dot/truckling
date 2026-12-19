@@ -109,6 +109,7 @@ Re-checked against the live pages on December 19, 2026. fmcsa.dot.gov's copy of 
 
 ### Carrier lookup (data.transportation.gov; FMCSA data dictionaries)
 - Company Census File (dataset az4n-8mr2), "MCMIS Company Census File Data Dictionary", Rev 8, 1/23/2026. Status A/I/P = Active/Inactive/Pending. Operation A = interstate, B = intrastate hazmat, C = intrastate non-hazmat. Safety rating S/C/U = Satisfactory/Conditional/Unsatisfactory.
+- SMS Input, Motor Carrier Census Information (dataset kjg3-diqy), FMCSA's description: monthly run, active interstate and intrastate hazmat carriers. No USDOT status or safety rating, so the lookup shows those as still checking. Used for the quick first answer. Opened December 19, 2026.
 - Motus Complete Carrier, All With History (dataset b7hi-urve), "USDOT Motus Operating Authority Data Dictionary", 5/18/2026. One row per authority. Targeted daily refresh by 9:30 AM ET. BIPD_FILE = BI&PD insurance on file; MIN_COV_AMOUNT = amount required.
 - The dictionary says amounts are in thousands, but the published values are whole dollars (e.g. 750000). Cross-check: USDOT 264184 shows 1,000,000.
 - Broker rows hold 75,000 in the BI&PD column alongside a bond flag, so the site never shows it as liability insurance.

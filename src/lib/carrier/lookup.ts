@@ -1,6 +1,6 @@
 import "server-only";
 import { cacheLife } from "next/cache";
-import { buildCarrier, normalizeLive, oldestDate, type Carrier, type Live, type Query } from "./normalize";
+import { buildCarrier, buildQuickCarrier, normalizeLive, oldestDate, type Carrier, type Live, type Query } from "./normalize";
 import { fetchWithRetry } from "./retry";
 
 // Carrier lookup.
@@ -13,6 +13,7 @@ import { fetchWithRetry } from "./retry";
 
 const OPEN_DATA = "https://data.transportation.gov/resource";
 const CENSUS = "az4n-8mr2"; // Company Census File
+const MONTHLY = "kjg3-diqy"; // SMS Input - Motor Carrier Census Information. Small and fast, but monthly and active carriers only
 const AUTHORITY = "b7hi-urve"; // Motus Complete Carrier - All With History
 const QCMOBILE = "https://mobile.fmcsa.dot.gov/qc/services";
 
@@ -21,6 +22,9 @@ const CENSUS_FIELDS =
   "dot_number,legal_name,dba_name,phy_city,phy_state,status_code,carrier_operation,power_units,total_drivers,mcs150_date,safety_rating,safety_rating_date";
 const AUTHORITY_FIELDS =
   "usdot_number,docket_number,op_auth_type,op_auth_status,min_cov_amount,bipd_file,cargo_req,cargo_file,bond_req,bond_file,legal_name,dba_name,bus_city,bus_state_code";
+
+const MONTHLY_FIELDS =
+  "dot_number,legal_name,dba_name,phy_city,phy_state,carrier_operation,nbr_power_unit,driver_total,mcs150_date";
 
 type Row = Record<string, unknown>;
 
@@ -65,6 +69,27 @@ async function fromOpenData(kind: "dot" | "docket", prefix: string, number: stri
     console.error("lookup: open data failed:", e instanceof Error ? e.message : "unknown");
     throw e; // a failure passed back this way is never remembered
   }
+}
+
+/** Answers in about a second, without USDOT status or safety rating. Null means "not here", so wait for the full answer. */
+export async function quickCarrier(q: Query): Promise<Carrier | null> {
+  return fromQuickFiles(q.kind, q.kind === "docket" ? q.prefix : "", q.number).catch(() => null);
+}
+
+async function fromQuickFiles(kind: "dot" | "docket", prefix: string, number: string): Promise<Carrier | null> {
+  "use cache";
+  cacheLife("hours");
+  let dot = number;
+  if (kind === "docket") {
+    const found = await openData(AUTHORITY, { docket_number: `${prefix}${number}`, $select: "usdot_number", $limit: "1" });
+    if (!found.rows[0]?.usdot_number) return null;
+    dot = String(found.rows[0].usdot_number);
+  }
+  const [monthly, auth] = await Promise.all([
+    openData(MONTHLY, { dot_number: dot, $select: MONTHLY_FIELDS, $limit: "1" }),
+    openData(AUTHORITY, { usdot_number: dot, $select: AUTHORITY_FIELDS }),
+  ]);
+  return buildQuickCarrier(dot, monthly.rows[0] ?? null, auth.rows, oldestDate([monthly.modified, auth.modified]));
 }
 
 async function qcMobile(path: string, key: string) {

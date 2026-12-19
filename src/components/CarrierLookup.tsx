@@ -6,7 +6,7 @@ import type { Authority, Carrier } from "@/lib/carrier/normalize";
 import { count } from "@/lib/count";
 import { prettyIso } from "@/lib/deadlines";
 
-type State = { s: "idle" } | { s: "loading" } | { s: "error"; message: string } | { s: "done"; carrier: Carrier };
+type State = { s: "idle" } | { s: "loading" } | { s: "error"; message: string } | { s: "done"; carrier: Carrier; waiting?: boolean };
 
 const money = (n: number) => `$${n.toLocaleString("en-US")}`;
 const STATUS_CHIP: Record<string, string> = { Active: "green", Pending: "amber", Inactive: "brick" };
@@ -24,14 +24,33 @@ export default function CarrierLookup() {
     count("lookup");
     const qs = new URLSearchParams({ q: text.trim(), type: kind });
     window.history.replaceState(null, "", `?${qs}`);
+    // The quick answer covers the basics. It's dropped if the full one beats it or the person searches again.
+    let quick: Carrier | null = null;
+    let finished = false;
+    const early = fetch(`/api/lookup?${qs}&quick=1`)
+      .then((r) => r.json())
+      .then((d) => {
+        if (!d.ok) return;
+        quick = d.carrier;
+        if (!finished && id === latest.current) setState({ s: "done", carrier: d.carrier, waiting: true });
+      })
+      .catch(() => {});
     let next: State;
+    let failed = false;
     try {
       const res = await fetch(`/api/lookup?${qs}`);
       const data = await res.json();
+      failed = res.status >= 500;
       next = data.ok ? { s: "done", carrier: data.carrier } : { s: "error", message: data.error };
     } catch {
+      failed = true;
       next = { s: "error", message: "Couldn't reach us. Check your connection and try again." };
     }
+    if (failed) {
+      await early;
+      if (quick) next = { s: "done", carrier: quick };
+    }
+    finished = true;
     if (id === latest.current) setState(next); // ignore slow answers to an older search
   }
 
@@ -73,13 +92,14 @@ export default function CarrierLookup() {
       <div aria-live="polite">
         {state.s === "loading" && <p className="fine-muted">Checking the public records. This can take a few seconds…</p>}
         {state.s === "error" && <p className="notice notice-error">{state.message}</p>}
-        {state.s === "done" && <Result c={state.carrier} />}
+        {state.s === "done" && <Result c={state.carrier} waiting={state.waiting} />}
       </div>
     </div>
   );
 }
 
-function Result({ c }: { c: Carrier }) {
+function Result({ c, waiting }: { c: Carrier; waiting?: boolean }) {
+  const missing = waiting ? "Still checking…" : "Couldn't load";
   const facts: [string, string | null][] = [
     ["Location", [c.city, c.state].filter(Boolean).join(", ") || null],
     ["Type of operation", c.operation],
@@ -88,7 +108,7 @@ function Result({ c }: { c: Carrier }) {
     ["MCS-150 last updated", c.mcs150Date && prettyIso(c.mcs150Date)],
     [
       "Safety rating",
-      c.safetyRating ? `${c.safetyRating.rating}${c.safetyRating.date ? ` (${prettyIso(c.safetyRating.date)})` : ""}` : "None on file",
+      c.partial ? missing : c.safetyRating ? `${c.safetyRating.rating}${c.safetyRating.date ? ` (${prettyIso(c.safetyRating.date)})` : ""}` : "None on file",
     ],
   ];
   return (
@@ -98,11 +118,13 @@ function Result({ c }: { c: Carrier }) {
         {c.dbaName && <p>Also does business as {c.dbaName}</p>}
         <p className="carrier-status">
           <strong>USDOT {c.dot}</strong> {c.usdotStatus && <Chip status={c.usdotStatus} />}
+          {c.partial && <span className="fine-muted">Status: {missing}</span>}
         </p>
         <dl className="facts">
           {facts.map(([k, v]) => v && <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
         </dl>
-        {!c.safetyRating && <p className="fine-muted">No rating is common. Ratings come from an FMCSA review, and most carriers don&apos;t have one.</p>}
+        {c.partial && !waiting && <p className="fine-muted">FMCSA&apos;s file with the USDOT status and safety rating isn&apos;t answering right now. Try again in a minute, or check SAFER below.</p>}
+        {!c.partial && !c.safetyRating && <p className="fine-muted">No rating is common. Ratings come from an FMCSA review, and most carriers don&apos;t have one.</p>}
       </header>
 
       {c.live && (
@@ -136,7 +158,7 @@ function Result({ c }: { c: Carrier }) {
 
       <p className="fine-muted">
         {c.asOf && <strong>Data as of {prettyIso(c.asOf)}. </strong>}
-        Source: FMCSA&apos;s public data files, refreshed daily. An active USDOT number is not the same as authority to haul for hire. This is
+        Source: FMCSA&apos;s public data files{c.partial ? ". Company details here come from a monthly file." : ", refreshed daily."} An active USDOT number is not the same as authority to haul for hire. This is
         public information, not a recommendation. Before you book or sign, confirm it at the source.
       </p>
       <p className="card-actions">

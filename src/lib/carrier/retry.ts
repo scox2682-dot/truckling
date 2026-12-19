@@ -1,7 +1,7 @@
 // FMCSA's free data service sometimes says "too many requests" or is slow to answer. A short wait usually fixes it.
 
 const WAITS = [500, 1500, 3000]; // milliseconds before the 2nd, 3rd and 4th tries
-const TRY_LIMIT = 7000; // give up on one slow try after this long
+const TRY_LIMIT = 20000; // give up on one slow try after this long. FMCSA's big census file can take 19 seconds.
 const TOTAL_LIMIT = 22000; // don't start another try after this long
 
 type Options = { headers?: Record<string, string>; fetcher?: typeof fetch; waits?: number[]; tryLimit?: number };

@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { buildCarrier, isoDate, normalizeAuthority, normalizeLive, oldestDate, parseQuery } from "../src/lib/carrier/normalize.ts";
+import { buildCarrier,
+  buildQuickCarrier, isoDate, normalizeAuthority, normalizeLive, oldestDate, parseQuery } from "../src/lib/carrier/normalize.ts";
 
 test("parseQuery: the ways people type numbers", () => {
   const dot = { kind: "dot", number: "1234567" };
@@ -82,4 +83,16 @@ test("live API: documented field names and close variants", () => {
   ]);
   assert.equal(normalizeLive({ content: [{ carrier: { allowToOperate: "N", outOfServiceDate: "01/02/2026" } }] }, null)!.outOfService, true);
   assert.equal(normalizeLive({ content: null }, null), null);
+});
+
+test("the quick answer says it's partial and never guesses status or rating", () => {
+  const monthly = { legal_name: "X", nbr_power_unit: "2", driver_total: "1", mcs150_date: "25-OCT-24", telephone: "555", email_address: "a@b.c" };
+  const c = buildQuickCarrier("123", monthly, [], null)!;
+  assert.equal(c.partial, true);
+  assert.equal(c.usdotStatus, null);
+  assert.equal(c.safetyRating, null);
+  assert.deepEqual([c.powerUnits, c.drivers, c.mcs150Date], [2, 1, "2024-10-25"]);
+  assert.doesNotMatch(JSON.stringify(c), /555|a@b/);
+  assert.equal(buildQuickCarrier("123", { legal_name: "X", mcs150_date: "01-JUN-74" }, [], null)!.mcs150Date, "1974-06-01");
+  assert.equal(buildQuickCarrier("123", null, [], null), null);
 });

@@ -37,6 +37,7 @@ export type Carrier = {
   authorities: Authority[];
   live: Live | null; // only with a QCMobile API key
   asOf: string | null; // YYYY-MM-DD, when FMCSA last refreshed the files
+  partial: boolean; // true = from the quick monthly file, so USDOT status and safety rating are unknown, not "none"
 };
 
 type Row = Record<string, unknown>;
@@ -125,7 +126,28 @@ export function buildCarrier(dot: string, census: Row | null, authRows: Row[], a
     authorities: authRows.map(normalizeAuthority).sort((a, b) => rank(a.status) - rank(b.status) || a.type.localeCompare(b.type)),
     live: null,
     asOf,
+    partial: false,
   };
+}
+
+const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+
+/** The quick answer, from FMCSA's smaller monthly file. It has no USDOT status or safety rating. */
+export function buildQuickCarrier(dot: string, monthly: Row | null, authRows: Row[], asOf: string | null): Carrier | null {
+  const d = /^(\d{2})-([A-Z]{3})-(\d{2})$/.exec(str(monthly?.mcs150_date).toUpperCase()); // 25-OCT-24
+  const month = d ? MONTHS.indexOf(d[2]) + 1 : 0;
+  const row = monthly && {
+    legal_name: monthly.legal_name,
+    dba_name: monthly.dba_name,
+    phy_city: monthly.phy_city,
+    phy_state: monthly.phy_state,
+    carrier_operation: monthly.carrier_operation,
+    power_units: monthly.nbr_power_unit,
+    total_drivers: monthly.driver_total,
+    mcs150_date: d && month ? `${+d[3] > 70 ? 19 : 20}${d[3]}${String(month).padStart(2, "0")}${d[1]}` : null,
+  };
+  const carrier = buildCarrier(dot, row, authRows, asOf);
+  return carrier && { ...carrier, partial: true };
 }
 
 /** The older of several "Last-Modified" headers, so we never claim fresher data than we have. */
