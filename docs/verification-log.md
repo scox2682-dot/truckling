@@ -7,6 +7,7 @@ If a fact isn't here, it isn't on the site.
 
 ### Guide: Do I need a USDOT number? (draft, opened December 19, 2026)
 Pages were read through a fetching tool that served saved copies taken between November 10 and December 18, 2026.
+Re-checked against the live pages on December 19, 2026. fmcsa.dot.gov's copy of 390.21 now gives "page not found," so marking was checked on https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-390/subpart-B/section-390.21 (current to December 17, 2026).
 - Four tests (10,001 lb weight rating or actual weight, whichever is greater; more than 8 passengers for compensation; more than 15 passengers; hazmat needing a safety permit, including intrastate), the three-part definition of interstate commerce, the list of 38 states plus Puerto Rico that require USDOT numbers for intrastate carriers (Arizona is on it), "unique identifier" for audits, compliance reviews, crash investigations and inspections, and the "Find Out Now" tool: fmcsa.dot.gov/registration/do-i-need-usdot-number (updated September 3, 2025).
 - No charge for a USDOT number: AskFMCSA "Who needs to get a USDOT number?" (updated December 15, 2026). AskFMCSA's short list says "over 10,000 lbs." and "9 to 15 passengers"; the guide follows the main page's wording.
 - Updated MCS-150 within 30 days of a change: AskFMCSA, legal name / form of business answer (updated December 11, 2026).

@@ -102,7 +102,7 @@ export const guides: Guide[] = [
       {
         heading: "Staying in one state?",
         paragraphs: [
-          "You may still need one. FMCSA lists 38 states plus Puerto Rico that require a USDOT number for in-state commercial vehicles. Arizona, Texas, California, Florida and New York are all on the list. FMCSA's page has the full list, and your state's transportation agency has the final say on in-state rules.",
+          "You may still need one. FMCSA lists 38 states plus Puerto Rico that require a USDOT number for in-state commercial vehicles. Arizona, Texas, California, Florida and New York are all on the list. FMCSA's page has the full list. Check with your state's agency for its own rules.",
         ],
       },
       {
@@ -128,7 +128,7 @@ export const guides: Guide[] = [
       {
         heading: "How to get one",
         paragraphs: [
-          "Apply in Motus at motus.dot.gov. FMCSA's older registration system is offline for new applications. Not sure what you need? FMCSA's page below has a \"Find Out Now\" tool that walks you through it.",
+          "Apply in Motus at motus.dot.gov. FMCSA's older registration system is offline for new applications. Not sure what you need? FMCSA's page below has a button that helps you find out.",
           "After you have it, keep your details current. If your company's address, phone or other details change, FMCSA wants an updated MCS-150 within 30 days. There's also a regular update every two years, which our MCS-150 guide explains.",
         ],
       },
@@ -144,7 +144,7 @@ export const guides: Guide[] = [
       { label: "FMCSA: Do I need a USDOT number?", url: "https://www.fmcsa.dot.gov/registration/do-i-need-usdot-number" },
       { label: "FMCSA: Registration FAQs (AskFMCSA)", url: "https://www.fmcsa.dot.gov/registration/ask-fmcsa" },
       { label: "FMCSA: What is a private motor carrier?", url: "https://www.fmcsa.dot.gov/faq/what-private-motor-carrier" },
-      { label: "FMCSA: 49 CFR 390.21, marking of vehicles", url: "https://www.fmcsa.dot.gov/regulations/title49/section/390.21" },
+      { label: "eCFR: 49 CFR 390.21, marking of vehicles", url: "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-390/subpart-B/section-390.21" },
       { label: "FMCSA: Highlights of the vehicle marking final rule", url: "https://www.fmcsa.dot.gov/regulations/highlights-commercial-motor-vehicle-marking-final-rule" },
       { label: "FMCSA: Registration Modernization FAQs", url: "https://www.fmcsa.dot.gov/registration/modernization-faqs" },
     ],
