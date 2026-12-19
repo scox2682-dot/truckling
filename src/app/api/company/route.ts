@@ -48,7 +48,10 @@ export async function DELETE(req: Request) {
       .map((e) => e.emailAddress.toLowerCase());
     await redis(["SET", gone(id), 1, "EX", 300]); // forgets itself in five minutes
     await redis(["DEL", key(id)]);
-    if (emails.length) await redis(["HDEL", "truckling:subscribers", ...emails]);
+    if (emails.length) {
+      await redis(["HDEL", "truckling:subscribers", ...emails]);
+      await redis(["HDEL", "truckling:turbo-interest", ...emails]);
+    }
     await users.deleteUser(id); // last, so a failure before this can be retried
     return reply({ ok: true });
   } catch (e) {

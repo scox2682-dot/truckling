@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   description: "What Truckling collects, why, and what we never ask for.",
 };
 
-const LAST_UPDATED = "December 18, 2026";
+const LAST_UPDATED = "December 19, 2026";
 
 export default function Privacy() {
   return (
@@ -27,6 +27,17 @@ export default function Privacy() {
           <li>
             <strong>Your email address</strong>, only if you sign up for deadline reminders. We use it to send
             those reminders and nothing else.
+          </li>
+          <li>
+            <strong>Your email address for turbo news</strong>, only if you join that list on the Turbo Health page. Sam
+            Cox, who runs Truckling, uses it to contact you about his turbo business, Melange Turbo. It&apos;s a separate
+            list, so joining one never adds you to the other.
+          </li>
+          <li>
+            <strong>Feedback you send</strong> from the About page: your message, when you sent it, and your email and what
+            describes you if you choose to add them. Only Sam reads it, to improve Truckling and to write back if you
+            left an email. We keep it until it&apos;s no longer useful, or until you ask us to delete it. Please don&apos;t
+            include Social Security numbers, PINs or passwords. If we spot one, we don&apos;t save the message.
           </li>
           <li>
             <strong>Details you type into our tools</strong>, like a USDOT number for a lookup. We use
@@ -58,7 +69,7 @@ export default function Privacy() {
             </p>
             <p>
               To erase it all, open My Company and choose &ldquo;Delete my account and data.&rdquo; That deletes what we
-              saved, your sign-in, and any reminder signup under the same email address. It happens right away and
+              saved, your sign-in, and any email signup under the same email address. It happens right away and
               can&apos;t be undone.
             </p>
           </>
@@ -73,7 +84,8 @@ export default function Privacy() {
         </p>
         <p>
           There&apos;s a limit of 10 questions a day. To count them, we keep a scrambled version of your internet
-          address for one day. It isn&apos;t linked to your questions.
+          address for one day. It isn&apos;t linked to your questions. The feedback form has a daily limit that works the
+          same way.
         </p>
         {process.env.CHAT_AI === "on" && (
           <p>
@@ -121,7 +133,7 @@ export default function Privacy() {
 
         <h2>Who helps us run the site</h2>
         <p>
-          The site is hosted by Vercel. Email signups, chat questions{accountsOn && <> and saved company details</>} are stored with Upstash, a database
+          The site is hosted by Vercel. Email signups, feedback, chat questions{accountsOn && <> and saved company details</>} are stored with Upstash, a database
           service. These companies process data for us under their own privacy terms.
         </p>
 

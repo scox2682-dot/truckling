@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import AdSlot from "@/components/AdSlot";
 import JsonLd from "@/components/JsonLd";
 import Mascot from "@/components/Mascot";
+import SignupForm from "@/components/SignupForm";
 import VideoSlot from "@/components/VideoSlot";
 import { causes, lastVerified, options, signs, sources } from "@/content/turbo";
 import { articleData } from "@/lib/seo";
@@ -86,6 +87,16 @@ export default function TurboHealth() {
             work regularly.
           </p>
         </div>
+
+        <section id="turbo-list" className="prose">
+          <span className="tag">From Truckling&apos;s founder</span>
+          <h2>We&apos;re starting a turbo company</h2>
+          <p>
+            I&apos;m Sam. I built Truckling, and I&apos;m also starting Melange Turbo, my own business for rebuilt heavy-duty
+            turbos. We&apos;re just getting going. If you&apos;d like more info, join the list.
+          </p>
+          <SignupForm list="turbo" />
+        </section>
 
         <div className="prose sources">
           <h2>Where this comes from</h2>

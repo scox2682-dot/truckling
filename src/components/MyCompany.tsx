@@ -73,7 +73,7 @@ function Dashboard({ steps }: { steps: Step[] }) {
       ) : (
         <div className="notice notice-error">
           <p>
-            <strong>Delete everything?</strong> This erases your account, your saved details and any reminder signup under
+            <strong>Delete everything?</strong> This erases your account, your saved details and any email signup under
             the same email. You can&apos;t undo it.
           </p>
           <button type="button" className="btn btn-danger" disabled={busy} onClick={erase}>{busy ? "Deleting…" : "Yes, delete it all"}</button>{" "}

@@ -23,6 +23,7 @@ export async function POST(req: Request) {
   if (body.consent !== true) {
     return Response.json({ ok: false, error: "Please tick the box so we know it's OK to email you." }, { status: 400 });
   }
+  const turbo = body.list === "turbo";
   const items = Array.isArray(body.items) ? body.items.filter((i): i is string => typeof i === "string" && ALLOWED_ITEMS.has(i)) : [];
 
   if (!storageReady()) {
@@ -30,9 +31,12 @@ export async function POST(req: Request) {
   }
 
   try {
-    // Only the email, which reminders they want, and when. No USDOT number or other details.
-    await saveRecord("subscribers", { email, items, consent: true, signedUpAt: new Date().toISOString() }, email);
-    await addToTally("email_signup").catch(() => {});
+    // Only the email, what they signed up for, and when. No USDOT number or other details.
+    // Two separate lists: agreeing to one never adds someone to the other.
+    const signedUpAt = new Date().toISOString();
+    if (turbo) await saveRecord("turbo-interest", { email, consent: true, signedUpAt }, email);
+    else await saveRecord("subscribers", { email, items, consent: true, signedUpAt }, email);
+    await addToTally(turbo ? "turbo_signup" : "email_signup").catch(() => {});
   } catch (e) {
     console.error("subscribe failed", e);
     return Response.json({ ok: false, error: "We couldn't save that just now. Try again in a minute." }, { status: 500 });

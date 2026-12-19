@@ -1,6 +1,7 @@
-import { aiReply, logQuestion, underDailyLimit } from "@/lib/chat/ai";
+import { aiReply, logQuestion } from "@/lib/chat/ai";
 import { fixedReply, hasPrivateInfo, privateReply, searchReply, type Reply } from "@/lib/chat/logic";
 import { DAILY_LIMIT, MAX_QUESTION } from "@/lib/chat/settings";
+import { underDailyLimit } from "@/lib/limit";
 
 export const maxDuration = 30;
 
@@ -15,7 +16,7 @@ export async function POST(req: Request) {
   // Checked before anything is counted, saved or sent on.
   if (hasPrivateInfo(question)) return send(privateReply);
 
-  const allowed = await underDailyLimit(req).catch(() => null);
+  const allowed = await underDailyLimit(req, "chat", DAILY_LIMIT).catch(() => null);
   if (allowed === false) {
     return send({ ...searchReply(question), note: `That's your ${DAILY_LIMIT} questions for today. You can still use this box to find pages.` });
   }

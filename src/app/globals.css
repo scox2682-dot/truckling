@@ -169,6 +169,8 @@ legend { font-weight: 700; margin-bottom: 8px; }
 .card-actions { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; margin-top: 8px; font-weight: 600; }
 .tracker-tools { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
 .signup { border-top-color: var(--orange); }
+#feedback, #turbo-list { scroll-margin-top: 110px; }
+.message { white-space: pre-wrap; overflow-wrap: anywhere; }
 .signup h3 { margin-top: 0; }
 .signup-done { display: flex; gap: 16px; align-items: center; }
 

@@ -3,7 +3,27 @@
 import { useState } from "react";
 import Mascot from "./Mascot";
 
-export default function SignupForm({ items }: { items: string[] }) {
+const COPY = {
+  reminders: {
+    title: "Get deadline reminders",
+    intro: "We'll send a heads-up before the dates above. Email only.",
+    consent: "Yes, email me deadline reminders. I can ask to be removed anytime.",
+    button: "Remind me",
+    done: "We'll email you before your deadlines once reminders start. Want off the list? Just email us.",
+    stored: "We store your email and which reminders you want. Nothing else.",
+  },
+  turbo: {
+    title: "Want to know more?",
+    intro: "Leave your email and Sam will get in touch. Signing up doesn't commit you to anything.",
+    consent: "Yes, email me about Melange Turbo. I can ask to be removed anytime.",
+    button: "Keep me posted",
+    done: "Sam will email you about the turbos. Want off the list? Just email us.",
+    stored: "We store your email for this list only. It's separate from deadline reminders.",
+  },
+};
+
+export default function SignupForm({ items = [], list = "reminders" }: { items?: string[]; list?: keyof typeof COPY }) {
+  const copy = COPY[list];
   const [email, setEmail] = useState("");
   const [consent, setConsent] = useState(false);
   const [website, setWebsite] = useState(""); // honeypot
@@ -17,7 +37,7 @@ export default function SignupForm({ items }: { items: string[] }) {
       const res = await fetch("/api/subscribe", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, consent, items, website }),
+        body: JSON.stringify({ email, consent, items, website, list }),
       });
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.ok) {
@@ -38,7 +58,7 @@ export default function SignupForm({ items }: { items: string[] }) {
         <Mascot pose="thumbsUp" size={110} decorative />
         <div>
           <h3>10-4, you&apos;re on the list.</h3>
-          <p>We&apos;ll email you before your deadlines once reminders start. Want off the list? Just email us.</p>
+          <p>{copy.done}</p>
         </div>
       </div>
     );
@@ -46,8 +66,8 @@ export default function SignupForm({ items }: { items: string[] }) {
 
   return (
     <form className="signup card" onSubmit={submit}>
-      <h3>Get deadline reminders</h3>
-      <p>We&apos;ll send a heads-up before the dates above. Email only.</p>
+      <h3>{copy.title}</h3>
+      <p>{copy.intro}</p>
       <label className="field">
         <span>Email</span>
         <input type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} maxLength={254} />
@@ -58,13 +78,13 @@ export default function SignupForm({ items }: { items: string[] }) {
       </label>
       <label className="check">
         <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} required />
-        <span>Yes, email me deadline reminders. I can ask to be removed anytime.</span>
+        <span>{copy.consent}</span>
       </label>
       <button className="btn" type="submit" disabled={state === "sending"}>
-        {state === "sending" ? "Saving…" : "Remind me"}
+        {state === "sending" ? "Saving…" : copy.button}
       </button>
       {state === "error" && <p className="form-error" role="alert">{message}</p>}
-      <p className="fine-muted">We store your email and which reminders you want. Nothing else. See our <a href="/privacy">privacy page</a>.</p>
+      <p className="fine-muted">{copy.stored} See our <a href="/privacy">privacy page</a>.</p>
     </form>
   );
 }

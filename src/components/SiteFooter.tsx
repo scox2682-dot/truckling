@@ -21,6 +21,7 @@ export default function SiteFooter() {
             <li><Link href="/guides">Guides</Link></li>
             {accountsOn && <li><Link href="/my-company">My Company</Link></li>}
             <li><Link href="/about">About</Link></li>
+            <li><Link href="/about#feedback">Feedback</Link></li>
             <li><Link href="/privacy">Privacy</Link></li>
             <li><Link href="/disclaimer">Disclaimer</Link></li>
           </ul>

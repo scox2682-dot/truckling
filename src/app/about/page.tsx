@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import FeedbackForm from "@/components/FeedbackForm";
 import Mascot from "@/components/Mascot";
 import PageHead from "@/components/PageHead";
 import { site } from "@/lib/site";
@@ -30,7 +31,7 @@ export default function About() {
         <h2>Who&apos;s behind it</h2>
         <p>
           I&apos;m Sam Cox, a business developer in Mesa, Arizona. I&apos;ve spent nearly a decade in B2B sales and
-          technology, and I work with heavy-duty turbo rebuilders through my parts business, Melange Turbo. Talking
+          technology, and I&apos;m getting a heavy-duty turbo business, Melange Turbo, off the ground. Talking
           with people in the industry, I kept hearing the same thing: the rules keep changing, and the tools
           haven&apos;t caught up. So I built Truckling.
         </p>
@@ -58,6 +59,15 @@ export default function About() {
           Questions or ideas? Our dispatcher raccoon is listening:{" "}
           <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
         </p>
+
+        <section id="feedback">
+          <h2>Help shape Truckling</h2>
+          <p>
+            Truckling is new, and it&apos;s being built with input from truckers like you. Spot something wrong? Wish a
+            tool existed? Have a question we haven&apos;t covered? Tell the dispatcher. I read every message. — Sam
+          </p>
+          <FeedbackForm />
+        </section>
       </div>
     </>
   );

@@ -13,6 +13,7 @@ for (let i = 0; i < 30; i++) {
 }
 console.log("Last 30 days:", totals);
 console.log("People on the email list:", await redis(["HLEN", "truckling:subscribers"]));
+console.log("Turbo list:", (await redis(["HKEYS", "truckling:turbo-interest"])) ?? []);
 
 const month = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Phoenix" }).format(new Date()).slice(0, 7);
 const chat = (name) => "truckling:chat:" + name + ":" + month;
@@ -25,3 +26,7 @@ console.log("Chat questions in " + month + ":", Number((await redis(["HGET", cha
 console.log("AI cost this month: $" + (Number((await redis(["GET", chat("spend")])) ?? 0) / 1e6).toFixed(2));
 await show("Top questions:", "questions");
 await show("Questions with no page yet:", "missed");
+
+const feedback = (await redis(["LRANGE", "truckling:feedback", 0, 19])) ?? [];
+console.log("Feedback, newest first (" + (await redis(["LLEN", "truckling:feedback"])) + " in all):");
+for (const f of feedback.map((m) => JSON.parse(m))) console.log("  " + [f.at.slice(0, 10), f.role, f.email, f.message].filter(Boolean).join(" | "));
