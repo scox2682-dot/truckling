@@ -6,7 +6,7 @@ export const site = {
   tagline: "Your friendly dispatcher for starting and running a small trucking company.",
   description:
     "Truckling is a free, independent guide for people starting and running a small U.S. trucking company. Step-by-step checklists, deadline reminders and carrier lookups.",
-  founder: "Sam Cox",
+  founder: "Sam",
   location: "Mesa, Arizona",
   copyrightYear: "2026",
   // TODO(Sam): set up this inbox, or give me the address you want shown.

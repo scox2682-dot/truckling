@@ -33,7 +33,7 @@ New carriers drown in paperwork: USDOT numbers, MC authority, BOC-3, UCR, IFTA. 
 
 ## Who built it
 
-[Sam Cox](https://trucklinghq.com/about), a business developer in Mesa, Arizona, with [Claude Code](https://claude.com/claude-code).
+[Sam](https://trucklinghq.com/about), a business developer in Mesa, Arizona, with [Claude Code](https://claude.com/claude-code).
 
 ---
 
@@ -64,4 +64,4 @@ No settings are needed to run it locally. Optional ones are listed in [.env.exam
 
 </details>
 
-© 2026 Sam Cox. All rights reserved. The code is public to read. The Truckling name and raccoon artwork aren't free to reuse.
+© 2026 Truckling. All rights reserved. The code is public to read. The Truckling name and raccoon artwork aren't free to reuse.

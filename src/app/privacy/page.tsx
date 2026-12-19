@@ -29,9 +29,9 @@ export default function Privacy() {
             those reminders and nothing else.
           </li>
           <li>
-            <strong>Your email address for turbo news</strong>, only if you join that list on the Turbo Health page. Sam
-            Cox, who runs Truckling, uses it to contact you about his turbo business, Melange Turbo. It&apos;s a separate
-            list, so joining one never adds you to the other.
+            <strong>Your email address for turbo news</strong>, only if you join that list on the Turbo Health page. Sam,
+            who runs Truckling, uses it to contact you about Melange Turbo, the turbo business Sam is starting. It&apos;s a
+            separate list, so joining one never adds you to the other.
           </li>
           <li>
             <strong>Feedback you send</strong> from the About page: your message, when you sent it, and your email and what
