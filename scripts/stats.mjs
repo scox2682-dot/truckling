@@ -1,7 +1,8 @@
 // Prints tool use and signups for the last 30 days. Run with: npm run stats
-// Reads the database settings from .env.local (never committed).
+// Reads the database settings from .env.stats (never committed). Refresh that file with:
+//   npx vercel env pull .env.stats --environment=production
 const url = process.env.KV_REST_API_URL, token = process.env.KV_REST_API_TOKEN;
-if (!url || !token) throw new Error("No database settings found in .env.local");
+if (!url || !token) throw new Error("No database settings found in .env.stats");
 const redis = async (cmd) => (await (await fetch(url, { method: "POST", headers: { Authorization: `Bearer ${token}` }, body: JSON.stringify(cmd) })).json()).result;
 
 const totals = {};
