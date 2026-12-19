@@ -92,7 +92,7 @@ function Gate({ steps }: { steps: Step[] }) {
   return (
     <>
       <p>
-        Sign in with Google or an emailed link. No password needed. The checklist, tracker and lookup all work without an account, too.
+        Sign in below to save your checklist and deadlines. No password needed. The checklist, tracker and lookup all work without an account, too.
       </p>
       <SignIn routing="hash" withSignUp fallbackRedirectUrl="/my-company" signUpFallbackRedirectUrl="/my-company" />
     </>

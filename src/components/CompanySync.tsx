@@ -87,7 +87,15 @@ function Sync() {
 }
 
 export function SignInArea({ children }: { children: ReactNode }) {
-  return <ClerkProvider afterSignOutUrl="/my-company" telemetry={false}>{children}</ClerkProvider>;
+  return (
+    <ClerkProvider
+      afterSignOutUrl="/my-company"
+      telemetry={false}
+      appearance={{ variables: { colorPrimary: "#0F5E63", fontFamily: "inherit", borderRadius: "12px" } }}
+    >
+      {children}
+    </ClerkProvider>
+  );
 }
 
 export default function CompanySync() {

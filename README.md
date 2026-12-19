@@ -17,6 +17,7 @@ New carriers drown in paperwork: USDOT numbers, MC authority, BOC-3, UCR, IFTA. 
 | **DOT / MC lookup** | Look up a carrier's status, authority and insurance on file, from FMCSA's daily public data. |
 | **Ask the Dispatcher** | Type a question and get pointed to the right page or tool. |
 | **Guides** | Short answers to common questions, like spotting a fake FMCSA email. |
+| **My Company** | An optional account that keeps your checklist and deadlines on every device. No password, and one button deletes it all. |
 | **Turbo Health** | Is it the turbo, or something cheaper? What to check first. |
 
 <p>
@@ -27,7 +28,7 @@ New carriers drown in paperwork: USDOT numbers, MC authority, BOC-3, UCR, IFTA. 
 ## Why you can trust it
 
 - **Every rule is checked against an official source** and shows a "last verified" date. See the [verification log](docs/verification-log.md), including what couldn't be confirmed.
-- **Private by design.** No SSNs, USDOT PINs or passwords, ever. Tracker details stay in your browser. The lookup leaves out owners' names, phones, emails and street addresses.
+- **Private by design.** No SSNs, USDOT PINs or passwords, ever. Tracker details stay in your browser unless you sign in, and then only three things are saved. The lookup leaves out owners' names, phones, emails and street addresses.
 - **Independent.** Truckling is not affiliated with FMCSA, USDOT or any government agency. It never files anything for you.
 
 ## Who built it
@@ -56,7 +57,7 @@ No settings are needed to run it locally. Optional ones are listed in [.env.exam
 | `src/lib/deadlines.ts` | Deadline rules, tested in `tests/deadlines.test.mts` |
 | `src/lib/carrier/` | FMCSA open data lookup, with an optional live API |
 | `src/lib/chat/` | Ask the Dispatcher: search, safety checks, and the AI settings (AI is off) |
-| `src/lib/company.ts` | The only details an account can save (accounts are hidden until sign-in keys are set) |
+| `src/lib/company.ts` | The only details an account can save (accounts are hidden unless sign-in keys are set) |
 | `src/lib/ads.ts` | One switch for ad spots (off) |
 
 **AI model test.** `npm run model-test` asks each low-cost model the same 20 questions and prints accuracy and cost. Not run yet, so AI stays off.
