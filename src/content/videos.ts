@@ -9,7 +9,7 @@ export const guideVideos: Record<string, GuideVideo> = {
   "mcs-150": { link: "", uploaded: "" },
   "usdot-number": { link: "", uploaded: "" },
   "fmcsa-scam-emails": { link: "", uploaded: "" },
-  "ucr-explained": { link: "", uploaded: "" },
+  "ucr-explained": { link: "https://www.youtube.com/shorts/OtBfQU4Zvqg", uploaded: "December 19, 2026" },
   "ifta-for-first-timers": { link: "", uploaded: "" },
   "motus-step-by-step": { link: "", uploaded: "" },
   "turbo-warning-signs": { link: "", uploaded: "" },
