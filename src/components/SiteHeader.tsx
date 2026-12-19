@@ -4,6 +4,7 @@ import Mascot from "./Mascot";
 const links = [
   { href: "/start", label: "Start a company" },
   { href: "/tracker", label: "Deadlines" },
+  { href: "/lookup", label: "Lookup" },
   { href: "/about", label: "About" },
 ];
 

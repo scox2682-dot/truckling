@@ -1,0 +1,27 @@
+"use client";
+
+import { useState } from "react";
+import Mascot from "./Mascot";
+
+// Nothing loads from YouTube until someone presses play. Keeps pages fast and visits private.
+export default function VideoPlayer({ id, title }: { id: string; title: string }) {
+  const [playing, setPlaying] = useState(false);
+  if (playing) {
+    return (
+      <iframe
+        className="video"
+        src={`https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1`}
+        title={title}
+        allow="autoplay; encrypted-media; picture-in-picture"
+        allowFullScreen
+      />
+    );
+  }
+  return (
+    <button type="button" className="video video-cover" onClick={() => setPlaying(true)} aria-label={`Play video: ${title}`}>
+      <Mascot pose="thumbsUp" size={120} decorative />
+      <span className="video-title">{title}</span>
+      <span className="btn">▶ Play</span>
+    </button>
+  );
+}

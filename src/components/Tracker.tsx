@@ -36,9 +36,12 @@ export default function Tracker() {
   // Everything stays in this browser. Nothing here is sent to our server.
   useEffect(() => {
     try {
-      const saved = localStorage.getItem(STORE_KEY);
+      const saved = JSON.parse(localStorage.getItem(STORE_KEY) ?? "{}");
+      // The lookup page links here with ?usdot=. "Filed" marks belong to the old number, so drop them if it changed.
+      const linked = new URLSearchParams(window.location.search).get("usdot")?.replace(/\D/g, "").slice(0, 8);
+      const fromLink = linked && linked !== saved.usdot ? { usdot: linked, done: {} } : {};
       // eslint-disable-next-line react-hooks/set-state-in-effect -- reading saved browser data on first load
-      if (saved) setInput({ ...DEFAULTS, ...JSON.parse(saved) });
+      setInput({ ...DEFAULTS, ...saved, ...fromLink });
     } catch {}
     setLoaded(true);
   }, []);

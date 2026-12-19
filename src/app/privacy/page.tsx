@@ -31,8 +31,10 @@ export default function Privacy() {
             what you type so we can reply.
           </li>
           <li>
-            <strong>Details you type into our tools</strong>, like a USDOT number for a lookup. These are public
-            records. We use them to show you results.
+            <strong>Details you type into our tools</strong>, like a USDOT number for a lookup. We use
+            it to fetch public records and show you results. We leave out owner names, phone numbers, emails and street
+            addresses, even when the public files include them. What you enter in the deadline tracker stays in your
+            browser.
           </li>
           <li>
             <strong>Basic visit counts.</strong> We use privacy-friendly analytics that count visits without
@@ -46,6 +48,12 @@ export default function Privacy() {
           <li>We don&apos;t use advertising cookies or tracking pixels.</li>
           <li>We don&apos;t file anything with any agency on your behalf.</li>
         </ul>
+
+        <h2>Videos</h2>
+        <p>
+          Some pages may have short videos hosted by YouTube. Nothing loads from YouTube until you press play. After
+          that, YouTube&apos;s own privacy terms apply.
+        </p>
 
         <h2>Who helps us run the site</h2>
         <p>

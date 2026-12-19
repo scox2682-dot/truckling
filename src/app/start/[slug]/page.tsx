@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Mascot from "@/components/Mascot";
 import IndependenceNotice from "@/components/IndependenceNotice";
+import VideoSlot from "@/components/VideoSlot";
 import { getStep, steps } from "@/content/checklist";
 
 // Every step page is prerendered at build time, so a blocking route is fine here.
@@ -45,6 +46,8 @@ export default async function StepPage({ params }: PageProps<"/start/[slug]">) {
             <Mascot pose="wink" size={72} decorative />
             <p>{step.radio}</p>
           </div>
+
+          <VideoSlot placement={`step:${step.slug}`} />
 
           {step.sections.map((sec) => (
             <section key={sec.heading}>

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Mascot from "@/components/Mascot";
+import VideoSlot from "@/components/VideoSlot";
 
 const tools: { tag: string; title: string; body: string; href?: string }[] = [
   {
@@ -15,8 +16,9 @@ const tools: { tag: string; title: string; body: string; href?: string }[] = [
     href: "/tracker",
   },
   {
-    tag: "Coming soon",
+    tag: "Ready",
     title: "DOT / MC lookup",
+    href: "/lookup",
     body: "Check what public records show for a carrier. Handy before you book a load or sign with a broker.",
   },
 ];
@@ -58,6 +60,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <div className="container"><VideoSlot placement="home" /></div>
 
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="container"><div className="prose">

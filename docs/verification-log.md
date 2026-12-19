@@ -87,7 +87,16 @@ If a fact isn't here, it isn't on the site.
 - Applies only to drivers who need a CDL/CLP and are subject to Part 382 testing.
 - Query fees apply; registration is free.
 
+### Carrier lookup (data.transportation.gov; FMCSA data dictionaries)
+- Company Census File (dataset az4n-8mr2), "MCMIS Company Census File Data Dictionary", Rev 8, 1/23/2026. Status A/I/P = Active/Inactive/Pending. Operation A = interstate, B = intrastate hazmat, C = intrastate non-hazmat. Safety rating S/C/U = Satisfactory/Conditional/Unsatisfactory.
+- Motus Complete Carrier, All With History (dataset b7hi-urve), "USDOT Motus Operating Authority Data Dictionary", 5/18/2026. One row per authority. Targeted daily refresh by 9:30 AM ET. BIPD_FILE = BI&PD insurance on file; MIN_COV_AMOUNT = amount required.
+- The dictionary says amounts are in thousands, but the published values are whole dollars (e.g. 750000). Cross-check: USDOT 264184 shows 1,000,000.
+- Broker rows hold 75,000 in the BI&PD column alongside a bond flag, so the site never shows it as liability insurance.
+- "Data as of" is the older of the two files' Last-Modified dates.
+- QCMobile API paths and fields: mobile.fmcsa.dot.gov/QCDevsite/docs/qcApi and /apiElements.
+
 ## Could NOT verify (left off the site)
+- The live QCMobile connection. It is written from FMCSA's docs but has not run against the real service, because we don't have a key yet.
 - How the biennial schedule applies to new Motus numbers with letter suffixes. FMCSA's schedule uses the digits; no official page addresses suffixes directly. The site tells users to check the due date shown in their Motus company record.
 - When FMCSA will end the temporary biennial-update suspension.
 - Click-by-click Motus screens (requires a login).

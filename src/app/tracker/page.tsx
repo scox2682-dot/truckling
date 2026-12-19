@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Mascot from "@/components/Mascot";
 import IndependenceNotice from "@/components/IndependenceNotice";
 import Tracker from "@/components/Tracker";
+import VideoSlot from "@/components/VideoSlot";
 
 export const metadata: Metadata = {
   title: "Trucking deadline tracker: MCS-150, UCR, IFTA, Form 2290",
@@ -35,6 +36,7 @@ export default function TrackerPage() {
           </p>
         </div>
         <Tracker />
+        <VideoSlot placement="tracker" />
       </div>
     </>
   );
