@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { StepTick } from "@/components/StepDone";
+import AccountHint from "@/components/AccountHint";
 import PageHead from "@/components/PageHead";
 import IndependenceNotice from "@/components/IndependenceNotice";
 import { steps } from "@/content/checklist";
@@ -25,7 +27,7 @@ export default function StartIndex() {
           {steps.map((s, i) => (
             <li key={s.slug}>
               <Link href={`/start/${s.slug}`} className="step-link">
-                <span className="step-num">{i + 1}</span>
+                <StepTick slug={s.slug} number={i + 1} />
                 <span>
                   <strong>{s.title}</strong>
                   <span className="step-short">{s.short}</span>
@@ -34,6 +36,7 @@ export default function StartIndex() {
             </li>
           ))}
         </ol>
+        <AccountHint />
         <p className="fine-muted">Your situation may skip some steps. Every step says who it applies to.</p>
       </div>
     </>

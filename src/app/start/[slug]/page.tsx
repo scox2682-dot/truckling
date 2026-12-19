@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import StepDone from "@/components/StepDone";
 import Sections from "@/components/Sections";
 import JsonLd from "@/components/JsonLd";
 import Mascot from "@/components/Mascot";
@@ -86,6 +87,8 @@ export default async function StepPage({ params }: PageProps<"/start/[slug]">) {
               official page wins.
             </p>
           </section>
+
+          <StepDone slug={step.slug} />
 
           <nav className="step-nav" aria-label="Checklist steps">
             {prev ? <Link href={`/start/${prev.slug}`}>← {prev.title}</Link> : <Link href="/start">← All steps</Link>}

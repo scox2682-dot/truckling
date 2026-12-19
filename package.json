@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "stats": "node --env-file=.env.stats scripts/stats.mjs",
+    "model-test": "node --env-file=.env.ai scripts/model-test.mts",
     "test": "node --test tests/*.test.mts"
   },
   "dependencies": {

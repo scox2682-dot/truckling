@@ -2,7 +2,8 @@ import "server-only";
 import { createHmac } from "crypto";
 import { redis, redisConfig, today } from "@/lib/storage";
 import { buildPrompt, checkAnswer, cleanForLog, isHard, search, type Reply } from "./logic.ts";
-import { DAILY_LIMIT, MAX_OUTPUT_TOKENS, MODELS, MONTHLY_CAP_DOLLARS, ROUTER, type Model } from "./settings.ts";
+import { callModel, micros } from "./model.ts";
+import { DAILY_LIMIT, MAX_OUTPUT_TOKENS, MODELS, MONTHLY_CAP_DOLLARS, ROUTER } from "./settings.ts";
 
 const KEEP = 400 * 86400; // question logs delete themselves after about 13 months
 const month = () => today().slice(0, 7);
@@ -61,33 +62,6 @@ export async function readChatStats(m = month()) {
 /** On Vercel, the sign-in for its AI service arrives with each request, so there's no key to store. */
 const aiToken = (req: Request) =>
   process.env.CHAT_AI === "on" ? process.env.AI_GATEWAY_API_KEY || req.headers.get("x-vercel-oidc-token") || process.env.VERCEL_OIDC_TOKEN : null;
-
-// A dollar per million tokens is one millionth of a dollar per token, so this comes out in millionths.
-const micros = (m: Model, tokensIn: number, tokensOut: number) => Math.ceil(tokensIn * m.inPerM + tokensOut * m.outPerM);
-
-export async function callModel(model: Model, prompt: { system: string; user: string }, token: string) {
-  const res = await fetch("https://ai-gateway.vercel.sh/v1/chat/completions", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      model: model.id,
-      messages: [{ role: "system", content: prompt.system }, { role: "user", content: prompt.user }],
-      max_tokens: MAX_OUTPUT_TOKENS,
-      reasoning_effort: "low",
-      providerOptions: { gateway: { only: model.hosts } },
-    }),
-    signal: AbortSignal.timeout(20_000),
-    cache: "no-store",
-  });
-  if (!res.ok) return { ok: false as const, status: res.status };
-  const data = await res.json();
-  return {
-    ok: true as const,
-    text: String(data.choices?.[0]?.message?.content ?? ""),
-    tokensIn: Number(data.usage?.prompt_tokens),
-    tokensOut: Number(data.usage?.completion_tokens),
-  };
-}
 
 /**
  * An AI answer built only from our pages, or null. Null means: show page links instead.

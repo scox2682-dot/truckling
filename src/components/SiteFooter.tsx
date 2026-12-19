@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { accountsOn } from "@/lib/accounts";
 import { site } from "@/lib/site";
 
 export default function SiteFooter() {
@@ -18,6 +19,7 @@ export default function SiteFooter() {
         <div>
           <ul className="footer-links">
             <li><Link href="/guides">Guides</Link></li>
+            {accountsOn && <li><Link href="/my-company">My Company</Link></li>}
             <li><Link href="/about">About</Link></li>
             <li><Link href="/privacy">Privacy</Link></li>
             <li><Link href="/disclaimer">Disclaimer</Link></li>

@@ -237,3 +237,13 @@ legend { font-weight: 700; margin-bottom: 8px; }
 .chat-form .btn { padding: 10px 16px; }
 .chat-foot { margin: 0; padding: 4px 12px 10px; color: var(--muted); font-size: 0.78rem; line-height: 1.4; }
 @media (max-width: 639px) { .chat-open span { font-size: 0; } .chat-open span::after { content: "Ask"; font-size: 0.95rem; } }
+
+/* My Company */
+.step-ticked { background: var(--green); }
+.step-done { font-weight: 600; margin: 24px 0 0; }
+.account-bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin: 16px 0 0; }
+.my-step { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; }
+.my-step .check { margin: 0; }
+.btn-danger { background: var(--brick); }
+.btn-danger:hover { background: #9E3323; }
+.notice .btn { margin-top: 4px; }

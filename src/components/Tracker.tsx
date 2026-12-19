@@ -5,6 +5,7 @@ import {
   buildCards, monthName, prettyIso, toIcs, todayLocal, upcomingEvents, biennialSchedule,
   type DeadlineCard, type TrackerInput,
 } from "@/lib/deadlines";
+import { CHANGED, SYNCED, signedInHere } from "@/lib/company-local";
 import { count } from "@/lib/count";
 import SignupForm from "./SignupForm";
 
@@ -34,7 +35,10 @@ export default function Tracker() {
   const [input, setInput] = useState<TrackerInput>(DEFAULTS);
   const [loaded, setLoaded] = useState(false);
 
-  // Everything stays in this browser. Nothing here is sent to our server.
+  const [synced, setSynced] = useState(false);
+
+  // Everything stays in this browser, unless the visitor signs in. Then their USDOT number and
+  // reminder choices are also saved to their account (see CompanySync).
   useEffect(() => {
     try {
       const saved = JSON.parse(localStorage.getItem(STORE_KEY) ?? "{}");
@@ -44,10 +48,23 @@ export default function Tracker() {
       // eslint-disable-next-line react-hooks/set-state-in-effect -- reading saved browser data on first load
       setInput({ ...DEFAULTS, ...saved, ...fromLink });
     } catch {}
+    setSynced(signedInHere());
     setLoaded(true);
   }, []);
   useEffect(() => {
-    if (loaded) localStorage.setItem(STORE_KEY, JSON.stringify(input));
+    const reload = () => {
+      try {
+        setInput({ ...DEFAULTS, ...JSON.parse(localStorage.getItem(STORE_KEY) ?? "{}") });
+      } catch {}
+      setSynced(signedInHere());
+    };
+    window.addEventListener(SYNCED, reload);
+    return () => window.removeEventListener(SYNCED, reload);
+  }, []);
+  useEffect(() => {
+    if (!loaded) return;
+    localStorage.setItem(STORE_KEY, JSON.stringify(input));
+    window.dispatchEvent(new Event(CHANGED));
   }, [input, loaded]);
 
   const today = useMemo(() => (loaded ? todayLocal() : null), [loaded]);
@@ -138,7 +155,10 @@ export default function Tracker() {
             </label>
           )}
         </fieldset>
-        <p className="fine-muted">Saved only in this browser. We never ask for your PIN or passwords.</p>
+        <p className="fine-muted">{synced
+            ? "Your USDOT number and choices save to your account. Dates and \u201cfiled\u201d marks stay in this browser."
+            : "Saved only in this browser."}{" "}
+          We never ask for your PIN or passwords.</p>
       </form>
 
       <div className="tracker-results" aria-live="polite">

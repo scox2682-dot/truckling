@@ -2,9 +2,11 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Nunito } from "next/font/google";
 import "./globals.css";
 import AskDispatcher from "@/components/AskDispatcher";
+import AccountSync from "@/components/AccountSync";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import VisitorStats from "@/components/VisitorStats";
+import { accountsOn } from "@/lib/accounts";
 import { site } from "@/lib/site";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
@@ -35,6 +37,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main id="main">{children}</main>
         <SiteFooter />
         <AskDispatcher />
+        {accountsOn && <AccountSync />}
         <VisitorStats />
       </body>
     </html>

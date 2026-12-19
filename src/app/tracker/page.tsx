@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import AccountHint from "@/components/AccountHint";
 import Mascot from "@/components/Mascot";
 import IndependenceNotice from "@/components/IndependenceNotice";
 import Tracker from "@/components/Tracker";
@@ -35,6 +36,7 @@ export default function TrackerPage() {
             final word.
           </p>
         </div>
+        <AccountHint />
         <Tracker />
         <VideoSlot placement="tracker" />
       </div>

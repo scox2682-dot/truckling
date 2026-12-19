@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import PageHead from "@/components/PageHead";
+import { accountsOn } from "@/lib/accounts";
+import { ADS_ON } from "@/lib/ads";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -29,8 +31,8 @@ export default function Privacy() {
           <li>
             <strong>Details you type into our tools</strong>, like a USDOT number for a lookup. We use
             it to fetch public records and show you results. We leave out owner names, phone numbers, emails and street
-            addresses, even when the public files include them. What you enter in the deadline tracker stays in your
-            browser.
+            addresses, even when the public files include them. What you enter in the deadline tracker, and the
+            checklist steps you tick, stay in your browser{accountsOn && <> unless you sign in</>}.
           </li>
           <li>
             <strong>Basic visit counts.</strong> We use Vercel&apos;s analytics to count visits, without cookies
@@ -38,6 +40,29 @@ export default function Privacy() {
             never who used it or what they typed.
           </li>
         </ul>
+
+        {accountsOn && (
+          <>
+            <h2 id="accounts">If you sign in</h2>
+            <p>Signing in is optional. Everything on Truckling works without it. If you do, we save three things so they follow you between devices:</p>
+            <ul>
+              <li>Your USDOT number</li>
+              <li>Which checklist steps you&apos;ve ticked</li>
+              <li>Which deadline reminders you picked</li>
+            </ul>
+            <p>
+              Sign-in is handled by a company called <a href="https://clerk.com/legal/privacy">Clerk</a>. Clerk keeps
+              your email address and sign-in records, such as your device and when you signed in. If you use Google,
+              Clerk also gets your name and profile photo from Google. There&apos;s no password to store. Clerk uses
+              cookies to keep you signed in, and they only load once you open My Company.
+            </p>
+            <p>
+              To erase it all, open My Company and choose &ldquo;Delete my account and data.&rdquo; That deletes what we
+              saved, your sign-in, and any reminder signup under the same email address. It happens right away and
+              can&apos;t be undone.
+            </p>
+          </>
+        )}
 
         <h2 id="chat">Ask the Dispatcher</h2>
         <p>
@@ -50,11 +75,41 @@ export default function Privacy() {
           There&apos;s a limit of 10 questions a day. To count them, we keep a scrambled version of your internet
           address for one day. It isn&apos;t linked to your questions.
         </p>
+        {process.env.CHAT_AI === "on" && (
+          <p>
+            Some answers are written by AI, and we label those. For them, your question goes through Vercel to the U.S.
+            company that runs the AI model. We don&apos;t send your name, email or account details with it.
+          </p>
+        )}
+
+        <h2 id="ads">Advertising</h2>
+        {ADS_ON ? (
+          <>
+            <p>
+              Our guide pages show ads from Google AdSense, always labeled &ldquo;Advertisement.&rdquo; The checklist,
+              deadline tracker and lookup don&apos;t have ads.
+            </p>
+            <p>
+              Third-party vendors, including Google, use cookies to show ads based on your earlier visits to this site
+              and others. Google&apos;s advertising cookies let Google and its partners do that. Google&apos;s{" "}
+              <a href="https://policies.google.com/technologies/partner-sites">partner sites page</a> explains how it
+              uses this information. You can turn off personalized ads in{" "}
+              <a href="https://adssettings.google.com">Google&apos;s Ads Settings</a>, or opt out of many other
+              companies&apos; at <a href="https://www.aboutads.info/choices">aboutads.info</a>.
+            </p>
+            <p>Where the law requires it, you&apos;ll be asked for your choice before any advertising cookies are used.</p>
+          </>
+        ) : (
+          <p>
+            There are no ads on Truckling today, and no advertising cookies. If that changes, this page will say which
+            companies are involved, the cookies they use, and how to opt out.
+          </p>
+        )}
 
         <h2>What we don&apos;t do</h2>
         <ul>
           <li>We don&apos;t sell or rent your email address or questions.</li>
-          <li>We don&apos;t use advertising cookies or tracking pixels.</li>
+          {!ADS_ON && <li>We don&apos;t use advertising cookies or tracking pixels.</li>}
           <li>We don&apos;t file anything with any agency on your behalf.</li>
         </ul>
 
@@ -66,7 +121,7 @@ export default function Privacy() {
 
         <h2>Who helps us run the site</h2>
         <p>
-          The site is hosted by Vercel. Email signups and chat questions are stored with Upstash, a database
+          The site is hosted by Vercel. Email signups, chat questions{accountsOn && <> and saved company details</>} are stored with Upstash, a database
           service. These companies process data for us under their own privacy terms.
         </p>
 

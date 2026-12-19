@@ -13,3 +13,15 @@ for (let i = 0; i < 30; i++) {
 }
 console.log("Last 30 days:", totals);
 console.log("People on the email list:", await redis(["HLEN", "truckling:subscribers"]));
+
+const month = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Phoenix" }).format(new Date()).slice(0, 7);
+const chat = (name) => "truckling:chat:" + name + ":" + month;
+const show = async (title, name) => {
+  const flat = (await redis(["ZRANGE", chat(name), 0, 14, "REV", "WITHSCORES"])) ?? [];
+  console.log(title);
+  for (let i = 0; i < flat.length; i += 2) console.log("  " + flat[i + 1] + "x  " + flat[i]);
+};
+console.log("Chat questions in " + month + ":", Number((await redis(["HGET", chat("totals"), "questions"])) ?? 0));
+console.log("AI cost this month: $" + (Number((await redis(["GET", chat("spend")])) ?? 0) / 1e6).toFixed(2));
+await show("Top questions:", "questions");
+await show("Questions with no page yet:", "missed");

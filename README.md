@@ -15,6 +15,8 @@ New carriers drown in paperwork: USDOT numbers, MC authority, BOC-3, UCR, IFTA. 
 | **Startup checklist** | Nine steps in order. Each one links to the official page where you file. |
 | **Deadline tracker** | Enter a USDOT number and get your own dates in green, amber or red, plus a calendar download. |
 | **DOT / MC lookup** | Look up a carrier's status, authority and insurance on file, from FMCSA's daily public data. |
+| **Ask the Dispatcher** | Type a question and get pointed to the right page or tool. |
+| **Guides** | Short answers to common questions, like spotting a fake FMCSA email. |
 | **Turbo Health** | Is it the turbo, or something cheaper? What to check first. |
 
 <p>
@@ -42,7 +44,7 @@ Next.js 16 (App Router), React 19, TypeScript and plain CSS. Hosted on Vercel.
 ```bash
 npm install
 npm run dev     # http://localhost:3000
-npm test        # deadline rules, lookup parsing, form checks
+npm test        # deadline rules, lookup parsing, forms, chat and account rules
 npm run build
 ```
 
@@ -53,7 +55,11 @@ No settings are needed to run it locally. Optional ones are listed in [.env.exam
 | `src/content/` | Checklist, turbo and video content |
 | `src/lib/deadlines.ts` | Deadline rules, tested in `tests/deadlines.test.mts` |
 | `src/lib/carrier/` | FMCSA open data lookup, with an optional live API |
+| `src/lib/chat/` | Ask the Dispatcher: search, safety checks, and the AI settings (AI is off) |
+| `src/lib/company.ts` | The only details an account can save (accounts are hidden until sign-in keys are set) |
 | `src/lib/ads.ts` | One switch for ad spots (off) |
+
+**AI model test.** `npm run model-test` asks each low-cost model the same 20 questions and prints accuracy and cost. Not run yet, so AI stays off.
 
 </details>
 
