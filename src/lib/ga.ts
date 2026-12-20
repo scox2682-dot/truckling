@@ -18,8 +18,9 @@ function gtag(..._args: unknown[]) {
 }
 
 let started = false;
-function start() {
-  if (started) return;
+/** Must run before Google's script does. Otherwise the script sends a page view of its own, without these privacy settings. */
+export function start() {
+  if (started || !GA_ID) return;
   started = true;
   const off = { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" };
   gtag("consent", "default", { ...off, analytics_storage: "granted" });

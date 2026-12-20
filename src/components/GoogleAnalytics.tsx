@@ -2,12 +2,19 @@
 
 import { usePathname } from "next/navigation";
 import Script from "next/script";
-import { useEffect } from "react";
-import { GA_ID, track } from "@/lib/ga";
+import { useEffect, useState } from "react";
+import { GA_ID, start, track } from "@/lib/ga";
 
 /** Loads Google Analytics on every page, and counts page views and clicks on YouTube links. */
 export default function GoogleAnalytics() {
   const path = usePathname();
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    start();
+    const t = setTimeout(() => setReady(true)); // only now may Google's script load
+    return () => clearTimeout(t);
+  }, []);
 
   useEffect(() => {
     const t = setTimeout(() => track("page_view", { page_title: document.title }), 100); // lets the new page's title arrive
@@ -23,5 +30,5 @@ export default function GoogleAnalytics() {
     return () => document.removeEventListener("click", onClick);
   }, []);
 
-  return <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} />;
+  return ready && <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} />;
 }
