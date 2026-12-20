@@ -165,6 +165,9 @@ Re-checked against the live pages on December 19, 2026. fmcsa.dot.gov's copy of 
 - Biennial update pause, one ticket per problem, phone and ticket address: temporary suspension page (updated September 10, 2026).
 - Letter 147C and the Business Tax Account notice: irs.gov/businesses/employer-identification-number.
 - The payment section is general advice. No FMCSA page we opened covers a payment that hangs.
+- ID check stuck: contact FMCSA first, what to have ready, "Identity Verification" ticket type, 2 business day response, walk-in centers: fmcsa.dot.gov/registration/identity-verification-enrollment-center-locations.
+- New entrant revoked: 30 days after revocation, updated MCS-150 with the reapplication box, audit or proof of fixes, 18 months restart, operating authority separate: FMCSA FAQ on § 385.329T (updated May 22, 2023) and the 49 CFR 385.329T text. Penalties for running out of service: FMCSA FAQ on § 385.331.
+- "Some drivers online say they've waited months" comes from Facebook group posts in December 2026, not from FMCSA.
 
 ### Guide: Heavy-duty turbo warning signs (opened December 18, 2026)
 - Symptoms, other causes, first checks: Cummins bulletin 5544153 and Garrett "Turbo diagnostics".
@@ -177,7 +180,7 @@ Re-checked against the live pages on December 19, 2026. fmcsa.dot.gov's copy of 
 - UCR: fines for not registering (set by each state); whether the pending court challenge to the 2027 fees will change anything. The UCR Plan home page still listed the 2026 amounts in its 2027 fee box on December 18, 2026. The guide follows the fee page and the Federal Register.
 - IFTA: fees in states other than Arizona, and interest rates.
 - Motus: how long the ID check or an application takes, and current contact center hours (FMCSA pages disagree). The screens themselves need a login, so the steps come from FMCSA's job aids.
-- Motus problems: how long a ticket takes, what happens with a payment that hangs, and how to undo a second USDOT number made by mistake.
+- Motus problems: how long a manual ID review takes, where the new entrant reapplication sits in Motus, how long a ticket takes, what happens with a payment that hangs, and how to undo a second USDOT number made by mistake.
 - Turbo: what repairs cost, how long a turbo lasts, and what each smoke color means.
 - Turbo prices, typical turbo lifespan in miles, and which smoke color points to which fault.
 - The live QCMobile connection. It is written from FMCSA's docs but has not run against the real service, because we don't have a key yet.

@@ -607,7 +607,7 @@ export const guides: Guide[] = [
   {
     slug: "motus-stuck",
     title: "Motus stuck? What to do when it won't work",
-    short: "Can't claim your number, paid and nothing happened, or it says inactive. Here's what to try.",
+    short: "Can't claim your number, stuck on the ID check, or it says inactive. Here's what to try.",
     radio: "Motus giving you trouble? You're not the only one. Find your problem below.",
     sections: [
       {
@@ -650,6 +650,25 @@ export const guides: Guide[] = [
         ],
       },
       {
+        heading: "You're stuck on the ID check or \"manual review\"",
+        paragraphs: [
+          "FMCSA has walk-in enrollment centers where some people can finish the ID check in person. Contact FMCSA before you go, and wait for them to tell you to.",
+        ],
+        bullets: [
+          "Have your Login.gov email, your application ID and any error codes ready.",
+          "Call 1-800-832-5660, or send a ticket and choose \"Identity Verification\" as the type.",
+          "Ask: \"Can I finish my ID check at an enrollment center?\"",
+          "Already have a ticket open? Give them that number instead of starting a new one.",
+        ],
+      },
+      {
+        heading: "How long does a manual review take?",
+        paragraphs: [
+          "We couldn't find an official answer. FMCSA says it responds to ID check tickets within 2 business days, but a reply isn't the same as a finished review. Some drivers online say they've waited months.",
+          "Going in person may not skip the review, so ask FMCSA what's holding yours up.",
+        ],
+      },
+      {
         heading: "You paid and the page just keeps loading",
         paragraphs: [
           "We couldn't find an FMCSA page that covers this one. Before you pay again, do this:",
@@ -681,6 +700,26 @@ export const guides: Guide[] = [
         ],
       },
       {
+        heading: "You were shut down after a missed or failed safety audit",
+        paragraphs: [
+          "New companies are \"new entrants\" for their first 18 months. If FMCSA revoked your registration in that time and put you out of service, you can reapply 30 days or more after the date it was revoked.",
+        ],
+        bullets: [
+          "Send an updated MCS-150 with \"Reapplication (after revocation of new entrant)\" checked.",
+          "Missed the audit? You'll have to do one.",
+          "Failed the audit? Send proof that you fixed the problems.",
+          "Once you're approved, the 18 months start over.",
+          "If your operating authority was revoked too, you have to apply for that again.",
+        ],
+      },
+      {
+        heading: "Before you move a truck again",
+        paragraphs: [
+          "The 30 days passing doesn't put you back in service by itself. Wait until FMCSA approves you, because running while you're out of service can bring penalties.",
+          "Can't find the reapplication in Motus? Ask FMCSA whether you can send the MCS-150 as a ticket.",
+        ],
+      },
+      {
         heading: "Worried about a late biennial update?",
         paragraphs: [
           "If yours was due on or after June 1, 2026, FMCSA says you'll get more time and won't have your number turned off for missing it. The pause is temporary, so file once you can get in.",
@@ -705,6 +744,8 @@ export const guides: Guide[] = [
       { label: "FMCSA: Registration Alerts", url: "https://www.fmcsa.dot.gov/registration/registration-alerts" },
       { label: "FMCSA: Move into Motus", url: "https://www.fmcsa.dot.gov/registration/move-motus" },
       { label: "FMCSA: How to reactivate a USDOT number", url: "https://www.fmcsa.dot.gov/registration/ask-fmcsa" },
+      { label: "FMCSA: ID check enrollment centers", url: "https://www.fmcsa.dot.gov/registration/identity-verification-enrollment-center-locations" },
+      { label: "FMCSA: Reapplying after a new entrant revocation", url: "https://www.fmcsa.dot.gov/faq/what-does-new-entrant-need-do-reapply-after-its-new-entrant-registration-has-been-revoked-ss" },
       { label: "FMCSA: Biennial update pause and how to get help", url: "https://www.fmcsa.dot.gov/registration/temporary-suspension-biennial-update-requirement" },
       { label: "FMCSA: Registration Modernization FAQs", url: "https://www.fmcsa.dot.gov/registration/modernization-faqs" },
       { label: "Motus: public company search", url: "https://motus.dot.gov/public/search" },

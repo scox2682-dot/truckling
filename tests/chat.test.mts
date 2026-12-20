@@ -23,7 +23,7 @@ test("questions land on the right page", () => {
     ["how much liability insurance do i need", "insurance-filings"], ["how long does mc authority take", "operating-authority"],
     ["my turbo is whistling", "turbo-warning-signs"], ["clearinghouse query", "tracker"], ["do I need a dot number for my pickup", "do-i-need-a-usdot-number"],
     ["what do the letters after my number mean", "usdot-number-suffixes"], ["motus wont let me claim my number", "motus-stuck"],
-    ["I paid and motus is just loading", "motus-stuck"], ["how do I sign in to motus", "motus-step-by-step"],
+    ["I paid and motus is just loading", "motus-stuck"], ["my ID check is stuck in manual review", "motus-stuck"], ["we missed our new entrant safety audit and got shut down", "motus-stuck"], ["how do I sign in to motus", "motus-step-by-step"],
   ];
   for (const [q, id] of cases) assert.equal(search(q)[0]?.page.id, id, q);
 });
