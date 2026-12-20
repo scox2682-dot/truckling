@@ -15,6 +15,14 @@ export const episodes: Episode[] = [
     cover: "/rocco/episode-1.jpg",
     story: "It's Christmas Eve. Rocco has 26 pallets of paper towels to drop and a promise to keep: home by Christmas morning. Then his GPS calls him \"dear.\"",
   },
+  {
+    number: 2,
+    title: "We Weren't Always Animals",
+    link: "https://www.youtube.com/shorts/pj9SH9DGTaQ",
+    uploaded: "December 20, 2026",
+    cover: "/rocco/episode-2.jpg",
+    story: "Rocco meets the other drivers the GPS called \"dear.\" They used to have trucks. Now they have fur.",
+  },
 ];
 
 /** The episode's video ID, or null if the link is empty or isn't a YouTube link. */

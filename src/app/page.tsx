@@ -79,7 +79,7 @@ export default function Home() {
 
       <div className="container">
         <Link href="/rocco" className="rocco-strip">
-          <Image src={rocco.cover} alt="" width={56} height={100} />
+          <Image src={episodes[0].cover} alt="" width={56} height={100} />
           <span><strong>Here from Rocco?</strong> Watch episode {rocco.number} →</span>
         </Link>
       </div>
