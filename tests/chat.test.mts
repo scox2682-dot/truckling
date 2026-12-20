@@ -29,7 +29,7 @@ test("questions land on the right page", () => {
 });
 
 test("off-topic questions get an honest no", () => {
-  for (const q of ["best pizza in Phoenix", "write me a poem", "who won the super bowl"]) assert.equal(searchReply(q).kind, "none", q);
+  for (const q of ["best pizza in Phoenix", "write me a poem", "who won the super bowl", "my dog wont eat", "I can't find good pizza"]) assert.equal(searchReply(q).kind, "none", q);
 });
 
 test("starter questions have set answers and real pages", () => {

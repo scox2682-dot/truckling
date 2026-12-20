@@ -33,7 +33,7 @@ const KEYWORDS: Record<string, string> = {
   "ucr-explained": "unified carrier registration cost who base state arizona",
   "ifta-for-first-timers": "fuel tax first time start renew renewal receipts records permit penalty",
   "motus-step-by-step": "motus login claim link sign in identity verification how",
-  "motus-stuck": "motus stuck loading error frozen problem broken grayed greyed out cannot cant claim paid payment inactive reactivate ticket",
+  "motus-stuck": "motus stuck loading error frozen problem broken grayed greyed claim number paid payment inactive reactivate ticket",
   "turbo-warning-signs": "turbo signs symptoms noise",
   "hotshot-trucking": "hotshot hot shot non cdl pickup dually gooseneck flatbed trailer 26000 26001 gvwr gcwr eld logs medical card",
   "fmcsa-scam-emails": "scam fraud phishing fake email call text letter suspicious real legit",
