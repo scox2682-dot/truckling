@@ -1,5 +1,5 @@
 // Anonymous tally of how often each tool is used. Sends only the event name.
-export const EVENTS = ["tracker_used", "calendar_download", "lookup", "email_signup", "video_play"] as const;
+export const EVENTS = ["tracker_used", "calendar_download", "lookup", "broker_check", "email_signup", "video_play"] as const;
 export type CountEvent = (typeof EVENTS)[number];
 
 /** Count something once per page visit, from the browser. Never gets in the visitor's way. */

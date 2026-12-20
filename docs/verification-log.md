@@ -5,6 +5,14 @@ If a fact isn't here, it isn't on the site.
 
 ## Checked December 19, 2026
 
+### Tool: Which brokers will take me?
+- Each company's rules were read on its own page, linked in src/content/brokers.ts. Re-check every few months.
+- Allen Lund: the live page says 1 year. Search results still showed an older 6-month rule.
+- Amazon Relay: 180 days, $1M/$2M general liability, $1M auto, $100K cargo, plus safety score and violation limits we only mention.
+- Sunset lists general liability but not auto liability, so the tool doesn't list auto for it.
+- TQL says it has tenure requirements but gives no number. Trinity, KCH and J.B. Hunt list none. Schneider counts time in business.
+- Left out: Echo (its 12-month rule wasn't on a page we could open), and RXO and Uber Freight (only other sites list their rules).
+
 ### Guide: How do I get set up with brokers?
 - Liability minimums and $0 federal cargo requirement for regular freight: fmcsa.dot.gov/registration/insurance-filing-requirements (updated March 26, 2026). C.H. Robinson's FAQ says federal law requires $25,000 in cargo insurance; the guide follows FMCSA.
 - $75,000 bond or trust and what it pays for: 49 CFR 387.307(a), as amended July 21, 2026. FMCSA doesn't step into claim disputes: FMCSA broker rule FAQs (updated July 13, 2026).

@@ -866,6 +866,7 @@ export const guides: Guide[] = [
       },
     ],
     related: [
+      { label: "Which brokers will take me? Check your company against 15 of them", url: "/which-brokers" },
       { label: "Look up a broker by USDOT or MC number", url: "/lookup" },
       { label: "Get your operating authority", url: "/start/operating-authority" },
       { label: "Who files your insurance with FMCSA", url: "/start/insurance-filings" },

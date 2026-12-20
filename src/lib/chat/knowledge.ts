@@ -1,5 +1,6 @@
 // Everything the dispatcher is allowed to know: our own pages, split into short passages.
 import { steps, type Step } from "../../content/checklist.ts";
+import { brokers } from "../../content/brokers.ts";
 import { guides } from "../../content/guides.ts";
 import { causes, signs } from "../../content/turbo.ts";
 
@@ -34,7 +35,7 @@ const KEYWORDS: Record<string, string> = {
   "ifta-for-first-timers": "fuel tax first time start renew renewal receipts records permit penalty",
   "motus-step-by-step": "motus login claim link sign in identity verification how",
   "motus-stuck": "motus stuck loading error frozen problem broken grayed greyed claim number paid payment inactive reactivate ticket manual review waiting months id check missed failed safety audit new entrant revoked out of service reapply",
-  "set-up-with-brokers": "broker brokers didnt pay paid setup set up packet carrier onboarding load loads new authority age days w9 w-9 certificate insurance cargo highway factoring recourse quick pay unpaid owes money bond shippers double brokering",
+  "set-up-with-brokers": "broker brokers didnt pay paid setup set up packet carrier onboarding load loads new authority age days w9 w-9 certificate insurance cargo highway factoring recourse quick pay unpaid owes money bond why wont turned down denied shippers double brokering",
   "turbo-warning-signs": "turbo signs symptoms noise",
   "hotshot-trucking": "hotshot hot shot non cdl pickup dually gooseneck flatbed trailer 26000 26001 gvwr gcwr eld logs medical card",
   "fmcsa-scam-emails": "scam fraud phishing fake email call text letter suspicious real legit",
@@ -73,6 +74,17 @@ export const pages: Page[] = [
     keywords: "look up lookup check carrier broker company active status search verify",
     text: "Type a USDOT or MC number to see a carrier's status, authority and insurance on file, from FMCSA's public data, which refreshes once a day.",
     official: { label: "FMCSA SAFER Company Snapshot", url: "https://safer.fmcsa.dot.gov/CompanySnapshot.aspx" },
+  },
+  {
+    id: "which-brokers",
+    title: "Which brokers will take me?",
+    url: "/which-brokers",
+    summary: "See how your company lines up with what brokers ask for.",
+    keywords: "brokers accept approve work new authority",
+    text: [
+      "Enter how long your authority has been active, your insurance and your safety rating. The tool compares them with the rules each company lists on its website, and shows the date you'll have enough time in. Meeting a company's list doesn't mean you're approved.",
+      ...brokers.map((b) => `${b.name}: ${b.waitText}.`),
+    ].join("\n"),
   },
   {
     id: "turbo-health",
