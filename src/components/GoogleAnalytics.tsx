@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 import Script from "next/script";
 import { useEffect, useState } from "react";
-import { GA_ID, start, track } from "@/lib/ga";
+import { GA_ID, start, track, unmute } from "@/lib/ga";
 
 /** Loads Google Analytics on every page, and counts page views and clicks on YouTube links. */
 export default function GoogleAnalytics() {
@@ -30,5 +30,5 @@ export default function GoogleAnalytics() {
     return () => document.removeEventListener("click", onClick);
   }, []);
 
-  return ready && <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} />;
+  return ready && <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} onLoad={() => setTimeout(unmute, 1000)} />;
 }

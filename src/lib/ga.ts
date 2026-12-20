@@ -18,10 +18,18 @@ function gtag(..._args: unknown[]) {
 }
 
 let started = false;
-/** Must run before Google's script does. Otherwise the script sends a page view of its own, without these privacy settings. */
+let open = false;
+const waiting: (() => void)[] = [];
+const mute = (on: boolean) => ((window as unknown as Record<string, boolean>)[`ga-disable-${GA_ID}`] = on);
+
+/**
+ * Must run before Google's script does. While it starts up, the script sends a page view of its own with the full address,
+ * USDOT number and all, even with send_page_view off. So it stays muted (Google's own off switch) until unmute().
+ */
 export function start() {
   if (started || !GA_ID) return;
   started = true;
+  mute(true);
   const off = { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" };
   gtag("consent", "default", { ...off, analytics_storage: "granted" });
   gtag("consent", "default", { ...off, analytics_storage: "denied", region: ASK_FIRST });
@@ -30,11 +38,23 @@ export function start() {
   gtag("config", GA_ID, { send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false });
 }
 
+/** Google's script has finished starting up. Let our own events through, starting with any that were waiting. */
+export function unmute() {
+  if (open) return;
+  open = true;
+  mute(false);
+  waiting.splice(0).forEach((send) => send());
+}
+
 /** Send one event. Never include anything a visitor typed. */
 export function track(event: string, params: Params = {}) {
   if (!GA_ID) return;
   start();
   const page_location = bare(location.href);
-  gtag("set", { page_location });
-  gtag("event", event, { ...params, page_location });
+  const send = () => {
+    gtag("set", { page_location });
+    gtag("event", event, { ...params, page_location });
+  };
+  if (open) send();
+  else waiting.push(send);
 }
