@@ -53,6 +53,7 @@ The order comes from a check of what people search for (Google Trends and Google
 | IFTA for first-timers | published |
 | Motus: FMCSA's new registration system, step by step | published |
 | Motus stuck? What to do when it won't work | published |
+| How do I get set up with brokers? | published |
 | Heavy-duty turbo warning signs | published |
 
 ## Not planned

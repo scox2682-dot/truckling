@@ -5,6 +5,16 @@ If a fact isn't here, it isn't on the site.
 
 ## Checked December 19, 2026
 
+### Guide: How do I get set up with brokers?
+- Liability minimums and $0 federal cargo requirement for regular freight: fmcsa.dot.gov/registration/insurance-filing-requirements (updated March 26, 2026). C.H. Robinson's FAQ says federal law requires $25,000 in cargo insurance; the guide follows FMCSA.
+- $75,000 bond or trust and what it pays for: 49 CFR 387.307(a), as amended July 21, 2026. FMCSA doesn't step into claim disputes: FMCSA broker rule FAQs (updated July 13, 2026).
+- Right to review the record of a brokered load, and what's in it: 49 CFR 371.3.
+- Montgomery v. Caribe Transport II, No. 24-1238, decided May 14, 2026: syllabus on law.cornell.edu.
+- W-9 purpose: irs.gov/forms-pubs/about-form-w-9.
+- Broker requirements, pay terms and quick pay fees: each broker's own page, linked in the guide. Arrive's 365 days is on its carrier portal page. These change often, so re-check every few months.
+- Factoring: dat.com (a company that sells to carriers, not an official source).
+- Not included: how to look up which company holds a broker's bond. The steps weren't confirmed.
+
 ### Guide: Hotshot trucking: what you need
 Regulations were read from the official eCFR service (ecfr.gov), current to December 17, 2026.
 - CDL at 26,001 lb combined (rating or actual, whichever is greater) including a towed unit over 10,000 lb; placarded hazmat at any size; GCWR is the greater of the maker's value on the certification label or the sum of ratings/weights: 49 CFR 383.5 and fmcsa.dot.gov/registration/commercial-drivers-license/drivers.

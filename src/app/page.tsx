@@ -21,6 +21,7 @@ const groups: { id: string; button: string; title: string; questions: { q: strin
       { q: "How do I get an MC number?", hint: "Who needs one, what it costs and how long it takes.", href: "/start/operating-authority" },
       { q: "What do I need for hotshot?", hint: "CDL or not, plus insurance and what to carry.", href: "/guides/hotshot-trucking" },
       { q: "How much insurance do I need?", hint: "The federal minimums, and who files the proof.", href: "/start/insurance-filings" },
+      { q: "How do I get set up with brokers?", hint: "What they ask for, and who takes new companies.", href: "/guides/set-up-with-brokers" },
     ],
   },
   {

@@ -7,7 +7,7 @@ import { guideVideos, parseVideo } from "./videos.ts";
 
 export type Guide = Step & {
   related?: Source[]; // our own pages to read next
-  sourceKind?: "manufacturer"; // leave out when the sources are government or registration bodies
+  sourceKind?: "manufacturer" | "broker"; // leave out when the sources are government or registration bodies
 };
 
 const VERIFIED = "December 18, 2026";
@@ -750,6 +750,142 @@ export const guides: Guide[] = [
       { label: "FMCSA: Registration Modernization FAQs", url: "https://www.fmcsa.dot.gov/registration/modernization-faqs" },
       { label: "Motus: public company search", url: "https://motus.dot.gov/public/search" },
       { label: "IRS: Employer identification number", url: "https://www.irs.gov/businesses/employer-identification-number" },
+    ],
+    lastVerified: "December 19, 2026",
+  },
+  {
+    slug: "set-up-with-brokers",
+    title: "How do I get set up with brokers?",
+    short: "What brokers ask a new trucking company for, how long some make you wait, and what to check before you sign.",
+    radio: "Get your papers in one folder first. Then call the brokers who'll work with a company as new as yours.",
+    sections: [
+      {
+        heading: "The short answer",
+        paragraphs: [
+          "Most brokers want active authority, a W-9, proof of insurance and a signed contract. Many also check your identity online before they'll give you a load.",
+          "Two things catch new companies off guard. Many brokers want more insurance than federal law does, and some won't work with you until your authority has been active for months or even a year.",
+        ],
+      },
+      {
+        heading: "Have these ready",
+        bullets: [
+          "Your USDOT or MC number, with your authority showing active.",
+          "A W-9. It's a free IRS form that gives the broker your tax ID number.",
+          "A certificate of insurance. Your insurance agent makes this. Some brokers will only take it straight from the agent.",
+          "Your payment details, or your factoring company's details if you use one.",
+          "A phone number and email that match your FMCSA record.",
+          "The same legal name on everything. Fix any mismatch before you apply.",
+        ],
+      },
+      {
+        heading: "How long do I need my authority?",
+        paragraphs: ["It depends on the broker. This is what five big ones said on their own websites on December 19, 2026. They can change it any time, so check before you apply."],
+      },
+      {
+        heading: "Five big brokers, side by side",
+        table: {
+          head: ["Broker", "Time needed", "Insurance they list"],
+          rows: [
+            ["C.H. Robinson", "7 days of active authority", "$1 million auto, $100,000 cargo"],
+            ["TQL", "Active authority, no minimum time listed", "$1 million auto, $100,000 cargo"],
+            ["J.B. Hunt", "No minimum time listed", "The federal minimum, and some loads need more"],
+            ["Arrive Logistics", "365 days of active authority", "$1 million auto, $100,000 cargo, $1 million general liability"],
+            ["Schneider (power-only)", "1 year in business", "Proof of insurance, no amount listed"],
+          ],
+        },
+      },
+      {
+        heading: "Why are they so strict?",
+        paragraphs: [
+          "Fraud is one reason. A court case is another. In May 2026 the U.S. Supreme Court ruled that federal trucking law doesn't block people hurt in a crash from suing a broker for carelessly choosing the trucking company. So a short track record can get you turned down even when you've done nothing wrong.",
+        ],
+      },
+      {
+        heading: "How much insurance do I need?",
+        paragraphs: [
+          "For regular freight (no hazmat), the federal minimum is $750,000 in liability if you run vehicles rated 10,001 pounds or more. FMCSA doesn't require cargo insurance for regular freight. Brokers often do.",
+          "Before you buy a policy, ask your agent for a price with $1 million in liability and $100,000 in cargo. Tell them exactly what you'll haul, and ask what the cargo policy leaves out. If you pull a reefer, ask about breakdown coverage.",
+        ],
+      },
+      {
+        heading: "The online ID check",
+        paragraphs: [
+          "C.H. Robinson, TQL and J.B. Hunt all use a service called Highway to check who you are. Highway says it's free for carriers.",
+          "Start from the broker's own website, not from a link in a surprise text or email. Nobody needs your USDOT PIN or your passwords to set you up.",
+        ],
+      },
+      {
+        heading: "Before you sign the contract",
+        bullets: [
+          "When do they pay? TQL lists 28 days as its standard.",
+          "What does faster pay cost? TQL lists 5% for one day and 3% for seven days. On a $1,000 load, 5% is $50.",
+          "What paperwork do they need, and how soon after delivery?",
+          "What can they take out of your pay, and for what?",
+          "Are you allowed to hand the load to another carrier? C.H. Robinson's answer is no. Plan on hauling it yourself.",
+          "Does it ask you to give up your right to see the broker's records? Federal rules give each party to a brokered load the right to review the record of it. That record includes what the broker was paid.",
+        ],
+      },
+      {
+        heading: "Check the broker too",
+        paragraphs: [
+          "Look up the broker and make sure its broker authority is active. Then call the number on its FMCSA record, not the one in the email, and ask if the load is real.",
+          "Brokers must keep a $75,000 bond or trust fund. It's there to pay carriers and shippers if the broker doesn't do what it agreed to.",
+        ],
+      },
+      {
+        heading: "How to get paid without a fight",
+        bullets: [
+          "Get the rate in writing before you roll.",
+          "Get the bill of lading signed at delivery, and take a clear photo.",
+          "Send your own invoice with the load number on it. C.H. Robinson says a load confirmation doesn't count as an invoice.",
+          "Keep copies of everything.",
+        ],
+      },
+      {
+        heading: "What if a broker doesn't pay?",
+        paragraphs: [
+          "Ask in writing first, with your invoice and signed bill of lading attached. If that goes nowhere, you can file a claim with the company that holds the broker's bond or trust fund. Don't wait. That $75,000 has to cover everyone the broker owes.",
+          "FMCSA makes sure brokers keep the bond, but it won't step into a payment dispute. If it's a lot of money, talk to a lawyer.",
+        ],
+      },
+      {
+        heading: "What is factoring?",
+        paragraphs: [
+          "You sell your invoice to a factoring company. It pays you sooner, keeps a fee, and collects from the broker.",
+          "Ask one question first: what happens if the broker never pays? With recourse factoring, you have to pay the money back. Non-recourse usually costs more, and it can have exceptions, so read what it doesn't cover. Ask about every fee and how you get out of the contract, too.",
+        ],
+      },
+      {
+        heading: "Too new for a broker?",
+        bullets: [
+          "Ask how many days they need, and put that date on your calendar.",
+          "Try the ones with a shorter wait first.",
+          "Keep your inspections clean and your insurance active the whole time.",
+          "You can also lease on with a company that already has authority while you build experience.",
+        ],
+      },
+    ],
+    related: [
+      { label: "Look up a broker by USDOT or MC number", url: "/lookup" },
+      { label: "Get your operating authority", url: "/start/operating-authority" },
+      { label: "Who files your insurance with FMCSA", url: "/start/insurance-filings" },
+      { label: "Is this FMCSA email a scam?", url: "/guides/fmcsa-scam-emails" },
+    ],
+    sourceKind: "broker",
+    sources: [
+      { label: "FMCSA: Insurance filing requirements", url: "https://www.fmcsa.dot.gov/registration/insurance-filing-requirements" },
+      { label: "FMCSA: Broker bond and trust fund questions", url: "https://www.fmcsa.dot.gov/registration/broker-and-freight-forwarder-financial-responsibility-rule-faqs" },
+      { label: "49 CFR 387.307, broker bond or trust fund", url: "https://www.law.cornell.edu/cfr/text/49/387.307" },
+      { label: "49 CFR 371.3, your right to review the record", url: "https://www.law.cornell.edu/cfr/text/49/371.3" },
+      { label: "U.S. Supreme Court: Montgomery v. Caribe Transport II", url: "https://www.law.cornell.edu/supremecourt/text/24-1238" },
+      { label: "IRS: About Form W-9", url: "https://www.irs.gov/forms-pubs/about-form-w-9" },
+      { label: "C.H. Robinson: Carrier questions", url: "https://www.chrobinson.com/en-us/carriers/faq/" },
+      { label: "TQL: Carrier questions", url: "https://www.tql.com/carriers/faqs" },
+      { label: "J.B. Hunt: Carrier requirements", url: "https://www.jbhunt.com/our-company/resources/carrier/requirements-and-onboarding" },
+      { label: "Arrive Logistics: Carrier requirements", url: "https://www.arrivelogistics.com/carriers/carrier-portal/" },
+      { label: "Schneider: Power-only", url: "https://schneider.com/carriers/power-only" },
+      { label: "Highway: For carriers", url: "https://highway.com/industries/highway-for-carriers" },
+      { label: "DAT: Recourse and non-recourse factoring", url: "https://www.dat.com/resources/recourse-vs-non-recourse-factoring" },
     ],
     lastVerified: "December 19, 2026",
   },

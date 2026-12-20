@@ -14,6 +14,7 @@ export const guideVideos: Record<string, GuideVideo> = {
   "ifta-for-first-timers": { link: "https://www.youtube.com/shorts/WcLW1lYfOUE", uploaded: "December 19, 2026" },
   "motus-step-by-step": { link: "", uploaded: "" },
   "motus-stuck": { link: "https://www.youtube.com/shorts/LxSiLdQg_NQ", uploaded: "December 19, 2026" },
+  "set-up-with-brokers": { link: "", uploaded: "" },
   "turbo-warning-signs": { link: "", uploaded: "" },
 };
 

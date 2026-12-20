@@ -36,7 +36,7 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
           <p className="eyebrow"><Link href="/guides">Guides</Link></p>
           <h1>{g.title}</h1>
           <p>{g.short}</p>
-          <p className="verified">Last verified against {kind} sources: {g.lastVerified}</p>
+          <p className="verified">Last verified against {kind === "broker" ? "official and company" : kind} sources: {g.lastVerified}</p>
         </div>
       </section>
       <div className="container page-body">
@@ -70,6 +70,8 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
               Last verified {g.lastVerified}.{" "}
               {kind === "official"
                 ? "Rules change. If the official page says something different, the official page wins."
+                : kind === "broker"
+                ? "General information, not legal or financial advice. Brokers change their rules, so go by what the broker tells you. Company names belong to their owners. They don't sponsor or endorse Truckling, and we aren't recommending any of them."
                 : "General information, not a diagnosis. Cummins, Holset and Garrett are trademarks of their owners. They don't sponsor or endorse Truckling."}
             </p>
           </section>

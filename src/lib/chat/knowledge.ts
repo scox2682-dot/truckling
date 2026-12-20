@@ -22,7 +22,7 @@ const sectionText = (s: Step) =>
 const KEYWORDS: Record<string, string> = {
   "do-i-need-a-usdot-number": "dot number need required intrastate interstate pickup hotshot weight",
   "motus-account": "motus portal login.gov register registration account sign in pin",
-  "operating-authority": "mc number authority for hire docket operating broker active how long cost",
+  "operating-authority": "mc number authority for hire docket operating active how long cost",
   "boc-3": "boc3 process agent blanket company legal papers",
   "insurance-filings": "insurance liability coverage bmc-91 cargo policy minimum",
   ucr: "unified carrier registration yearly annual fee",
@@ -34,6 +34,7 @@ const KEYWORDS: Record<string, string> = {
   "ifta-for-first-timers": "fuel tax first time start renew renewal receipts records permit penalty",
   "motus-step-by-step": "motus login claim link sign in identity verification how",
   "motus-stuck": "motus stuck loading error frozen problem broken grayed greyed claim number paid payment inactive reactivate ticket manual review waiting months id check missed failed safety audit new entrant revoked out of service reapply",
+  "set-up-with-brokers": "broker brokers didnt pay paid setup set up packet carrier onboarding load loads new authority age days w9 w-9 certificate insurance cargo highway factoring recourse quick pay unpaid owes money bond shippers double brokering",
   "turbo-warning-signs": "turbo signs symptoms noise",
   "hotshot-trucking": "hotshot hot shot non cdl pickup dually gooseneck flatbed trailer 26000 26001 gvwr gcwr eld logs medical card",
   "fmcsa-scam-emails": "scam fraud phishing fake email call text letter suspicious real legit",
