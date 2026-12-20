@@ -309,6 +309,7 @@ export const guides: Guide[] = [
         heading: "What about phone calls?",
         paragraphs: [
           "FMCSA says it won't call you right after you apply. Your company's contact details are public, so sales companies may call. They aren't FMCSA.",
+          "One call can be real. FMCSA says it phones new companies within 90 days of registering to check their details. If you're not sure, hang up and call 1-800-832-5660.",
         ],
       },
       {
@@ -321,8 +322,143 @@ export const guides: Guide[] = [
       },
     ],
     action: { label: "See FMCSA's list of known scams", url: FRAUD.url },
-    sources: [FRAUD],
-    lastVerified: VERIFIED,
+    related: [{ label: "Why is everyone calling me about my DOT number?", url: "/guides/dot-number-calls" }],
+    sources: [FRAUD, { label: "FMCSA: New entrant program", url: "https://ai.fmcsa.dot.gov/NewEntrant/home.aspx" }],
+    lastVerified: "December 20, 2026",
+  },
+  {
+    slug: "dot-number-calls",
+    title: "Why is everyone calling me about my DOT number?",
+    short: "Your phone number is public now. Here's who's calling, which call you need to answer, and how to spot the fakes.",
+    radio: "Phone won't quit, huh? Let most of it go to voicemail. There's one call in there you don't want to miss.",
+    sections: [
+      {
+        heading: "The short answer",
+        paragraphs: [
+          "When you register, FMCSA puts your company's name, address and phone number on its public website. Sales companies see it and start calling. Most are selling something. Some are scams.",
+          "You don't have to buy anything from a caller to keep your DOT number. But don't block everyone, because one of those calls can really be FMCSA.",
+        ],
+      },
+      {
+        heading: "The call you need to answer",
+        paragraphs: [
+          "FMCSA says new companies get a phone call within 90 days of finishing registration. It comes from the New Entrant Contact Center, to check that your registration details are right. If you don't respond, FMCSA says you could lose your registration.",
+          "Not sure it's really them? Hang up and call FMCSA yourself at 1-800-832-5660. Ask if they were trying to reach you.",
+          "If you get a letter about a safety audit, you have to answer that too.",
+        ],
+      },
+      {
+        heading: "Who's calling, and what to do",
+        table: {
+          head: ["Who it is", "What they want", "What to do"],
+          rows: [
+            ["Filing and compliance companies", "To sell you a BOC-3, UCR, drug testing or training", "Check if you need it first, then pick your own company"],
+            ["Insurance agents", "To sell you a policy", "Useful if you're shopping. Get a few prices"],
+            ["Dispatchers and factoring companies", "A cut of each load or invoice", "Don't sign anything on the first call"],
+            ["\"Brokers\" with a load", "To book you, or to steal from you", "Call back on the number in their FMCSA record"],
+            ["\"FMCSA\" or \"the DOT\"", "Could be real, could be fake", "Hang up and call 1-800-832-5660"],
+          ],
+        },
+      },
+      {
+        heading: "How to tell it isn't really FMCSA",
+        paragraphs: ["FMCSA says it won't do any of these:"],
+        bullets: [
+          "Call you right after you apply.",
+          "Use telemarketers or robocalls.",
+          "Ask for a credit card number over the phone.",
+          "Charge you for its downloadable forms.",
+          "Send you an \"Urgent Compliance Notice.\"",
+        ],
+      },
+      {
+        heading: "What to say",
+        bullets: [
+          "To a sales call: \"No thanks. Take me off your list and don't call again.\"",
+          "To someone who says you're about to be shut down: \"Tell me the rule number, and I'll call FMCSA myself.\"",
+          "To a broker you don't know: \"What's your MC number? I'll call you back.\"",
+          "To a robocall: nothing. Hang up, and don't press a button to get off the list. The FTC says that can bring more calls.",
+        ],
+      },
+      {
+        heading: "Never give these to a caller",
+        bullets: [
+          "Your USDOT PIN.",
+          "Your Social Security number or EIN.",
+          "A password, or a code someone just texted you.",
+          "Your card or bank details.",
+          "Your CDL number and date of birth. FMCSA says scammers use them to put fake drug test violations on drivers' records, then ask for money to fix it.",
+        ],
+      },
+      {
+        heading: "Is that load real?",
+        paragraphs: [
+          "Look the broker up before you say yes. Call the phone number on its FMCSA record, not the one that called you, and ask about the load. If there's no phone number on the record, FMCSA says to think twice until you can confirm it's real.",
+          "FMCSA says to stop if:",
+        ],
+        bullets: [
+          "The pay is far above what that kind of load normally pays.",
+          "They agree to pay you more too quickly.",
+          "They ask you to say you're with a different company.",
+          "You ask where the load is going, and they just say it's a \"blind load.\"",
+        ],
+      },
+      {
+        heading: "Which of those services do I need?",
+        paragraphs: ["Some callers are selling things you really do need. You just don't have to buy them from whoever called first."],
+        bullets: [
+          "BOC-3: you need one before your operating authority goes active.",
+          "UCR: you need it every year if you haul across state lines. You can do it yourself at ucr.gov.",
+          "Drug and alcohol testing: you need it if you run a truck that takes a CDL. If no vehicle you run needs a CDL driver, FMCSA says those testing rules don't apply to you.",
+          "MCS-150 update: you can file it yourself in Motus.",
+        ],
+      },
+      {
+        heading: "Can I make the calls stop?",
+        paragraphs: [
+          "Not completely. The Do Not Call list is for personal phones. The FTC says business numbers aren't covered, and scammers ignore the list anyway.",
+          "These can help:",
+        ],
+        bullets: [
+          "Use a separate phone number for the business, so your own phone stays quiet.",
+          "Let numbers you don't know go to voicemail. Check it every day so you don't miss FMCSA or a broker.",
+          "Say your company name in your voicemail greeting, so real callers know they found you.",
+          "Ask your phone company about its call blocking tools.",
+          "Forward spam texts to 7726. Check with your phone company that it works on your plan.",
+        ],
+      },
+      {
+        heading: "Don't put a fake number on your record",
+        paragraphs: [
+          "It's tempting, but brokers use that number to check that you're you, and FMCSA needs it to reach you. If you switch to a business number, update your record in Motus and tell your insurance agent and your brokers.",
+        ],
+      },
+      {
+        heading: "Where to report a bad call",
+        bullets: [
+          "Pretending to be FMCSA or the DOT: reportfraud.ftc.gov.",
+          "Illegal robocalls and texts: the FCC, at consumercomplaints.fcc.gov.",
+          "Lost money: the FBI's Internet Crime Complaint Center at ic3.gov, and your bank right away.",
+          "Someone is using your company's name: call FMCSA at 1-800-832-5660. Then tell your insurance company, load boards and factoring company.",
+        ],
+      },
+    ],
+    related: [
+      { label: "Look up a broker by USDOT or MC number", url: "/lookup" },
+      { label: "Is this FMCSA email a scam?", url: "/guides/fmcsa-scam-emails" },
+      { label: "How do I get set up with brokers?", url: "/guides/set-up-with-brokers" },
+      { label: "BOC-3: what it is and who files it", url: "/start/boc-3" },
+      { label: "UCR explained", url: "/guides/ucr-explained" },
+    ],
+    sources: [
+      { label: "FMCSA: Fraud Alerts (see \"Aggressive Telemarketing\")", url: FRAUD.url },
+      { label: "FMCSA: New entrant program", url: "https://ai.fmcsa.dot.gov/NewEntrant/home.aspx" },
+      { label: "FMCSA: Broker and carrier fraud and identity theft", url: "https://www.fmcsa.dot.gov/mission/help/broker-and-carrier-fraud-and-identity-theft" },
+      { label: "FMCSA: Drug and alcohol training solicitations", url: "https://www.fmcsa.dot.gov/regulations/drug-alcohol-testing/solicitations" },
+      { label: "FTC: Do Not Call Registry questions", url: "https://consumer.ftc.gov/articles/national-do-not-call-registry-faqs" },
+      { label: "FCC: Stop unwanted robocalls and texts", url: "https://www.fcc.gov/consumers/guides/stop-unwanted-robocalls-and-texts" },
+    ],
+    lastVerified: "December 20, 2026",
   },
   {
     slug: "ucr-explained",

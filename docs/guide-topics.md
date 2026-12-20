@@ -49,6 +49,7 @@ The order comes from a check of what people search for (Google Trends and Google
 | Do I need a USDOT number? | published |
 | Hotshot trucking: what you need | published |
 | Is this FMCSA email a scam? | published |
+| Why is everyone calling me about my DOT number? | published |
 | UCR explained: who needs it and what it costs | published |
 | IFTA for first-timers | published |
 | Motus: FMCSA's new registration system, step by step | published |

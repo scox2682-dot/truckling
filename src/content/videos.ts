@@ -10,6 +10,7 @@ export const guideVideos: Record<string, GuideVideo> = {
   "usdot-number": { link: "", uploaded: "" },
   "hotshot-trucking": { link: "", uploaded: "" },
   "fmcsa-scam-emails": { link: "", uploaded: "" },
+  "dot-number-calls": { link: "", uploaded: "" },
   "ucr-explained": { link: "https://www.youtube.com/shorts/OtBfQU4Zvqg", uploaded: "December 19, 2026" },
   "ifta-for-first-timers": { link: "https://www.youtube.com/shorts/WcLW1lYfOUE", uploaded: "December 19, 2026" },
   "motus-step-by-step": { link: "", uploaded: "" },

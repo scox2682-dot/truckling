@@ -38,7 +38,8 @@ const KEYWORDS: Record<string, string> = {
   "set-up-with-brokers": "broker brokers didnt pay paid setup set up packet carrier onboarding load loads new authority age days w9 w-9 certificate insurance cargo highway factoring recourse quick pay unpaid owes money bond why wont turned down denied shippers double brokering",
   "turbo-warning-signs": "turbo signs symptoms noise",
   "hotshot-trucking": "hotshot hot shot non cdl pickup dually gooseneck flatbed trailer 26000 26001 gvwr gcwr eld logs medical card",
-  "fmcsa-scam-emails": "scam fraud phishing fake email call text letter suspicious real legit",
+  "dot-number-calls": "calls calling call called caller phone fmcsa real ringing nonstop spam robocall telemarketer solicitation stop block blowing up voicemail public do not call keep getting",
+  "fmcsa-scam-emails": "scam fraud phishing fake email text letter suspicious real legit",
 };
 
 const toPage = (s: Step, base: string): Page => ({

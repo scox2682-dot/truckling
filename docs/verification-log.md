@@ -187,6 +187,14 @@ Re-checked against the live pages on December 19, 2026. fmcsa.dot.gov's copy of 
 - New entrant revoked: 30 days after revocation, updated MCS-150 with the reapplication box, audit or proof of fixes, 18 months restart, operating authority separate: FMCSA FAQ on § 385.329T (updated May 22, 2023) and the 49 CFR 385.329T text. Penalties for running out of service: FMCSA FAQ on § 385.331.
 - "Some drivers online say they've waited months" comes from Facebook group posts in December 2026, not from FMCSA.
 
+### Guide: Why is everyone calling me (opened December 20, 2026)
+- Name, address and phone are public, no call right after applying, no telemarketers, robocalls, card requests or form fees, CDL number and date of birth scam, where to report: fmcsa.dot.gov/registration/fraud-alerts (updated November 30, 2026).
+- New Entrant Contact Center call within 90 days, registration may be revoked if there's no response, safety audit letters need a reply: ai.fmcsa.dot.gov/NewEntrant/home.aspx. That page has no date and is older than Motus. Recheck it.
+- Load warning signs, calling the number on the record, who to tell about identity theft: FMCSA broker and carrier fraud page (updated April 7, 2025).
+- "Urgent Compliance Notice" is not FMCSA's, and testing rules don't cover carriers with no CDL vehicles: FMCSA solicitations page (updated April 9, 2018).
+- Do Not Call is for personal numbers only, don't press buttons on robocalls: consumer.ftc.gov. Call blocking and 7726: fcc.gov robocall guide.
+- "What to say", the voicemail tips and the separate business number are general advice, not sourced claims.
+
 ### Guide: Heavy-duty turbo warning signs (opened December 18, 2026)
 - Symptoms, other causes, first checks: Cummins bulletin 5544153 and Garrett "Turbo diagnostics".
 - Don't run a suspect or noisy turbo, noise often from leaks, two to three minute idle, fix the root cause: Cummins bulletin 5544148.
