@@ -13,7 +13,7 @@ export const guideVideos: Record<string, GuideVideo> = {
   "ucr-explained": { link: "https://www.youtube.com/shorts/OtBfQU4Zvqg", uploaded: "December 19, 2026" },
   "ifta-for-first-timers": { link: "https://www.youtube.com/shorts/WcLW1lYfOUE", uploaded: "December 19, 2026" },
   "motus-step-by-step": { link: "", uploaded: "" },
-  "motus-stuck": { link: "", uploaded: "" },
+  "motus-stuck": { link: "https://www.youtube.com/shorts/LxSiLdQg_NQ", uploaded: "December 19, 2026" },
   "turbo-warning-signs": { link: "", uploaded: "" },
 };
 
