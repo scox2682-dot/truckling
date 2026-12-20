@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import Mascot from "@/components/Mascot";
 import VideoSlot from "@/components/VideoSlot";
+import { episodes } from "@/content/rocco";
 import { homeData } from "@/lib/seo";
 
 // Google Search Console's ownership tag. Shows up only when the code is set.
@@ -52,6 +54,7 @@ const groups: { id: string; button: string; title: string; questions: { q: strin
 ];
 
 export default function Home() {
+  const rocco = episodes[episodes.length - 1];
   return (
     <>
       <JsonLd data={homeData} />
@@ -73,6 +76,13 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <div className="container">
+        <Link href="/rocco" className="rocco-strip">
+          <Image src={rocco.cover} alt="" width={56} height={100} />
+          <span><strong>Here from Rocco?</strong> Watch episode {rocco.number} →</span>
+        </Link>
+      </div>
 
       <section className="section">
         <div className="container question-groups">

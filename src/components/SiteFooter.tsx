@@ -19,6 +19,7 @@ export default function SiteFooter() {
         <div>
           <ul className="footer-links">
             <li><Link href="/guides">Guides</Link></li>
+            <li><Link href="/rocco">Rocco&apos;s episodes</Link></li>
             {accountsOn && <li><Link href="/my-company">My Company</Link></li>}
             <li><Link href="/about">About</Link></li>
             <li><Link href="/about#feedback">Feedback</Link></li>

@@ -211,9 +211,22 @@ legend { font-weight: 700; margin-bottom: 8px; }
 .video-row { display: flex; gap: 16px; overflow-x: auto; padding-bottom: 8px; }
 .video { width: 240px; aspect-ratio: 9 / 16; flex: none; border: 0; border-radius: var(--radius); background: var(--teal-dark); }
 .video-cover { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 16px; color: var(--white); font: inherit; cursor: pointer; }
+.video-art { position: relative; overflow: hidden; justify-content: flex-end; }
+.video-art img { object-fit: cover; }
+.video-art .btn { position: relative; }
 .video-wide { width: 100%; aspect-ratio: 16 / 9; }
 .video-title { font-family: var(--font-nunito), sans-serif; font-weight: 800; font-size: 1.15rem; line-height: 1.25; }
 .video-placeholder { border: 2px dashed #C9B48E; border-radius: var(--radius); padding: 14px 18px; margin: 20px 0; color: var(--muted); font-size: 0.9rem; }
+
+/* Rocco */
+.episode { display: grid; gap: 20px; justify-items: center; margin-bottom: 36px; }
+.episode .video { width: min(300px, 100%); }
+.episode h2 { margin-top: 0; }
+@media (min-width: 760px) { .episode { grid-template-columns: 300px 1fr; gap: 36px; align-items: center; justify-items: start; max-width: 780px; } }
+.rocco-strip { display: flex; align-items: center; gap: 14px; margin-top: 20px; padding: 10px 16px 10px 10px; background: var(--teal-dark); color: var(--white); border-radius: var(--radius); text-decoration: none; }
+.rocco-strip:hover { background: var(--teal); color: var(--white); }
+.rocco-strip img { width: 56px; height: 56px; object-fit: cover; object-position: 50% 92%; border-radius: 10px; flex: none; }
+.rocco-strip strong { display: block; }
 
 /* Turbo Health */
 .turbo .card ul { margin: 0; padding-left: 1.2em; }

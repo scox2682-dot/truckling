@@ -1,0 +1,21 @@
+import { parseVideo } from "./videos.ts";
+
+// Rocco's episodes for /rocco. To add one: save its cover picture in public/rocco (720 by 1280),
+// then add it to the end of this list. The page shows the newest first.
+export type Episode = { number: number; title: string; link: string; uploaded: string; cover: string; story: string };
+
+export const series = { title: "Lost on Christmas Eve", total: 4 };
+
+export const episodes: Episode[] = [
+  {
+    number: 1,
+    title: "Not on the Map",
+    link: "https://www.youtube.com/shorts/9NpUfY9G8h8",
+    uploaded: "December 20, 2026",
+    cover: "/rocco/episode-1.jpg",
+    story: "It's Christmas Eve. Rocco has 26 pallets of paper towels to drop and a promise to keep: home by Christmas morning. Then his GPS calls him \"dear.\"",
+  },
+];
+
+/** The episode's video ID, or null if the link is empty or isn't a YouTube link. */
+export const episodeVideo = (e: Episode) => parseVideo({ link: e.link, uploaded: e.uploaded });

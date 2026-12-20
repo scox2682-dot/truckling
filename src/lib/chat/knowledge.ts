@@ -88,6 +88,14 @@ export const pages: Page[] = [
     ].join("\n"),
   },
   {
+    id: "rocco",
+    title: "Rocco's episodes",
+    url: "/rocco",
+    summary: "Watch the raccoon trucker's short story.",
+    keywords: "rocco raccoon series episode episodes story christmas watch",
+    text: "Rocco is a made-up raccoon trucker in our short AI-made video series, Lost on Christmas Eve. The episodes are on this page.",
+  },
+  {
     id: "turbo-health",
     title: "Turbo Health",
     url: "/turbo-health",
