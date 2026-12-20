@@ -4,36 +4,42 @@ import Mascot from "@/components/Mascot";
 import VideoSlot from "@/components/VideoSlot";
 import { homeData } from "@/lib/seo";
 
-const tools: { tag: string; title: string; body: string; href?: string }[] = [
+// The home page sends people to the right page by the question they came with.
+// Order: what gets searched and asked most goes first (docs/guide-topics.md).
+const groups: { id: string; button: string; title: string; questions: { q: string; hint: string; href: string }[] }[] = [
   {
-    tag: "Ready",
-    title: "Start your trucking company",
-    body: "A step-by-step checklist. One step per page, in the right order. Each step links to the official page where you actually file.",
-    href: "/start",
+    id: "starting",
+    button: "I'm just starting",
+    title: "Just starting out",
+    questions: [
+      { q: "How do I start a trucking company?", hint: "The whole list, one step at a time.", href: "/start" },
+      { q: "Do I need a USDOT number?", hint: "It depends on weight and where you drive. It's free.", href: "/guides/usdot-number" },
+      { q: "How do I get an MC number?", hint: "Who needs one, what it costs and how long it takes.", href: "/start/operating-authority" },
+      { q: "What do I need for hotshot?", hint: "CDL or not, plus insurance and what to carry.", href: "/guides/hotshot-trucking" },
+      { q: "How much insurance do I need?", hint: "The federal minimums, and who files the proof.", href: "/start/insurance-filings" },
+    ],
   },
   {
-    tag: "Ready",
-    title: "Deadline tracker",
-    body: "Enter your details and get your own calendar of the dates that matter. Green means on track. Amber means soon. Red means go now.",
-    href: "/tracker",
+    id: "running",
+    button: "I'm already running",
+    title: "Already running",
+    questions: [
+      { q: "What do I have due, and when?", hint: "Enter your details and see your own dates.", href: "/tracker" },
+      { q: "How does IFTA work?", hint: "Who needs it, when to file and what to save.", href: "/guides/ifta-for-first-timers" },
+      { q: "Do I have to pay UCR?", hint: "Who needs it, and the 2027 fees.", href: "/guides/ucr-explained" },
+      { q: "When is my MCS-150 due?", hint: "Your USDOT number tells you.", href: "/guides/mcs-150" },
+      { q: "Do I need to file Form 2290?", hint: "It starts at 55,000 pounds.", href: "/start/form-2290" },
+    ],
   },
   {
-    tag: "Ready",
-    title: "DOT / MC lookup",
-    href: "/lookup",
-    body: "Check what public records show for a carrier. Handy before you book a load or sign with a broker.",
-  },
-  {
-    tag: "Ready",
-    title: "Guides",
-    href: "/guides",
-    body: "Learn one thing at a time: UCR, IFTA, Motus, spotting fake FMCSA emails and more. Every answer links to its source.",
-  },
-  {
-    tag: "Ready",
-    title: "Turbo Health",
-    href: "/turbo-health",
-    body: "Is it the turbo, or something cheaper? Five signs to watch for, and what to check first.",
+    id: "check",
+    button: "Something looks off",
+    title: "Something looks off",
+    questions: [
+      { q: "Is this company's authority active?", hint: "Look up a carrier or broker by USDOT or MC number.", href: "/lookup" },
+      { q: "Is this FMCSA email a scam?", hint: "How to tell, and what to do next.", href: "/guides/fmcsa-scam-emails" },
+      { q: "How do I get into Motus?", hint: "FMCSA's new registration system, step by step.", href: "/guides/motus-step-by-step" },
+    ],
   },
 ];
 
@@ -44,35 +50,46 @@ export default function Home() {
       <section className="hero">
         <div className="container">
           <div>
-            <h1>Starting a trucking company? Grab a coffee. We&apos;ve got the radio.</h1>
+            <h1>Got a trucking question? Start here.</h1>
             <p className="hero-lede">
-              Truckling is a free, friendly guide for small U.S. trucking companies. You get clear, step-by-step
-              guidance and a calm dispatcher in your corner.
+              USDOT numbers, authority, IFTA, deadlines. Find your question, get a clear answer, and go straight
+              to the official page when it&apos;s time to file. Free to use.
             </p>
-            <div className="hero-actions">
-              <Link href="/start" className="btn">Start the checklist</Link>
-              <Link href="/about" className="btn btn-ghost">Why I built this</Link>
-            </div>
+            <nav className="hero-actions" aria-label="Where are you at?">
+              {groups.map((g) => <a key={g.id} href={`#${g.id}`} className="btn">{g.button}</a>)}
+            </nav>
           </div>
           <div className="hero-art">
-            <Mascot pose="badgeTruck" size={280} />
-            <p className="speech">&ldquo;Breathe. One step at a time. I&apos;ll tell you what&apos;s next.&rdquo;</p>
+            <Mascot pose="badgeTruck" size={220} />
+            <p className="speech">&ldquo;Tell me where you&apos;re at. I&apos;ll point you the right way.&rdquo;</p>
           </div>
         </div>
       </section>
 
       <section className="section">
+        <div className="container question-groups">
+          {groups.map((g) => (
+            <section key={g.id} id={g.id} className="question-group" aria-labelledby={`${g.id}-title`}>
+              <h2 id={`${g.id}-title`}>{g.title}</h2>
+              <ul>
+                {g.questions.map((x) => (
+                  <li key={x.href}>
+                    <Link href={x.href} className="step-link">
+                      <span>
+                        <strong>{x.q}</strong>
+                        <span className="step-short">{x.hint}</span>
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
         <div className="container">
-          <h2>What&apos;s on the board</h2>
-          <div className="cards">
-            {tools.map((t) => (
-              <div className="card" key={t.title}>
-                <span className="tag">{t.tag}</span>
-                <h3>{t.href ? <Link href={t.href}>{t.title}</Link> : t.title}</h3>
-                <p>{t.body}</p>
-              </div>
-            ))}
-          </div>
+          <p className="question-more">
+            Don&apos;t see yours? <Link href="/guides">Look through all the guides</Link> or <Link href="/about#feedback">send me your question</Link>.
+          </p>
         </div>
       </section>
 
@@ -87,6 +104,7 @@ export default function Home() {
             <li><strong>Private.</strong> We never ask for your SSN, USDOT PIN or passwords.</li>
             <li><strong>Honest.</strong> Every rule links back to the official source, so you can check us.</li>
           </ul>
+          <p><Link href="/about">Why I built this</Link></p>
         </div></div>
       </section>
     </>

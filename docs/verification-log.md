@@ -5,6 +5,16 @@ If a fact isn't here, it isn't on the site.
 
 ## Checked December 19, 2026
 
+### Guide: Hotshot trucking: what you need
+Regulations were read from the official eCFR service (ecfr.gov), current to December 17, 2026.
+- CDL at 26,001 lb combined (rating or actual, whichever is greater) including a towed unit over 10,000 lb; placarded hazmat at any size; GCWR is the greater of the maker's value on the certification label or the sum of ratings/weights: 49 CFR 383.5 and fmcsa.dot.gov/registration/commercial-drivers-license/drivers.
+- Commercial motor vehicle at 10,001 lb, single or combined, in interstate commerce: 49 CFR 390.5T.
+- At least 21: 391.11(b)(1). Medical certificate carried on duty: 391.41(a). Exam every 24 months, 12 for some conditions: 391.45.
+- Inspection every 12 months for each vehicle in a combination, proof on the vehicle: 396.17(a), (c). Marking: 390.21. Extinguisher and triangles or fusees: 393.95(a), (f).
+- Non-CDL 150 air-mile rule: 395.1(e)(2). Paper logs for 8 days or fewer in 30, or before model year 2000: 395.8(a)(1)(ii).
+- Drug and alcohol testing covers CDL drivers: 382.103(a). Liability minimums: 387.9 ($750,000) and 387.303(b)(1)(i) ($300,000, fleets with only vehicles under 10,001 lb GVWR). Written lease terms: 376.12.
+- USDOT, authority, BOC-3, UCR, IFTA and Form 2290 facts are the ones already logged for the checklist.
+
 ### Guide: Do I need a USDOT number?
 Pages were read through a fetching tool that served saved copies taken between November 10 and December 18, 2026.
 Re-checked against the live pages on December 19, 2026. fmcsa.dot.gov's copy of 390.21 now gives "page not found," so marking was checked on https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-390/subpart-B/section-390.21 (current to December 17, 2026).

@@ -151,6 +151,132 @@ export const guides: Guide[] = [
     lastVerified: "December 19, 2026",
   },
   {
+    slug: "hotshot-trucking",
+    title: "Hotshot trucking: what you need",
+    short: "CDL, USDOT number, authority, insurance and what to keep in the truck, all based on your weight.",
+    radio: "Go read the weight stickers on your truck and your trailer. Almost every answer on this page comes from those two numbers.",
+    sections: [
+      {
+        heading: "The short answer",
+        paragraphs: [
+          "People use \"hotshot\" for hauling smaller loads, usually with a pickup and a flatbed or gooseneck trailer. The federal rules don't care what you call it. They go by weight, what you haul and where it's going.",
+          "To haul other people's freight for pay across state lines on your own, plan on a USDOT number, operating authority (an MC number), a BOC-3, insurance and UCR. You may or may not need a CDL.",
+        ],
+      },
+      {
+        heading: "Start with two numbers",
+        paragraphs: [
+          "Find the gross vehicle weight rating (GVWR) on your truck and on your trailer. It's the most each one is rated to weigh loaded, set by the manufacturer. Add them together.",
+        ],
+      },
+      {
+        heading: "What your total means",
+        table: {
+          head: ["Truck and trailer together", "What it means"],
+          rows: [
+            ["10,001 pounds or more", "USDOT number to cross state lines, plus the medical card, inspection and logbook rules below"],
+            ["26,001 pounds or more, with a trailer over 10,000", "All of that, and a CDL"],
+          ],
+        },
+      },
+      {
+        heading: "Do I need a CDL?",
+        paragraphs: [
+          "You need a Class A CDL when both of these are true: the truck and trailer together are 26,001 pounds or more, and the trailer is more than 10,000 pounds. Each one counts by its rating or its actual weight, whichever is higher.",
+          "So running light doesn't get you out of it. If the ratings add up to 26,001, you need the CDL even with an empty trailer. And if you're rated under that but loaded over it, you need one too.",
+        ],
+        bullets: [
+          "Truck rated 12,000 and trailer rated 14,000: that's 26,000. No CDL, as long as you don't load past it.",
+          "Truck rated 14,000 and trailer rated 14,000: that's 28,000. CDL.",
+          "Check the truck's certification label too. If the maker lists a combined rating (GCWR) there and it's higher than your total, the higher number counts.",
+          "Hauling hazmat that needs placards takes a CDL at any weight.",
+        ],
+      },
+      {
+        heading: "Your own authority",
+        paragraphs: ["If you're running under your own name, this is the usual order:"],
+        bullets: [
+          "USDOT number. It's free.",
+          "Operating authority (MC number). $300, and you don't get it back.",
+          "BOC-3, which names someone in each state who can accept legal papers for you.",
+          "Insurance. Your insurance company files the proof with FMCSA. You can't do it yourself.",
+          "UCR. For 2027 it's $55 with two or fewer vehicles.",
+        ],
+      },
+      {
+        heading: "Or lease on first",
+        paragraphs: [
+          "You can also lease your truck to a company that already has authority. You haul under its authority, so you don't need your own MC number for that work. Federal rules require a written lease, and it has to spell out things like who pays for what. Read it all before you sign.",
+        ],
+      },
+      {
+        heading: "Insurance",
+        paragraphs: [
+          "For regular freight (no hazmat), the federal minimum is $750,000 in liability coverage for a vehicle rated 10,001 pounds or more. If every vehicle you run is rated under 10,001 pounds, it's $300,000. Brokers can ask for more than the federal minimum.",
+          "Get insurance quotes before you pay for anything else. That way you know the real cost before your $300 is gone.",
+        ],
+      },
+      {
+        heading: "No CDL doesn't mean no rules",
+        paragraphs: ["Crossing state lines at 10,001 pounds or more, these apply even without a CDL:"],
+        bullets: [
+          "Be at least 21.",
+          "Carry a medical card. You need an exam at least every 24 months, and sooner with some health conditions.",
+          "Have the truck and the trailer each inspected every 12 months, and keep the proof on them.",
+          "Put your company name and USDOT number on both sides of the truck.",
+          "Carry a fire extinguisher, plus three reflective triangles (or enough road flares).",
+          "Follow the hours-of-service limits and keep logs.",
+        ],
+      },
+      {
+        heading: "Do I need an ELD?",
+        paragraphs: ["Usually, if you have to keep logs. These are the exceptions most likely to fit a hotshot driver:"],
+        bullets: [
+          "Staying close: without a CDL, you can skip the logbook if you stay within 150 air miles of where you start work, go back there at the end of each shift and keep time records. There are limits on how late in the day you can drive, so read the full rule.",
+          "Only now and then: if you need a log on 8 days or fewer in any 30 days, you can use paper.",
+          "Trucks from before model year 2000 can use paper logs too.",
+        ],
+      },
+      {
+        heading: "What you can probably skip",
+        bullets: [
+          "IFTA: it's for trucks or combinations over 26,000 pounds, or a truck with three or more axles. A lot of non-CDL rigs fall under that.",
+          "Form 2290: it starts at 55,000 pounds.",
+          "The federal drug and alcohol testing program: it covers drivers who need a CDL.",
+        ],
+      },
+      {
+        heading: "Staying in one state?",
+        paragraphs: [
+          "Your state sets a lot of the rules, and many still want a USDOT number. Ask your state's transportation agency, and ask about plates while you're at it.",
+        ],
+      },
+    ],
+    action: { label: "Apply in Motus (motus.dot.gov)", url: "https://motus.dot.gov/" },
+    related: [
+      { label: "The full checklist, one step at a time", url: "/start" },
+      { label: "Do I need a USDOT number?", url: "/guides/usdot-number" },
+      { label: "Motus, step by step", url: "/guides/motus-step-by-step" },
+      { label: "IFTA for first-timers", url: "/guides/ifta-for-first-timers" },
+    ],
+    sources: [
+      { label: "FMCSA: CDL classes and weights", url: "https://www.fmcsa.dot.gov/registration/commercial-drivers-license/drivers" },
+      { label: "eCFR: 49 CFR 383.5, what needs a CDL and how combined weight is counted", url: "https://www.ecfr.gov/current/title-49/section-383.5" },
+      { label: "FMCSA: Do I need a USDOT number?", url: "https://www.fmcsa.dot.gov/registration/do-i-need-usdot-number" },
+      { label: "FMCSA: Cost of operating authority", url: "https://www.fmcsa.dot.gov/faq/what-cost-obtaining-operating-authority-mcffmx-number" },
+      { label: "FMCSA: Insurance filing requirements", url: "https://www.fmcsa.dot.gov/registration/insurance-filing-requirements" },
+      { label: "UCR Plan: Fee brackets", url: "https://plan.ucr.gov/fee-brackets/" },
+      { label: "eCFR: 49 CFR 376.12, lease requirements", url: "https://www.ecfr.gov/current/title-49/section-376.12" },
+      { label: "eCFR: 49 CFR 391.11, driver qualifications", url: "https://www.ecfr.gov/current/title-49/section-391.11" },
+      { label: "eCFR: 49 CFR 391.41 and 391.45, medical card", url: "https://www.ecfr.gov/current/title-49/section-391.41" },
+      { label: "eCFR: 49 CFR 396.17, yearly inspection", url: "https://www.ecfr.gov/current/title-49/section-396.17" },
+      { label: "eCFR: 49 CFR 393.95, emergency equipment", url: "https://www.ecfr.gov/current/title-49/section-393.95" },
+      { label: "eCFR: 49 CFR 395.1, short-haul rule for non-CDL drivers", url: "https://www.ecfr.gov/current/title-49/section-395.1" },
+      { label: "eCFR: 49 CFR 395.8, logs and ELDs", url: "https://www.ecfr.gov/current/title-49/section-395.8" },
+    ],
+    lastVerified: "December 19, 2026",
+  },
+  {
     slug: "fmcsa-scam-emails",
     title: "Is this FMCSA email a scam?",
     short: "How to spot a fake before you click.",

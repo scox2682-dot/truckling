@@ -23,14 +23,13 @@ The order comes from a check of what people search for (Google Trends and Google
 | 2 | Who needs a DOT medical card? | todo | Do non-CDL drivers need one? What does the physical cover? How long does it last? |
 | 3 | Starting a box truck business: what you need | todo | Do I need a DOT number for a box truck? A CDL? What insurance and inspections? |
 | 4 | Drug and Alcohol Clearinghouse for owner-operators | todo | How do I register? What is a query? Do I have to check myself? What is a C/TPA? |
-| 5 | Hotshot trucking: what you need | todo | Can I do it without a CDL? Do I need a DOT number and authority? What insurance? |
-| 6 | BOC-3: what it is and what it costs | todo | What does it mean? Who files it? How do I pick a process agent? |
-| 7 | Is this broker legit? How to check before you book | todo | How do I look up an MC number? What is double brokering? What are the warning signs? (Link to /lookup) |
-| 8 | CSA scores explained | todo | What do they mean? How do I look mine up? Do drivers have one? |
-| 9 | Detention pay: how it works | todo | What is it? Is there a law? How do I get paid? |
-| 10 | Hours of service and the short-haul exception | todo | What are the rules? Who can skip a logbook or ELD? |
-| 11 | Personal conveyance: what counts | todo | What are the rules? Is there a mileage limit? What are some examples? |
-| 12 | Form 2290 (heavy vehicle use tax) explained | todo | Who files? When is it due? What is Schedule 1? Searches peak in July and August, so publish by June. |
+| 5 | BOC-3: what it is and what it costs | todo | What does it mean? Who files it? How do I pick a process agent? |
+| 6 | Is this broker legit? How to check before you book | todo | How do I look up an MC number? What is double brokering? What are the warning signs? (Link to /lookup) |
+| 7 | CSA scores explained | todo | What do they mean? How do I look mine up? Do drivers have one? |
+| 8 | Detention pay: how it works | todo | What is it? Is there a law? How do I get paid? |
+| 9 | Hours of service and the short-haul exception | todo | What are the rules? Who can skip a logbook or ELD? |
+| 10 | Personal conveyance: what counts | todo | What are the rules? Is there a mileage limit? What are some examples? |
+| 11 | Form 2290 (heavy vehicle use tax) explained | todo | Who files? When is it due? What is Schedule 1? Searches peak in July and August, so publish by June. |
 
 ## After those
 
@@ -48,6 +47,7 @@ The order comes from a check of what people search for (Google Trends and Google
 |---|---|
 | When is my MCS-150 due? | published |
 | Do I need a USDOT number? | published |
+| Hotshot trucking: what you need | published |
 | Is this FMCSA email a scam? | published |
 | UCR explained: who needs it and what it costs | published |
 | IFTA for first-timers | published |

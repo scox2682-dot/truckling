@@ -34,6 +34,7 @@ const KEYWORDS: Record<string, string> = {
   "ifta-for-first-timers": "fuel tax first time start renew renewal receipts records permit penalty",
   "motus-step-by-step": "motus login claim link sign in identity verification how",
   "turbo-warning-signs": "turbo signs symptoms noise",
+  "hotshot-trucking": "hotshot hot shot non cdl pickup dually gooseneck flatbed trailer 26000 26001 gvwr gcwr eld logs medical card",
   "fmcsa-scam-emails": "scam fraud phishing fake email call text letter suspicious real legit",
 };
 
