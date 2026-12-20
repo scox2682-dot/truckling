@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { track } from "@/lib/ga";
 import { CHANGED, SYNCED, readSteps, setStep, stepsFrom } from "@/lib/company-local";
 
 const EVENTS = [CHANGED, SYNCED, "storage"];
@@ -20,7 +21,7 @@ export default function StepDone({ slug, label = "I've done this step" }: { slug
   const done = useSteps().includes(slug);
   return (
     <label className="check step-done">
-      <input type="checkbox" checked={done} onChange={(e) => setStep(slug, e.target.checked)} />
+      <input type="checkbox" checked={done} onChange={(e) => { setStep(slug, e.target.checked); track("checklist_save", { step: slug, done: e.target.checked }); }} />
       <span>{label}</span>
     </label>
   );

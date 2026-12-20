@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import PageHead from "@/components/PageHead";
 import { accountsOn } from "@/lib/accounts";
 import { ADS_ON } from "@/lib/ads";
+import { GA_ID } from "@/lib/ga";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -26,13 +27,18 @@ export default function Privacy() {
         <ul>
           <li>
             <strong>Your email address</strong>, only if you sign up for deadline reminders. We use it to send
-            those reminders and nothing else. Every reminder has a link that takes you off the list and deletes your email
+            those reminders, and nothing else unless you also ask for new guides and updates. Every reminder has a link that takes you off the list and deletes your email
             from it. To avoid sending one twice, we keep a scrambled record of what we sent for about two months.
+          </li>
+          <li>
+            <strong>Your email address for new guides and updates</strong>, only if you tick that box. It&apos;s a separate
+            list. We save your email, where you signed up, when, and the words you agreed to. You can{" "}
+            <a href="/unsubscribe">unsubscribe</a> anytime, which deletes your email from the list.
           </li>
           <li>
             <strong>Your email address for turbo news</strong>, only if you join that list on the Turbo Health page. Sam,
             who runs Truckling, uses it to contact you about Melange Turbo, the turbo business Sam is starting. It&apos;s a
-            separate list, so joining one never adds you to the other.
+            separate list, so joining one never adds you to another.
           </li>
           <li>
             <strong>Feedback you send</strong> from the About page: your message, when you sent it, and your email and what
@@ -51,12 +57,22 @@ export default function Privacy() {
             and without tracking you across other sites. We also keep a plain tally of how often each tool gets used,
             never who used it or what they typed.
           </li>
+          {GA_ID && (
+            <li>
+              <strong>Google Analytics.</strong> It uses cookies to count visits and see which pages, guides, videos and
+              checklist steps people use, plus your device type and general area. We turned off its advertising features. We
+              remove USDOT numbers and anything else you type from what we send. For visitors in the EU, UK, Norway, Iceland,
+              Liechtenstein and Switzerland, it runs without cookies. See{" "}
+              <a href="https://policies.google.com/technologies/partner-sites">how Google uses this information</a>, or block it
+              with <a href="https://tools.google.com/dlpage/gaoptout">Google&apos;s opt-out add-on</a>.
+            </li>
+          )}
         </ul>
 
         {accountsOn && (
           <>
             <h2 id="accounts">If you sign in</h2>
-            <p>Signing in is optional. Everything on Truckling works without it. If you do, we save three things so they follow you between devices:</p>
+            <p>Signing in is optional. Everything on Truckling works without it. If you do, we save these so they follow you between devices:</p>
             <ul>
               <li>Your USDOT number</li>
               <li>Which checklist steps you&apos;ve ticked</li>
@@ -122,7 +138,7 @@ export default function Privacy() {
         <h2>What we don&apos;t do</h2>
         <ul>
           <li>We don&apos;t sell or rent your email address or questions.</li>
-          {!ADS_ON && <li>We don&apos;t use advertising cookies or tracking pixels.</li>}
+          {!ADS_ON && <li>We don&apos;t use advertising cookies.</li>}
           <li>We don&apos;t file anything with any agency on your behalf.</li>
         </ul>
 
@@ -142,7 +158,8 @@ export default function Privacy() {
 
         <h2>Your choices</h2>
         <p>
-          Want your email removed, or want to see what we have? Email{" "}
+          Want to stop our emails? Use the <a href="/unsubscribe">stop emails page</a>. Want to see what we have, or have it
+          deleted? Email{" "}
           <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a> and we&apos;ll take care of it.
         </p>
 

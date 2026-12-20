@@ -1,5 +1,6 @@
 import { cleanEmail, isBot } from "@/lib/forms";
 import { underDailyLimit } from "@/lib/limit";
+import { newsRecord } from "@/lib/news";
 import { emailedOnly } from "@/lib/reminders";
 import { addToTally, saveRecord, storageReady } from "@/lib/storage";
 
@@ -39,11 +40,15 @@ export async function POST(req: Request) {
       return Response.json({ ok: false, error: "That's a lot of signups for one day. Try again tomorrow, or email us." }, { status: 429 });
     }
     // Only the email, what they signed up for, and when. No USDOT number or other details.
-    // Two separate lists: agreeing to one never adds someone to the other.
+    // Separate lists: agreeing to one never adds someone to another.
     const signedUpAt = new Date().toISOString();
     if (turbo) await saveRecord("turbo-interest", { email, consent: true, signedUpAt }, email);
     else await saveRecord("subscribers", { email, items, consent: true, signedUpAt }, email);
     await addToTally(turbo ? "turbo_signup" : "email_signup").catch(() => {});
+    if (!turbo && body.news === true) {
+      await saveRecord("news", newsRecord(email, "reminder-form"), email);
+      await addToTally("news_signup").catch(() => {});
+    }
   } catch (e) {
     console.error("subscribe failed", e);
     return Response.json({ ok: false, error: "We couldn't save that just now. Try again in a minute." }, { status: 500 });

@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { cleanEmail, cleanFeedback, isBot, MAX_FEEDBACK } from "../src/lib/forms.ts";
+import { newsRecord } from "../src/lib/news.ts";
 
 test("emails are checked and tidied", () => {
   assert.equal(cleanEmail(" Pat@Example.com "), "pat@example.com");
@@ -17,4 +18,11 @@ test("feedback keeps only three things, and needs a message", () => {
   assert.deepEqual(cleanFeedback({ role: "Dispatcher", message: " Hi there ", email: " A@b.co ", website: "", extra: 1 }), { role: "Dispatcher", message: "Hi there", email: "a@b.co" });
   assert.deepEqual(cleanFeedback({ role: "Hacker", message: "Hello" }), { role: "", message: "Hello", email: "" });
   for (const bad of [{}, { message: "  " }, { message: "x".repeat(MAX_FEEDBACK + 1) }, { message: "Hello", email: "nope" }, { message: 5 }]) assert.ok("error" in cleanFeedback(bad));
+});
+
+test("the guides and updates list records what people agreed to", () => {
+  const r = newsRecord("pat@example.com", "reminder-form");
+  assert.equal(r.consent, true);
+  assert.equal(r.consentText, "Send me new guides and trucking updates (no spam, unsubscribe anytime).");
+  assert.ok(Date.parse(r.signedUpAt));
 });

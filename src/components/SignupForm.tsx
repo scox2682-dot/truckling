@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { track } from "@/lib/ga";
+import { NEWS_LABEL } from "@/lib/news";
 import Mascot from "./Mascot";
 
 const LIVE = process.env.NEXT_PUBLIC_REMINDERS === "on";
@@ -28,6 +30,7 @@ export default function SignupForm({ items = [], list = "reminders" }: { items?:
   const copy = COPY[list];
   const [email, setEmail] = useState("");
   const [consent, setConsent] = useState(false);
+  const [news, setNews] = useState(false);
   const [website, setWebsite] = useState(""); // honeypot
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [message, setMessage] = useState("");
@@ -39,11 +42,13 @@ export default function SignupForm({ items = [], list = "reminders" }: { items?:
       const res = await fetch("/api/subscribe", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, consent, items, website, list }),
+        body: JSON.stringify({ email, consent, news, items, website, list }),
       });
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.ok) {
         setState("done");
+        track("email_signup", { list });
+        if (news) track("email_signup", { list: "news" });
       } else {
         setState("error");
         setMessage(data.error || "Something went wrong. Try again?");
@@ -61,6 +66,7 @@ export default function SignupForm({ items = [], list = "reminders" }: { items?:
         <div>
           <h3>10-4, you&apos;re on the list.</h3>
           <p>{copy.done}</p>
+          {news && <p>We&apos;ll send you new guides and updates, too. You can <a href="/unsubscribe">unsubscribe</a> anytime.</p>}
         </div>
       </div>
     );
@@ -82,6 +88,12 @@ export default function SignupForm({ items = [], list = "reminders" }: { items?:
         <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} required />
         <span>{copy.consent}</span>
       </label>
+      {list === "reminders" && (
+        <label className="check">
+          <input type="checkbox" checked={news} onChange={(e) => setNews(e.target.checked)} />
+          <span>{NEWS_LABEL}</span>
+        </label>
+      )}
       <button className="btn" type="submit" disabled={state === "sending"}>
         {state === "sending" ? "Saving…" : copy.button}
       </button>

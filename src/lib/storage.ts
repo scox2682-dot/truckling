@@ -9,7 +9,7 @@ import path from "path";
 //
 // On your own computer, with no database connected, records go to the .data/ folder (never committed).
 
-type Collection = "subscribers" | "turbo-interest";
+type Collection = "subscribers" | "turbo-interest" | "news";
 
 export function redisConfig() {
   const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;

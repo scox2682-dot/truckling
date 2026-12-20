@@ -1,20 +1,10 @@
-import { auth, clerkClient } from "@clerk/nextjs/server";
-import { accountsOn } from "@/lib/accounts";
+import { clerkClient } from "@clerk/nextjs/server";
 import { cleanCompany } from "@/lib/company";
-import { redis, redisConfig } from "@/lib/storage";
+import { redis } from "@/lib/storage";
+import { reply, visitor } from "@/lib/visitor";
 
 const key = (id: string) => `truckling:company:${id}`;
 const gone = (id: string) => `truckling:deleted:${id}`;
-const reply = (body: object, status = 200) => Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
-
-/** The signed-in visitor's ID, or a reply saying why not. */
-async function visitor(req: Request) {
-  if (!accountsOn || !redisConfig()) return reply({ ok: false }, 503);
-  const from = req.headers.get("sec-fetch-site");
-  if (from && from !== "same-origin") return reply({ ok: false }, 403);
-  const { userId } = await auth();
-  return userId ?? reply({ ok: false }, 401);
-}
 
 export async function GET(req: Request) {
   const id = await visitor(req);
@@ -51,6 +41,7 @@ export async function DELETE(req: Request) {
     if (emails.length) {
       await redis(["HDEL", "truckling:subscribers", ...emails]);
       await redis(["HDEL", "truckling:turbo-interest", ...emails]);
+      await redis(["HDEL", "truckling:news", ...emails]);
     }
     await users.deleteUser(id); // last, so a failure before this can be retried
     return reply({ ok: true });

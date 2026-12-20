@@ -23,6 +23,7 @@ export default function SiteFooter() {
             <li><Link href="/about">About</Link></li>
             <li><Link href="/about#feedback">Feedback</Link></li>
             <li><Link href="/privacy">Privacy</Link></li>
+            <li><Link href="/unsubscribe">Stop emails</Link></li>
             <li><Link href="/disclaimer">Disclaimer</Link></li>
           </ul>
           <p style={{ margin: "12px 0 0" }}>

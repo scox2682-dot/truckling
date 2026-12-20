@@ -28,7 +28,7 @@ const Questions = ({ rows, empty }: { rows: { question: string; count: number }[
 
 export default async function DispatchLog() {
   await ownerOnly();
-  const [s, feedback, subscribers] = await Promise.all([readChatStats(), readFeedback(), redis(["HLEN", "truckling:subscribers"])]);
+  const [s, feedback, subscribers, news] = await Promise.all([readChatStats(), readFeedback(), redis(["HLEN", "truckling:subscribers"]), redis(["HLEN", "truckling:news"])]);
   const newest = feedback.messages[0]?.at;
   if (newest && newest > feedback.last) after(() => markSeen(newest));
   return (
@@ -48,6 +48,9 @@ export default async function DispatchLog() {
             </p>
           </div>
         ))}
+
+        <h2>Guides and updates list</h2>
+        <p><strong>{news.result} subscribed.</strong> These people ticked the box to hear about new guides. Reminder signups are counted separately.</p>
 
         <h2>Reminder emails</h2>
         <p>

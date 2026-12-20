@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import AdSlot from "@/components/AdSlot";
+import GuideView from "@/components/GuideView";
 import IndependenceNotice from "@/components/IndependenceNotice";
 import JsonLd from "@/components/JsonLd";
 import Mascot from "@/components/Mascot";
@@ -27,6 +28,7 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
   const kind = g.sourceKind ?? "official";
   return (
     <>
+      <GuideView slug={g.slug} />
       <JsonLd data={articleData({ title: g.title, description: g.short, path: `/guides/${g.slug}`, lastVerified: g.lastVerified, parent: { name: "Guides", path: "/guides" } })} />
       {video?.uploaded && <JsonLd data={videoData({ ...video, uploaded: video.uploaded, title: g.title, description: g.short })} />}
       <section className="page-head">

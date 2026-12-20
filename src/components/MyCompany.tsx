@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { clearCompany } from "@/lib/company-local";
 import { SignInArea, useCompanySync } from "./CompanySync";
+import NewsOptIn, { NewsBeforeSignIn } from "./NewsOptIn";
 import StepDone, { useSteps } from "./StepDone";
 import Tracker from "./Tracker";
 
@@ -63,9 +64,12 @@ function Dashboard({ steps }: { steps: Step[] }) {
         ))}
       </div>
 
+      <h2>Emails</h2>
+      <NewsOptIn />
+
       <h2>Your data</h2>
       <p>
-        We save your USDOT number, the steps you tick and your reminder choices. That&apos;s it.{" "}
+        We save your USDOT number, the steps you tick and your reminder and email choices. That&apos;s it.{" "}
         <Link href="/privacy#accounts">Details on our privacy page</Link>.
       </p>
       {!asking ? (
@@ -97,6 +101,7 @@ function Gate({ steps }: { steps: Step[] }) {
       <p>
         We&apos;ll email you a 6-digit code. Keep this page open and type the code here. Don&apos;t see it? Check your spam folder.
       </p>
+      <NewsBeforeSignIn />
       <SignIn routing="hash" withSignUp fallbackRedirectUrl="/my-company" signUpFallbackRedirectUrl="/my-company" />
     </>
   );

@@ -1,8 +1,12 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import Mascot from "@/components/Mascot";
 import VideoSlot from "@/components/VideoSlot";
 import { homeData } from "@/lib/seo";
+
+// Google Search Console's ownership tag. Shows up only when the code is set.
+export const metadata: Metadata = { verification: { google: process.env.GOOGLE_SITE_VERIFICATION || undefined } };
 
 // The home page sends people to the right page by the question they came with.
 // Order: what gets searched and asked most goes first (docs/guide-topics.md).

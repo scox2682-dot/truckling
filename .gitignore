@@ -47,3 +47,6 @@ next-env.d.ts
 .vercel
 
 model-test-answers.txt
+
+# private research: the GitHub copy of this project is public
+/topic-tracker.csv

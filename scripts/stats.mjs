@@ -12,7 +12,8 @@ for (let i = 0; i < 30; i++) {
   for (let j = 0; j < flat.length; j += 2) totals[flat[j]] = (totals[flat[j]] ?? 0) + Number(flat[j + 1]);
 }
 console.log("Last 30 days:", totals);
-console.log("People on the email list:", await redis(["HLEN", "truckling:subscribers"]));
+console.log("Deadline reminder signups:", await redis(["HLEN", "truckling:subscribers"]));
+console.log("Guides and updates subscribers:", await redis(["HLEN", "truckling:news"]));
 console.log("Turbo list:", (await redis(["HKEYS", "truckling:turbo-interest"])) ?? []);
 
 const month = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Phoenix" }).format(new Date()).slice(0, 7);

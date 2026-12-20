@@ -6,7 +6,9 @@ import AccountSync from "@/components/AccountSync";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import VisitorStats from "@/components/VisitorStats";
+import GoogleAnalytics from "@/components/GoogleAnalytics";
 import { accountsOn } from "@/lib/accounts";
+import { GA_ID } from "@/lib/ga";
 import { site } from "@/lib/site";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
@@ -39,6 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <AskDispatcher />
         {accountsOn && <AccountSync />}
         <VisitorStats />
+        {GA_ID && <GoogleAnalytics />}
       </body>
     </html>
   );
