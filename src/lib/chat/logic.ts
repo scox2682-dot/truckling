@@ -5,7 +5,7 @@ import { page, pages, starters, type Link, type Page } from "./knowledge.ts";
 export type Reply = { answer: string; links: Link[]; kind: "answer" | "search" | "private" | "none" };
 
 const STOP = new Set(
-  "a an and are about am as at be been but by can could did do does for from get got had has have how i if in into is it its just me my need of on or our should so that the their them then there they this to us was we what when where which who why will with would you your".split(" "),
+  "a an and are about am as at be been but by can could did do does for from get got had has have how i if in into is it its just me my need of on or our should so that the their them then there they this to us was we what when where which who why will with would you your cant dont doesnt didnt isnt arent wont".split(" "),
 );
 const SAME: Record<string, string> = {
   mcs150: "mcs-150", boc3: "boc-3", taxes: "tax", trucks: "truck", emails: "email", scammer: "scam", scams: "scam", phish: "phishing",
@@ -15,6 +15,7 @@ const SAME: Record<string, string> = {
 export const words = (text: string) =>
   text
     .toLowerCase()
+    .replace(/n['’]t\b/g, "nt") // keep "won't" whole, so it doesn't match "won"
     .replace(/\bmcs\s+150\b/g, "mcs-150")
     .replace(/\bboc\s+3\b/g, "boc-3")
     .replace(/[^a-z0-9.\s-]/g, " ")

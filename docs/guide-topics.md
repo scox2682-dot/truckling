@@ -52,6 +52,7 @@ The order comes from a check of what people search for (Google Trends and Google
 | UCR explained: who needs it and what it costs | published |
 | IFTA for first-timers | published |
 | Motus: FMCSA's new registration system, step by step | published |
+| Motus stuck? What to do when it won't work | drafted |
 | Heavy-duty turbo warning signs | published |
 
 ## Not planned

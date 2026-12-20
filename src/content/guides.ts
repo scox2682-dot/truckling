@@ -588,6 +588,7 @@ export const guides: Guide[] = [
     ],
     action: { label: "Go to Motus (motus.dot.gov)", url: "https://motus.dot.gov/" },
     related: [
+      { label: "Motus stuck? What to do when it won't work", url: "/guides/motus-stuck" },
       { label: "Checklist step: Set up your Motus account", url: "/start/motus-account" },
       { label: "Find your MCS-150 date in the deadline tracker", url: "/tracker" },
       { label: "Is this FMCSA email a scam?", url: "/guides/fmcsa-scam-emails" },
@@ -602,6 +603,114 @@ export const guides: Guide[] = [
       { label: "FMCSA: Biennial update pause", url: "https://www.fmcsa.dot.gov/registration/temporary-suspension-biennial-update-requirement" },
     ],
     lastVerified: VERIFIED,
+  },
+  {
+    slug: "motus-stuck",
+    title: "Motus stuck? What to do when it won't work",
+    short: "Can't claim your number, paid and nothing happened, or it says inactive. Here's what to try.",
+    radio: "Motus giving you trouble? You're not the only one. Find your problem below.",
+    sections: [
+      {
+        heading: "The short answer",
+        paragraphs: [
+          "Can't claim your number? Check two things first: that you're using the right Login.gov email, and that you didn't set up the wrong type of account.",
+          "If that doesn't fix it, send FMCSA one ticket with proof you own the company. Then follow up on that ticket instead of opening more.",
+        ],
+      },
+      {
+        heading: "You can't claim your USDOT number",
+        paragraphs: ["Check these in order:"],
+        bullets: [
+          "Are you the company official? That's the person who has to claim the number.",
+          "Are you signed in with the same Login.gov email the company official used in the old FMCSA Portal? A different email can keep your number from showing up.",
+          "Did you land on a \"Transportation Service Provider\" page? That account type is for companies that help carriers with registration. If you're a carrier, it's the wrong one.",
+        ],
+      },
+      {
+        heading: "You signed up as a service provider by mistake",
+        paragraphs: [
+          "On that page, choose the gear icon on the right, then \"Close Account,\" and confirm. If your email is linked to a USDOT number, Motus should then ask you to claim it.",
+          "Closing that account is permanent, so make sure it's the wrong type first.",
+        ],
+      },
+      {
+        heading: "\"Link a USDOT Number\" is still grayed out",
+        paragraphs: ["FMCSA says to send a ticket with these three things:"],
+        bullets: [
+          "Your USDOT number.",
+          "The name and Login.gov email of the company official who will own the account.",
+          "Proof you own the company, such as an IRS letter, articles of incorporation or your state registration.",
+        ],
+      },
+      {
+        heading: "You can't find your IRS letter",
+        paragraphs: [
+          "The IRS letter is only one kind of proof. Your articles of incorporation or state registration can work too.",
+          "If you still want it, call the IRS business and specialty tax line and ask for Letter 147C. Some businesses can also download their EIN notice from an IRS Business Tax Account.",
+        ],
+      },
+      {
+        heading: "You paid and the page just keeps loading",
+        paragraphs: [
+          "We couldn't find an FMCSA page that covers this one. Before you pay again, do this:",
+        ],
+        bullets: [
+          "Check with your bank or card company to see if the charge went through.",
+          "Sign back in to Motus and look at your company account for the application.",
+          "Write down the date, time and amount, and save a screenshot of the page.",
+          "Contact FMCSA with those details. Never put your full card number in a ticket.",
+        ],
+      },
+      {
+        heading: "Your USDOT number says \"Inactive\"",
+        paragraphs: [
+          "If you have your company account in Motus, you can ask to turn the number back on:",
+        ],
+        bullets: [
+          "Open the Account tab and choose \"Reactivate USDOT Number.\"",
+          "Update or certify your business information.",
+          "Check your company operations and certify them.",
+          "Choose \"Start\" and follow the steps to finish.",
+        ],
+      },
+      {
+        heading: "If reactivating doesn't work",
+        paragraphs: [
+          "FMCSA says to fill out the right MCS-150 form and send it in as a ticket. Get the form from FMCSA's site, because other sites may have expired ones and FMCSA won't take those.",
+          "These steps aren't for a number that's out of service, and there are separate steps if it was revoked while you were a new entrant. Operating authority is also separate, so check that too.",
+        ],
+      },
+      {
+        heading: "Worried about a late biennial update?",
+        paragraphs: [
+          "If yours was due on or after June 1, 2026, FMCSA says you'll get more time and won't have your number turned off for missing it. The pause is temporary, so file once you can get in.",
+        ],
+      },
+      {
+        heading: "How to reach FMCSA",
+        paragraphs: [
+          "Call 1-800-832-5660, or send a ticket at ask.fmcsa.dot.gov. FMCSA asks you not to open more than one ticket for the same problem.",
+          "To see what's on your record right now, use the public search in Motus. You don't need to sign in.",
+          "Be careful with anyone who contacts you offering to fix Motus for a fee. Claiming your own number doesn't take a USDOT PIN, so don't hand yours out.",
+        ],
+      },
+    ],
+    action: { label: "Send FMCSA a ticket", url: "https://ask.fmcsa.dot.gov/app/ticket" },
+    related: [
+      { label: "Motus, step by step", url: "/guides/motus-step-by-step" },
+      { label: "Look up your own USDOT number", url: "/lookup" },
+      { label: "Is this FMCSA email a scam?", url: "/guides/fmcsa-scam-emails" },
+    ],
+    sources: [
+      { label: "FMCSA: Registration Alerts", url: "https://www.fmcsa.dot.gov/registration/registration-alerts" },
+      { label: "FMCSA: Move into Motus", url: "https://www.fmcsa.dot.gov/registration/move-motus" },
+      { label: "FMCSA: How to reactivate a USDOT number", url: "https://www.fmcsa.dot.gov/registration/ask-fmcsa" },
+      { label: "FMCSA: Biennial update pause and how to get help", url: "https://www.fmcsa.dot.gov/registration/temporary-suspension-biennial-update-requirement" },
+      { label: "FMCSA: Registration Modernization FAQs", url: "https://www.fmcsa.dot.gov/registration/modernization-faqs" },
+      { label: "Motus: public company search", url: "https://motus.dot.gov/public/search" },
+      { label: "IRS: Employer identification number", url: "https://www.irs.gov/businesses/employer-identification-number" },
+    ],
+    lastVerified: "December 19, 2026",
   },
   {
     slug: "turbo-warning-signs",
