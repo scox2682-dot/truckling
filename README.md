@@ -14,11 +14,14 @@ New carriers drown in paperwork: USDOT numbers, MC authority, BOC-3, UCR, IFTA. 
 |---|---|
 | **Startup checklist** | Nine steps in order. Each one links to the official page where you file. |
 | **Deadline tracker** | Enter a USDOT number and get your own dates in green, amber or red, plus a calendar download. |
+| **Deadline reminders** | Optional emails 14 and 3 days before UCR, IFTA and Form 2290 are due. One click stops them. |
 | **DOT / MC lookup** | Look up a carrier's status, authority and insurance on file, from FMCSA's daily public data. |
+| **Which brokers will take me?** | Enter how long you've had your authority and what insurance you carry, and see how you line up with what 15 freight companies ask for. |
 | **Ask the Dispatcher** | Type a question and get pointed to the right page or tool. |
-| **Guides** | Short answers to common questions, like spotting a fake FMCSA email. |
+| **Guides** | 11 short guides on what new carriers really ask: Motus problems, UCR, IFTA, broker setup, fake FMCSA emails, and why everyone calls you after you get a DOT number. |
 | **My Company** | An optional account that keeps your checklist and deadlines on every device. No password, and one button deletes it all. |
 | **Turbo Health** | Is it the turbo, or something cheaper? What to check first. |
+| **Rocco** | "Lost on Christmas Eve," a short story series starring a raccoon trucker. |
 
 <p>
   <img src="docs/screenshots/tracker.png" width="49%" alt="Deadline tracker with color-coded due dates">
@@ -34,6 +37,10 @@ New carriers drown in paperwork: USDOT numbers, MC authority, BOC-3, UCR, IFTA. 
 ## Adding a guide
 
 Before drafting one, read and follow the rules in [docs/guide-topics.md](docs/guide-topics.md). Drafts wait on a branch until Sam approves them.
+
+## Picking what to write
+
+Topics come from what truckers actually ask, not guesses. Sam answers questions in trucking Facebook groups and YouTube comments, and every question seen there is counted by topic. Each topic then gets a score: how often people ask it, plus how much it's searched on Google. A topic asked about again and again becomes the next guide or video, even when Google searches are low, because people with that problem ask other truckers instead.
 
 ## How it's built
 
@@ -56,18 +63,23 @@ Both checks start at the same time, because the full file can be slow. All of th
 
 ### The videos
 
-Short videos hosted by the raccoon are in the works. Each one gets checked by software before a person signs off:
+Each guide can have a short video hosted by the raccoon. Four are live, on the lookup, UCR, IFTA and "Motus is stuck" pages, built into the page so search engines can show them too.
+
+They're made to be cheap without looking cheap:
 
 ```mermaid
 flowchart TD
-    A["Script, with facts checked<br>against the live site"] --> B["Raccoon art, clips and voice<br>made in Higgsfield"]
-    A --> C["Screens captured<br>from the real site"]
-    B --> D["Rough cut put together<br>with ffmpeg"]
-    C --> D
-    D --> E["Automatic check"]
-    E --> F{"Sam reviews it"}
-    F -->|"Needs work"| D
-    F -->|"Approved"| G["Ready to publish"]
+    A["Script, with every fact checked<br>against the live site"] --> B["Voice: one custom raccoon voice<br>for every video"]
+    A --> C["Site screens animated<br>from the real pages"]
+    B --> D["Only the talking shots are generated:<br>a still picture plus the voice line"]
+    A --> E["Music and sound effects<br>made in code, nothing to license"]
+    C --> F["Edit on Sam's computer with ffmpeg,<br>mouth timing lined up to the voice"]
+    D --> F
+    E --> F
+    F --> G["Automatic check"]
+    G --> H{"Sam reviews it"}
+    H -->|"Needs work"| F
+    H -->|"Approved"| I["YouTube Short, then onto its guide page"]
 ```
 
 The automatic check reuses the speech-to-text setup from a video clipping app Sam built earlier. It:
@@ -77,6 +89,12 @@ The automatic check reuses the speech-to-text setup from a video clipping app Sa
 - **Saves timestamped stills,** so every scene can be looked over without scrubbing through the video.
 
 It reports problems and never changes the video. The checker runs on Sam's computer and isn't part of this repo.
+
+### Rocco: the story series
+
+[Rocco](https://trucklinghq.com/rocco) is a raccoon trucker trying to get home for Christmas Eve, told in four short episodes in a stop-motion look. It's for entertainment, not lessons, and the name on his trailer is trucklinghq.com.
+
+Each episode is storyboarded first from still pictures and the recorded voices, which costs almost nothing. Only the shots that earn it get turned into moving video, and the rest stay as stills with slow camera moves. New episodes are added to the site by adding one entry in `src/content/rocco.ts`.
 
 ## Who built it
 
@@ -100,7 +118,7 @@ No settings are needed to run it locally. Optional ones are listed in [.env.exam
 
 | Where | What |
 |---|---|
-| `src/content/` | Checklist, turbo and video content |
+| `src/content/` | Checklist, guides, turbo, video and Rocco episode content |
 | `src/lib/deadlines.ts` | Deadline rules, tested in `tests/deadlines.test.mts` |
 | `src/lib/carrier/` | FMCSA open data lookup, with an optional live API |
 | `src/lib/chat/` | Ask the Dispatcher: search, safety checks, and the AI settings (AI is off) |
