@@ -23,6 +23,14 @@ export const episodes: Episode[] = [
     cover: "/rocco/episode-2.jpg",
     story: "Rocco meets the other drivers the GPS called \"dear.\" They used to have trucks. Now they have fur.",
   },
+  {
+    number: 3,
+    title: "He Robbed the Witch",
+    link: "https://www.youtube.com/shorts/9_GPIDbGQJk",
+    uploaded: "December 21, 2026",
+    cover: "/rocco/episode-3.jpg",
+    story: "Rocco knocks on the gingerbread door. Her spell bounces off his safety vest. Then Granny finally tells him why she keeps the truckers.",
+  },
 ];
 
 /** The episode's video ID, or null if the link is empty or isn't a YouTube link. */
