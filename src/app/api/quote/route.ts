@@ -1,7 +1,7 @@
 import { hasPrivateInfo } from "@/lib/chat/logic";
 import { isBot } from "@/lib/forms";
 import { underDailyLimit } from "@/lib/limit";
-import { cleanQuote, quoteFreeText } from "@/lib/quote";
+import { cleanQuote, fillSpeed, quoteFreeText } from "@/lib/quote";
 import { emailQuote, saveQuote } from "@/lib/quote-store";
 import { addToTally } from "@/lib/storage";
 
@@ -15,7 +15,9 @@ export async function POST(req: Request) {
     if (text.length <= 20_000) body = JSON.parse(text);
   } catch {}
   if (!body || typeof body !== "object") return fail("Something went wrong. Try again?", 400);
-  if (isBot(body)) return Response.json({ ok: true }); // let the bot think it worked
+  const speed = fillSpeed(body);
+  if (isBot(body) || speed === "bot") return Response.json({ ok: true }); // let the bot think it worked
+  if (speed === "fast") return fail("That was quick! Please check your details and press the button again.", 400);
 
   const quote = cleanQuote(body);
   if ("error" in quote) return fail(quote.error, 400);

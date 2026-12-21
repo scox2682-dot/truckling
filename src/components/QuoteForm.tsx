@@ -11,6 +11,10 @@ export default function QuoteForm() {
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [error, setError] = useState("");
   const done = useRef<HTMLDivElement>(null);
+  const opened = useRef(0); // when the form appeared, for the too-fast check
+  useEffect(() => {
+    opened.current = Date.now();
+  }, []);
   useEffect(() => {
     if (state === "done") done.current?.scrollIntoView({ block: "center" });
   }, [state]);
@@ -18,7 +22,7 @@ export default function QuoteForm() {
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const fields = Object.fromEntries(new FormData(e.currentTarget));
-    const body = JSON.stringify({ ...fields, source: readArrival() ?? {} });
+    const body = JSON.stringify({ ...fields, source: readArrival() ?? {}, t: Date.now() - opened.current });
     setState("sending");
     try {
       const res = await fetch("/api/quote", { method: "POST", headers: { "Content-Type": "application/json" }, body });

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { cleanQuote, cleanSource, quoteEmail, quoteFreeText, quoteTier, sourceSummary } from "../src/lib/quote.ts";
+import { cleanQuote, cleanSource, fillSpeed, quoteEmail, quoteFreeText, quoteTier, sourceSummary } from "../src/lib/quote.ts";
 import { hasPrivateInfo } from "../src/lib/chat/logic.ts";
 
 const good = {
@@ -97,4 +97,12 @@ test("requests are ranked Hot, Warm or Cold by Sam's rules", () => {
   assert.equal(tier({ engine: "??" }), "cold");
   assert.equal(tier({ engine: "idk", partNumber: "758204-5007" }), "hot");
   assert.equal(tier({ notes: "cheap turbos at www.spam.example" }), "cold");
+});
+
+test("forms sent faster than a person can type are caught", () => {
+  assert.equal(fillSpeed({ t: 45_000 }), "ok");
+  assert.equal(fillSpeed({ t: 3000 }), "ok");
+  assert.equal(fillSpeed({ t: 800 }), "fast");
+  assert.equal(fillSpeed({}), "bot");
+  assert.equal(fillSpeed({ t: "45000" }), "bot");
 });

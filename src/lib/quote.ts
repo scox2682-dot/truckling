@@ -69,6 +69,19 @@ export function cleanSource(v: unknown): QuoteSource {
   return { referrer: bareUrl(s.referrer), landing, utm };
 }
 
+/** People need a few seconds to fill in the form; bots send it at once. */
+export const MIN_FILL_MS = 3000;
+
+/**
+ * How long the form was open before it was sent. "bot" = no timing at all (something posted straight to us),
+ * "fast" = quicker than a person can type. A person who somehow trips "fast" just gets asked to send again.
+ */
+export function fillSpeed(body: Record<string, unknown>): "ok" | "fast" | "bot" {
+  const ms = body.t;
+  if (typeof ms !== "number" || !Number.isFinite(ms)) return "bot";
+  return ms < MIN_FILL_MS ? "fast" : "ok";
+}
+
 /** Tidies a quote request, or says what to fix. */
 export function cleanQuote(body: Record<string, unknown>): Quote | { error: string } {
   const name = text(body.name, 100);
