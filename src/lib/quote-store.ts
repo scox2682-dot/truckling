@@ -50,6 +50,8 @@ export async function emailQuote(q: SavedQuote) {
       to: sendTo(),
       ...(q.email ? { reply_to: q.email } : {}),
       ...mail,
+      // A quote needs Sam to act, so it is flagged as important. Nothing else the site sends is.
+      headers: { Importance: "high", "X-Priority": "1" },
     }),
     cache: "no-store",
   });
