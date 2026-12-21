@@ -26,7 +26,8 @@ export const videoData = (v: { id: string; title: string; description: string; u
   name: v.title,
   description: v.description,
   thumbnailUrl: `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`,
-  uploadDate: isoDay(v.uploaded),
+  // Google wants a time and time zone: noon, Arizona time (no daylight saving).
+  uploadDate: `${isoDay(v.uploaded)}T12:00:00-07:00`,
   embedUrl: `https://www.youtube.com/embed/${v.id}`,
 });
 
