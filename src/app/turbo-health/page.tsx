@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import AdSlot from "@/components/AdSlot";
 import JsonLd from "@/components/JsonLd";
 import Mascot from "@/components/Mascot";
-import SignupForm from "@/components/SignupForm";
+import QuoteForm from "@/components/QuoteForm";
 import VideoSlot from "@/components/VideoSlot";
 import { causes, lastVerified, options, signs, sources } from "@/content/turbo";
 import { articleData } from "@/lib/seo";
@@ -88,14 +88,16 @@ export default function TurboHealth() {
           </p>
         </div>
 
-        <section id="turbo-list" className="prose">
+        <section id="quote" className="prose">
+          <span id="turbo-list" />
           <span className="tag">From Truckling&apos;s founder</span>
-          <h2>We&apos;re starting a turbo company</h2>
+          <h2>Need a turbo? Ask us for a quote.</h2>
           <p>
-            I&apos;m Sam. I built Truckling, and I&apos;m also starting Melange Turbo, my own business for rebuilt heavy-duty
-            turbos. We&apos;re just getting going. If you&apos;d like more info, join the list.
+            Melange Turbo is a turbo business owned by Truckling&apos;s founder. Tell us what you&apos;re running and
+            we&apos;ll get back to you with a price. The guides on this site stay free whether you buy or not.
           </p>
-          <SignupForm list="turbo" />
+          <p>Prices come by quote only. We don&apos;t take payment on this site.</p>
+          <QuoteForm />
         </section>
 
         <div className="prose sources">
@@ -104,7 +106,7 @@ export default function TurboHealth() {
           <p className="fine-muted">
             Last verified {lastVerified}. General information, not a diagnosis. Cummins, Holset and Garrett are
             trademarks of their owners. They don&apos;t sponsor
-            or endorse Truckling. Truckling&apos;s founder is also starting a turbo parts business.
+            or endorse Truckling. Truckling&apos;s founder also owns Melange Turbo, a turbo business.
           </p>
         </div>
       </div>

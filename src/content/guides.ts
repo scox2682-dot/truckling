@@ -1095,11 +1095,12 @@ export const guides: Guide[] = [
       },
       {
         heading: "Good to know",
-        paragraphs: ["Truckling's founder is also starting a turbo parts business. It's called Melange Turbo, and it has an email list on our Turbo Health page. Nothing is for sale here."],
+        paragraphs: ["Truckling's founder also owns Melange Turbo, a turbo business. If you've ruled out the cheaper causes and need a turbo, you can ask for a quote on the Turbo Health page. This guide is the same either way."],
       },
     ],
     related: [
       { label: "Turbo Health: causes, and how to choose between a rebuild and a replacement", url: "/turbo-health" },
+      { label: "Need a turbo? Ask us for a quote (Melange Turbo, owned by Truckling's founder)", url: "/turbo-health#quote" },
       { label: "Startup checklist", url: "/start" },
       { label: "Keep up with your paperwork dates in the deadline tracker", url: "/tracker" },
     ],

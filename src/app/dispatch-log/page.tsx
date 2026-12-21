@@ -7,6 +7,8 @@ import { MONTHLY_CAP_DOLLARS } from "@/lib/chat/settings";
 import { markSeen, readFeedback } from "@/lib/feedback";
 import { mailReady, remindersOn } from "@/lib/mail";
 import { ownerOnly } from "@/lib/owner";
+import { sourceSummary, TIER_LABEL, URGENCY } from "@/lib/quote";
+import { markQuotesSeen, quoteMailReady, readQuotes } from "@/lib/quote-store";
 import { redis } from "@/lib/storage";
 
 export const metadata: Metadata = { robots: { index: false, follow: false } };
@@ -28,13 +30,41 @@ const Questions = ({ rows, empty }: { rows: { question: string; count: number }[
 
 export default async function DispatchLog() {
   await ownerOnly();
-  const [s, feedback, subscribers, news] = await Promise.all([readChatStats(), readFeedback(), redis(["HLEN", "truckling:subscribers"]), redis(["HLEN", "truckling:news"])]);
+  const [s, feedback, subscribers, news, quotes] = await Promise.all([readChatStats(), readFeedback(), redis(["HLEN", "truckling:subscribers"]), redis(["HLEN", "truckling:news"]), readQuotes()]);
   const newest = feedback.messages[0]?.at;
   if (newest && newest > feedback.last) after(() => markSeen(newest));
+  const newestQuote = quotes.newest;
+  if (newestQuote && newestQuote > quotes.last) after(() => markQuotesSeen(newestQuote));
   return (
     <>
-      <PageHead title="Dispatch log" intro="Feedback, reminder emails and chat questions. Only you can see this page." />
+      <PageHead title="Dispatch log" intro="Turbo quotes, feedback, reminder emails and chat questions. Only you can see this page." />
       <div className="container page-body">
+        <h2 id="quotes">Turbo quote requests</h2>
+        <p>
+          <strong>{quotes.fresh} new</strong> since your last visit. {quotes.total} in all.{" "}
+          {quoteMailReady() ? "Each one is also emailed to you." : "Email isn't connected, so check here."} Hot ones are listed first.
+        </p>
+        {quotes.quotes.map((q, i) => (
+          <div className="card" key={i} style={{ marginBottom: 16 }}>
+            {q.at > quotes.last && <span className="tag">New</span>}
+            <h3 style={{ marginTop: 0 }}>{TIER_LABEL[q.tier ?? "warm"]} · {q.name}: {q.engine}</h3>
+            <p>
+              {q.phone && <><a href={`tel:${q.phone}`}>{q.phone}</a> · </>}
+              {q.email && <><a href={`mailto:${q.email}`}>{q.email}</a> · </>}
+              {q.quantity} × {q.partNumber ? <>part {q.partNumber}</> : "no part number"} · ships to {q.state} {q.zip}
+            </p>
+            {q.urgency && <p><strong>{URGENCY[q.urgency]}</strong></p>}
+            <p className="message">{q.problem}</p>
+            {q.notes && <p className="message">Notes: {q.notes}</p>}
+            <p className="fine-muted">
+              {when.format(new Date(q.at))} · {sourceSummary(q)}
+              {q.source.referrer && <> · from {q.source.referrer}</>}
+              {q.source.landing && <> · first page {q.source.landing}</>}
+              {Object.keys(q.source.utm).length > 0 && <> · tags {Object.entries(q.source.utm).map(([k, v]) => `${k.replace("utm_", "")}=${v}`).join(", ")}</>}
+            </p>
+          </div>
+        ))}
+
         <h2>Feedback</h2>
         <p><strong>{feedback.fresh} new</strong> since your last visit. {feedback.messages.length} in all.</p>
         {feedback.messages.map((m, i) => (

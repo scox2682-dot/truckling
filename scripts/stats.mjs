@@ -14,7 +14,15 @@ for (let i = 0; i < 30; i++) {
 console.log("Last 30 days:", totals);
 console.log("Deadline reminder signups:", await redis(["HLEN", "truckling:subscribers"]));
 console.log("Guides and updates subscribers:", await redis(["HLEN", "truckling:news"]));
-console.log("Turbo list:", (await redis(["HKEYS", "truckling:turbo-interest"])) ?? []);
+console.log("Turbo list (old sign-up list):", (await redis(["HKEYS", "truckling:turbo-interest"])) ?? []);
+const quotes = ((await redis(["LRANGE", "truckling:quotes", 0, 19])) ?? []).map((m) => JSON.parse(m));
+console.log("Turbo quote requests, newest first (" + (await redis(["LLEN", "truckling:quotes"])) + " in all):");
+for (const q of quotes) {
+  const s = q.source ?? {};
+  const tags = Object.entries(s.utm ?? {}).map(([k, v]) => k.replace("utm_", "") + "=" + v).join(" ");
+  console.log("  " + [{ hot: "HOT", warm: "Warm", cold: "Cold" }[q.tier] ?? "?", q.at.slice(0, 16).replace("T", " ") + " UTC", q.name, q.phone, q.email, q.engine, q.partNumber && "part " + q.partNumber, q.quantity + "x", q.state + " " + q.zip, q.urgency].filter(Boolean).join(" | "));
+  console.log("     found us: " + (q.found || "didn't say") + " | from: " + (s.referrer || "none") + " | first page: " + (s.landing || "?") + (tags ? " | tags: " + tags : ""));
+}
 
 const month = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Phoenix" }).format(new Date()).slice(0, 7);
 const chat = (name) => "truckling:chat:" + name + ":" + month;

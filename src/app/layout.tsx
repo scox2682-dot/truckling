@@ -3,6 +3,7 @@ import { Inter, Nunito } from "next/font/google";
 import "./globals.css";
 import AskDispatcher from "@/components/AskDispatcher";
 import AccountSync from "@/components/AccountSync";
+import ArrivalNote from "@/components/ArrivalNote";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import VisitorStats from "@/components/VisitorStats";
@@ -41,6 +42,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <AskDispatcher />
         {accountsOn && <AccountSync />}
         <VisitorStats />
+        <ArrivalNote />
         {GA_ID && <GoogleAnalytics />}
       </body>
     </html>

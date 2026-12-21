@@ -24,7 +24,10 @@ test("guides have sources, unique addresses and working links to our own pages",
   const ours = new Set([...guides.map((g) => `/guides/${g.slug}`), ...steps.map((s) => `/start/${s.slug}`)]);
   for (const g of guides) {
     assert.ok(g.sources.length && !Number.isNaN(Date.parse(g.lastVerified)), g.slug);
-    for (const r of g.related ?? []) assert.ok(ours.has(r.url) || existsSync(`src/app${r.url}/page.tsx`), r.url);
+    for (const r of g.related ?? []) {
+      const page = r.url.split("#")[0];
+      assert.ok(ours.has(page) || existsSync(`src/app${page}/page.tsx`), r.url);
+    }
   }
 });
 

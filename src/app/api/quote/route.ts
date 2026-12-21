@@ -1,0 +1,41 @@
+import { hasPrivateInfo } from "@/lib/chat/logic";
+import { isBot } from "@/lib/forms";
+import { underDailyLimit } from "@/lib/limit";
+import { cleanQuote, quoteFreeText } from "@/lib/quote";
+import { emailQuote, saveQuote } from "@/lib/quote-store";
+import { addToTally } from "@/lib/storage";
+
+const DAILY_LIMIT = 5; // requests per visitor per day
+const fail = (error: string, status: number) => Response.json({ ok: false, error }, { status });
+
+export async function POST(req: Request) {
+  const text = await req.text();
+  let body: Record<string, unknown> | null = null;
+  try {
+    if (text.length <= 20_000) body = JSON.parse(text);
+  } catch {}
+  if (!body || typeof body !== "object") return fail("Something went wrong. Try again?", 400);
+  if (isBot(body)) return Response.json({ ok: true }); // let the bot think it worked
+
+  const quote = cleanQuote(body);
+  if ("error" in quote) return fail(quote.error, 400);
+  // Checked before anything is saved or emailed.
+  if (hasPrivateInfo(quoteFreeText(quote))) {
+    return fail("That looks like it has a Social Security number, PIN, password or card number in it. We didn't save it. Please take it out and send it again.", 400);
+  }
+
+  let saved;
+  try {
+    if (!(await underDailyLimit(req, "quote", DAILY_LIMIT))) return fail("That's all we can take from you today. Please email hello@trucklinghq.com instead.", 429);
+    saved = await saveQuote(quote);
+  } catch (e) {
+    console.error("quote save failed:", e instanceof Error ? e.message : "unknown");
+    return fail("We couldn't send that just now. Try again in a minute, or email hello@trucklinghq.com.", 500);
+  }
+  // Saved is what matters: if the email fails, Sam still sees it on the owner page.
+  await Promise.allSettled([
+    emailQuote(saved).catch((e) => console.error("quote email failed:", e instanceof Error ? e.message : "unknown")),
+    addToTally("quote_request"),
+  ]);
+  return Response.json({ ok: true });
+}

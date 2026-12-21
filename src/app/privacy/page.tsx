@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description: "What Truckling collects, why, and what we never ask for.",
 };
 
-const LAST_UPDATED = "December 19, 2026";
+const LAST_UPDATED = "December 21, 2026";
 
 export default function Privacy() {
   return (
@@ -35,10 +35,21 @@ export default function Privacy() {
             list. We save your email, where you signed up, when, and the words you agreed to. You can{" "}
             <a href="/unsubscribe">unsubscribe</a> anytime, which deletes your email from the list.
           </li>
+          <li id="quotes">
+            <strong>Turbo quote requests</strong>, only if you send the quote form on the Turbo Health page. Melange Turbo
+            is a turbo business owned by Truckling&apos;s founder. We save what you type and email it to ourselves: your name, phone and/or email, engine,
+            turbo part number, what&apos;s going wrong, whether the truck is down, how many, the state and ZIP code it ships to, your notes, and how you
+            found us. The form also sends where you came from: the website that sent you to Truckling (just the site and
+            page, like facebook.com), the first Truckling page you opened, and any campaign tags in the link you clicked. Your
+            browser keeps that note only until you close the tab, and it isn&apos;t sent unless you send the form. We use
+            all this only to answer your request and to see which posts and videos bring people in. We keep it until
+            it&apos;s no longer needed, or until you ask us to delete it. We never take payment on the site, and never ask for
+            card numbers.
+          </li>
           <li>
-            <strong>Your email address for turbo news</strong>, only if you join that list on the Turbo Health page. Sam,
-            who runs Truckling, uses it to contact you about Melange Turbo, the turbo business Sam is starting. It&apos;s a
-            separate list, so joining one never adds you to another.
+            <strong>Your email address for turbo news</strong>, if you joined that list on the Turbo Health page before it
+            closed. We use it only to contact you about Melange Turbo. It&apos;s a separate list, so joining one never
+            adds you to another.
           </li>
           <li>
             <strong>Feedback you send</strong> from the About page: your message, when you sent it, and your email and what
@@ -101,8 +112,8 @@ export default function Privacy() {
         </p>
         <p>
           There&apos;s a limit of 10 questions a day. To count them, we keep a scrambled version of your internet
-          address for one day. It isn&apos;t linked to your questions. The feedback and email signup forms have daily
-          limits that work the same way.
+          address for one day. It isn&apos;t linked to your questions. The feedback, email signup and turbo quote forms
+          have daily limits that work the same way.
         </p>
         {process.env.CHAT_AI === "on" && (
           <p>
@@ -150,9 +161,9 @@ export default function Privacy() {
 
         <h2>Who helps us run the site</h2>
         <p>
-          The site is hosted by Vercel. Email signups, feedback, chat questions{accountsOn && <> and saved company details</>} are stored with Upstash, a database
+          The site is hosted by Vercel. Email signups, feedback, turbo quote requests, chat questions{accountsOn && <> and saved company details</>} are stored with Upstash, a database
           service. When you email us at {site.contactEmail}, a service called{" "}
-          <a href="https://improvmx.com/privacy-policy/">ImprovMX</a> forwards your message to our Gmail inbox. Reminder emails are
+          <a href="https://improvmx.com/privacy-policy/">ImprovMX</a> forwards your message to our Gmail inbox. Reminder emails, and the email we get for each turbo quote request, are
           sent through <a href="https://resend.com/legal/privacy-policy">Resend</a>. These companies process data for us under their own privacy terms.
         </p>
 
