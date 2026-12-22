@@ -345,6 +345,9 @@ export const steps: Step[] = [
       },
       {
         heading: "When",
+        paragraphs: [
+          "Holiday heads-up: IRS e-filing closes for yearly maintenance on December 26, 2026 at 11:59 a.m. Eastern and reopens in January 2027. If you first used your truck in November, your form is due December 31, so e-file before it closes.",
+        ],
         bullets: [
           "The tax year runs July 1 through June 30.",
           "First used in July? File between July 1 and August 31.",

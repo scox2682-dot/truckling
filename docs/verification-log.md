@@ -127,6 +127,7 @@ Re-checked against the live pages on December 19, 2026. fmcsa.dot.gov's copy of 
 - E-file required for 25+ taxed vehicles; can't e-file on IRS.gov (use an approved provider).
 - Suspension for 5,000 miles or less (7,500 agricultural).
 - Stamped Schedule 1 is proof of payment for state registration.
+- Dec 22, 2026 (irs.gov/e-file-providers/modernized-e-file-operational-status): MeF stops accepting submissions Dec 26, 2026 11:59 a.m. ET until it reopens in January 2027. REMOVE the holiday heads-up on the form-2290 step once it reopens.
 
 ### Drug & Alcohol Clearinghouse (clearinghouse.fmcsa.dot.gov/FAQ/Topics/queries-and-consent-requests)
 - Employers query current CDL drivers at least once within a 365-day period from the last query (rolling), or another 12-month period they choose that meets 49 CFR 382.701(b).
