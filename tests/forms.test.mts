@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { cleanEmail, cleanFeedback, isBot, MAX_FEEDBACK } from "../src/lib/forms.ts";
-import { newsRecord } from "../src/lib/news.ts";
+import { FIRST_YEAR_LABEL, isFirstYearPlace, newsRecord } from "../src/lib/news.ts";
 
 test("emails are checked and tidied", () => {
   assert.equal(cleanEmail(" Pat@Example.com "), "pat@example.com");
@@ -25,4 +25,8 @@ test("the guides and updates list records what people agreed to", () => {
   assert.equal(r.consent, true);
   assert.equal(r.consentText, "Send me new guides and trucking updates (no spam, unsubscribe anytime).");
   assert.ok(Date.parse(r.signedUpAt));
+  const f = newsRecord("pat@example.com", "hotshot-guide");
+  assert.equal(f.consentText, FIRST_YEAR_LABEL);
+  assert.equal(f.source, "hotshot-guide");
+  for (const bad of ["", "reminder-form", undefined, 5]) assert.equal(isFirstYearPlace(bad), false);
 });

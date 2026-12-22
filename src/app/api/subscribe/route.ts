@@ -1,6 +1,6 @@
 import { cleanEmail, isBot } from "@/lib/forms";
 import { underDailyLimit } from "@/lib/limit";
-import { newsRecord } from "@/lib/news";
+import { isFirstYearPlace, newsRecord } from "@/lib/news";
 import { emailedOnly } from "@/lib/reminders";
 import { addToTally, saveRecord, storageReady } from "@/lib/storage";
 
@@ -25,8 +25,12 @@ export async function POST(req: Request) {
     return Response.json({ ok: false, error: "Please tick the box so we know it's OK to email you." }, { status: 400 });
   }
   const turbo = body.list === "turbo";
+  const firstYear = body.list === "first-year";
+  if (firstYear && !isFirstYearPlace(body.from)) {
+    return Response.json({ ok: false, error: "Something went wrong. Try again?" }, { status: 400 });
+  }
   const items = emailedOnly(body.items);
-  if (!turbo && !items.length) {
+  if (!turbo && !firstYear && !items.length) {
     return Response.json({ ok: false, error: "Tick UCR, IFTA or Form 2290 in the tracker first, so we know what to remind you about." }, { status: 400 });
   }
 
@@ -41,6 +45,11 @@ export async function POST(req: Request) {
     }
     // Only the email, what they signed up for, and when. No USDOT number or other details.
     // Separate lists: agreeing to one never adds someone to another.
+    if (firstYear && isFirstYearPlace(body.from)) {
+      await saveRecord("news", newsRecord(email, body.from), email);
+      await addToTally("news_signup").catch(() => {});
+      return Response.json({ ok: true });
+    }
     const signedUpAt = new Date().toISOString();
     if (turbo) await saveRecord("turbo-interest", { email, consent: true, signedUpAt }, email);
     else await saveRecord("subscribers", { email, items, consent: true, signedUpAt }, email);

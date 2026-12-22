@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { StepTick } from "@/components/StepDone";
 import AccountHint from "@/components/AccountHint";
+import FirstYearSignup from "@/components/FirstYearSignup";
 import PageHead from "@/components/PageHead";
 import IndependenceNotice from "@/components/IndependenceNotice";
 import { steps } from "@/content/checklist";
@@ -38,6 +39,7 @@ export default function StartIndex() {
         </ol>
         <AccountHint />
         <p className="fine-muted">Your situation may skip some steps. Every step says who it applies to.</p>
+        <FirstYearSignup from="start-page" />
       </div>
     </>
   );

@@ -31,7 +31,8 @@ export default function Privacy() {
             from it. To avoid sending one twice, we keep a scrambled record of what we sent for about two months.
           </li>
           <li>
-            <strong>Your email address for new guides and updates</strong>, only if you tick that box. It&apos;s a separate
+            <strong>Your email address for new guides and updates</strong>, only if you tick that box or use the
+            &ldquo;One email a month&rdquo; form. It&apos;s a separate
             list. We save your email, where you signed up, when, and the words you agreed to. You can{" "}
             <a href="/unsubscribe">unsubscribe</a> anytime, which deletes your email from the list.
           </li>

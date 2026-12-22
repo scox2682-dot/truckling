@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import AdSlot from "@/components/AdSlot";
+import FirstYearSignup from "@/components/FirstYearSignup";
 import GuideView from "@/components/GuideView";
 import IndependenceNotice from "@/components/IndependenceNotice";
 import JsonLd from "@/components/JsonLd";
@@ -63,6 +64,7 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
               <ul>{g.related.map((r) => <li key={r.url}><Link href={r.url}>{r.label}</Link></li>)}</ul>
             </section>
           )}
+          {g.slug === "hotshot-trucking" && <FirstYearSignup from="hotshot-guide" />}
           <section className="sources">
             <h2>{kind === "official" ? "Official sources" : "Where this comes from"}</h2>
             <ul>{g.sources.map((s) => <li key={s.url}><a href={s.url} target="_blank" rel="noopener noreferrer">{s.label}</a></li>)}</ul>
