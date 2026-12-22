@@ -1,10 +1,11 @@
 // Our social accounts and the short links for their bios. Pure data, unit-tested in tests/social.test.mts.
 
-/** Accounts shown in the footer and told to Google. Facebook joins once its page is renamed. */
+/** Accounts shown in the footer and told to Google. */
 export const ACCOUNTS = [
   { name: "TikTok", url: "https://www.tiktok.com/@trucklinghq" },
   { name: "Instagram", url: "https://www.instagram.com/trucklinghq/" },
   { name: "YouTube", url: "https://www.youtube.com/@TrucklingHQ" },
+  { name: "Facebook", url: "https://www.facebook.com/profile.php?id=61596272445546" },
 ] as const;
 
 /** Short address, then the account it belongs to and how it was shared. "tt" is for TikTok ads. */
