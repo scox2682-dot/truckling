@@ -27,14 +27,15 @@ Order updated December 22, 2026. Work from the top, one guide a week. Answer the
 | 5 | Leasing on, or your own authority? | todo | What is the difference? What does each cost? What are the signs of a lease-on scam? |
 | 6 | DOT number inactive or authority revoked: what to do | todo | Why did it happen? How do I get it back? |
 | 7 | Who needs a DOT medical card? | todo | Do non-CDL drivers need one? What does the physical cover? How long does it last? |
-| 8 | Is this broker legit, and what if they don't pay? | todo | How do I look up an MC number? What is double brokering? What are the warning signs? What can I do about an unpaid load? (Link to /lookup) |
-| 9 | BOC-3: what it is and what it costs | todo | What does it mean? Who files it? How do I pick a process agent? |
-| 10 | Drug and Alcohol Clearinghouse for owner-operators | todo | How do I register? What is a query? Do I have to check myself? What is a C/TPA? |
-| 11 | CSA scores explained | todo | What do they mean? How do I look mine up? Do drivers have one? |
-| 12 | Detention pay: how it works | todo | What is it? Is there a law? How do I get paid? |
-| 13 | Hours of service and the short-haul exception | todo | What are the rules? Who can skip a logbook or ELD? |
-| 14 | Personal conveyance: what counts | todo | What are the rules? Is there a mileage limit? What are some examples? |
-| 15 | Form 2290 (heavy vehicle use tax) explained | todo | Who files? When is it due? What is Schedule 1? Publish by June. |
+| 8 | Is this broker legit? How to check before you book | todo | How do I look up an MC number? What is double brokering? What are the warning signs? (Link to /lookup) |
+| 9 | The broker didn't pay me, now what? | todo | Step by step: what do I send first? How do I claim against the broker's bond? When do I report it or go to court? |
+| 10 | BOC-3: what it is and what it costs | todo | What does it mean? Who files it? How do I pick a process agent? |
+| 11 | Drug and Alcohol Clearinghouse for owner-operators | todo | How do I register? What is a query? Do I have to check myself? What is a C/TPA? |
+| 12 | CSA scores explained | todo | What do they mean? How do I look mine up? Do drivers have one? |
+| 13 | Detention pay: how it works | todo | What is it? Is there a law? How do I get paid? |
+| 14 | Hours of service and the short-haul exception | todo | What are the rules? Who can skip a logbook or ELD? |
+| 15 | Personal conveyance: what counts | todo | What are the rules? Is there a mileage limit? What are some examples? |
+| 16 | Form 2290 (heavy vehicle use tax) explained | todo | Who files? When is it due? What is Schedule 1? Publish by June. |
 
 ## After those
 
