@@ -41,7 +41,7 @@ export function turboReply(question: string): Answer | null {
   if (turbo && /\b(rebuil[dt]\w*|reman\w*|new or|replace or)\b/.test(q))
     return reply("First, be sure it's the turbo. Then you've got three choices: rebuild yours, buy a remanufactured one, or buy new. Ask any seller whose parts they use, how it was tested, and what the warranty is.", health, quote);
 
-  if (turbo && /\b(sell|selling|sale|buy|buying|order|quote|price[ds]?|pricing|cost[s]?|how much|where (can|do) i get|need (a |an )?(new |another |replacement )?turbo)\b/.test(q))
+  if (turbo && !/\b(sticker|decal|licen[sc]e|permit|tax|form)\b/.test(q) && /\b(sell|selling|sale|buy|buying|order|quote|price[ds]?|pricing|cost[s]?|how much|where (can|do) i get|need (a |an )?(new |another |replacement )?turbo)\b/.test(q))
     return reply("Truckling is a free guide, and its founder also owns Melange Turbo, a turbo business. You can ask for a quote on the Turbo Health page. Prices come by quote only, and we don't take payment on this site.", quote);
 
   if (/\b(whistl\w*|whin(e|es|ing)|screech\w*|scrap(e|es|ing))\b/.test(q) && (rig || said === 1))
