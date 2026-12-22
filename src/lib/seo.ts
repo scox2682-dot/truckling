@@ -1,4 +1,5 @@
 import { site } from "./site";
+import { ACCOUNTS } from "./social";
 
 /** "December 18, 2026" → "2026-12-18" */
 export function isoDay(text: string): string {
@@ -10,6 +11,7 @@ const publisher = {
   name: site.name,
   url: site.url,
   logo: `${site.url}${site.mascots.badge.src}`,
+  sameAs: ACCOUNTS.map((a) => a.url),
 };
 
 export const homeData = {

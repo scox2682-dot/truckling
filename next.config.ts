@@ -1,9 +1,11 @@
 import type { NextConfig } from "next";
+import { linkRedirects } from "./src/lib/social";
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
+  redirects: async () => linkRedirects(), // short links for social bios
   headers: async () => [
     {
       source: "/:path*",

@@ -1,0 +1,29 @@
+// Our social accounts and the short links for their bios. Pure data, unit-tested in tests/social.test.mts.
+
+/** Accounts shown in the footer and told to Google. Facebook joins once its page is renamed. */
+export const ACCOUNTS = [
+  { name: "TikTok", url: "https://www.tiktok.com/@trucklinghq" },
+  { name: "Instagram", url: "https://www.instagram.com/trucklinghq/" },
+  { name: "YouTube", url: "https://www.youtube.com/@TrucklingHQ" },
+] as const;
+
+/** Short address, then the account it belongs to and how it was shared. "tt" is for TikTok ads. */
+export const LINKS = [
+  { path: "tiktok", source: "tiktok", medium: "bio" },
+  { path: "tt", source: "tiktok", medium: "ad" },
+  { path: "instagram", source: "instagram", medium: "bio" },
+  { path: "youtube", source: "youtube", medium: "bio" },
+  { path: "facebook", source: "facebook", medium: "bio" },
+] as const;
+
+export const linkRedirects = () =>
+  LINKS.map((l) => ({ source: "/" + l.path, destination: `/start?utm_source=${l.source}&utm_medium=${l.medium}`, permanent: false }));
+
+/** The name a visit is counted under, like "tiktok-bio". Only our own links are accepted. */
+export const socialName = (v: string | null) => (v && LINKS.some((l) => `${l.source}-${l.medium}` === v) ? v : null);
+
+/** The count name, when the address came from one of our short links. */
+export function socialVisit(search: string): string | null {
+  const q = new URLSearchParams(search);
+  return socialName(`${q.get("utm_source")}-${q.get("utm_medium")}`);
+}

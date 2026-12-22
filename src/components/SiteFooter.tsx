@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { accountsOn } from "@/lib/accounts";
+import { ACCOUNTS } from "@/lib/social";
 import { site } from "@/lib/site";
 
 export default function SiteFooter() {
@@ -29,6 +30,15 @@ export default function SiteFooter() {
           </ul>
           <p style={{ margin: "12px 0 0" }}>
             <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
+          </p>
+          <p className="fine" style={{ marginTop: 12 }}>
+            Follow us:{" "}
+            {ACCOUNTS.map((a, i) => (
+              <span key={a.name}>
+                {i > 0 && " · "}
+                <a href={a.url} target="_blank" rel="noopener noreferrer">{a.name}</a>
+              </span>
+            ))}
           </p>
           <p className="fine" style={{ marginTop: 12 }}>
             © {site.copyrightYear} Truckling
