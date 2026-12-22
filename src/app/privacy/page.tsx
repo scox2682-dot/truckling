@@ -67,7 +67,8 @@ export default function Privacy() {
           <li>
             <strong>Basic visit counts.</strong> We use Vercel&apos;s analytics to count visits, without cookies
             and without tracking you across other sites. Links we share can carry a tag, like which email or post it was in, so
-            we can count visits from each one. The tag never says who you are. We also keep a plain tally of how often each tool gets used,
+            we can count visits from each one. The tag never says who you are. For our own emails, we keep a
+            total of visits for each email. We also keep a plain tally of how often each tool gets used,
             never who used it or what they typed. When someone leaves an email list, we add one to a daily count and keep no address.
           </li>
           {GA_ID && (

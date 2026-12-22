@@ -4,6 +4,7 @@ import "./globals.css";
 import AskDispatcher from "@/components/AskDispatcher";
 import AccountSync from "@/components/AccountSync";
 import ArrivalNote from "@/components/ArrivalNote";
+import EmailVisit from "@/components/EmailVisit";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import VisitorStats from "@/components/VisitorStats";
@@ -43,6 +44,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {accountsOn && <AccountSync />}
         <VisitorStats />
         <ArrivalNote />
+        <EmailVisit />
         {GA_ID && <GoogleAnalytics />}
       </body>
     </html>

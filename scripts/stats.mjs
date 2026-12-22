@@ -15,6 +15,8 @@ console.log("Last 30 days:", totals);
 console.log("Deadline reminder signups:", await redis(["HLEN", "truckling:subscribers"]));
 console.log("Guides and updates subscribers:", await redis(["HLEN", "truckling:news"]));
 console.log("Left a list, last 30 days: updates " + (totals.news_left ?? 0) + ", reminders " + (totals.reminders_left ?? 0));
+const visits = (await redis(["HGETALL", "truckling:email-visits"])) ?? [];
+console.log("Visits from each email: " + JSON.stringify(Object.fromEntries(visits.flatMap((v, i) => (i % 2 ? [] : [[v, Number(visits[i + 1])]])))));
 const check = JSON.parse((await redis(["GET", "truckling:form-check"])) ?? "null");
 console.log("Daily form test: " + (check ? JSON.stringify(check) : "hasn't run yet"));
 console.log("Turbo list (old sign-up list):", (await redis(["HKEYS", "truckling:turbo-interest"])) ?? []);
