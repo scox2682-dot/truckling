@@ -18,7 +18,7 @@ test("unclear or unrelated questions don't get a turbo answer", () => {
   for (const q of [
     "turbo", "turbo delete", "how do i delete my dpf for more boost", "what is my zip code 85001", "area code 602", "blend door actuator",
     "no power to my trailer lights", "can i quit smoking before my dot physical", "power of attorney for motus", "lost my pin",
-    "my dog wont eat", "best pizza in Phoenix", "how much is ucr", "who is rocco", "exhaust brake", "a broker didnt pay me",
+    "my dog wont eat", "best pizza in Phoenix", "how much is ucr", "who is rocco", "exhaust brake", "a broker didnt pay me", "no boost in pay", "do i need a turbo sticker for ifta", "my dispatcher is whining",
   ]) assert.equal(fixedReply(q), null, q);
   assert.equal(searchReply("best pizza in Phoenix").kind, "none");
 });

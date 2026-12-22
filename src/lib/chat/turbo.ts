@@ -20,7 +20,8 @@ export function turboReply(question: string): Answer | null {
 
   const turbo = /\bturbo(s|charger|chargers)?\b/.test(q);
   const rig = turbo || /\b(truck|engine|diesel|motor|cummins|power ?stroke|duramax|under (a )?load|uphill|hills?|accelerat\w*)\b/.test(q);
-  const bare = q.replace(/[^a-z0-9 ]/g, "").split(" ").filter((w) => !/^(my|its|it|is|im|the|a|got|have|has|been|and|now)$/.test(w)).length <= 2;
+  const said = q.replace(/[^a-z0-9 ]/g, "").split(" ").filter((w) => !/^(my|its|it|is|im|the|a|got|have|has|been|and|now)$/.test(w)).length;
+  const bare = said <= 2; // nothing but the symptom, like "losing boost"
 
   const code =
     /\b[pu][0-9][0-9a-f]{3}\b/.test(q) || /\b(spn|fmi) ?\d+/.test(q) || /\bfault code\b/.test(q) ||
@@ -40,16 +41,16 @@ export function turboReply(question: string): Answer | null {
   if (turbo && /\b(rebuil[dt]\w*|reman\w*|new or|replace or)\b/.test(q))
     return reply("First, be sure it's the turbo. Then you've got three choices: rebuild yours, buy a remanufactured one, or buy new. Ask any seller whose parts they use, how it was tested, and what the warranty is.", health, quote);
 
-  if (turbo && /\b(sell|selling|sale|buy|buying|order|quote|price[ds]?|pricing|cost[s]?|how much|where (can|do) i get|need a)\b/.test(q))
+  if (turbo && /\b(sell|selling|sale|buy|buying|order|quote|price[ds]?|pricing|cost[s]?|how much|where (can|do) i get|need (a |an )?(new |another |replacement )?turbo)\b/.test(q))
     return reply("Truckling is a free guide, and its founder also owns Melange Turbo, a turbo business. You can ask for a quote on the Turbo Health page. Prices come by quote only, and we don't take payment on this site.", quote);
 
-  if (/\b(whistl\w*|whin(e|es|ing)|screech\w*|scrap(e|es|ing))\b/.test(q) && (rig || bare))
+  if (/\b(whistl\w*|whin(e|es|ing)|screech\w*|scrap(e|es|ing))\b/.test(q) && (rig || said === 1))
     return reply(`A new whistle or whine is often just air or exhaust escaping through a bad joint. Check the pipe joints and brackets, the intercooler and the exhaust manifold gasket. A scrape is more worrying. ${PARK}`);
 
   if (/\bsmok(e|es|ing|y)\b/.test(q) && !/\b(detector|cigar\w*|no smoking|quit)\b/.test(q) && (rig || /\b(black|blue|white) smok/.test(q)))
     return reply("More smoke than usual can be the turbo letting oil past its seals, but check the cheaper causes first: a dirty air filter or blocked intake, fuel injectors or pump out of adjustment, or burnt valves or pistons.");
 
-  if (/\b(los(t|e|es|ing)|low|no|not building|wont build) (its |the |any )?(power|boost|pull)\b|\bboost (is )?(low|gone|dropping)\b/.test(q) && !/\b(trailer|lights?|battery|outlet|electric\w*|steering|attorney)\b/.test(q) && (rig || bare || /\bboost\b/.test(q)))
+  if (/\b(los(t|e|es|ing)|low|no|not building|wont build) (its |the |any )?(power|boost|pull)\b|\bboost (is )?(low|gone|dropping)\b/.test(q) && !/\b(trailer|lights?|battery|outlet|electric\w*|steering|attorney)\b/.test(q) && (rig || bare))
     return reply("Lost power or boost can be the turbo, but check these first: a dirty air filter, leaking or loose intake hoses and gaskets, the fuel system, and a blocked exhaust or DPF.");
 
   if (turbo && /\b(oil|leak\w*)\b/.test(q))
