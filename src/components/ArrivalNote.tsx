@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { UTM, type QuoteSource } from "@/lib/quote";
 
 // Remembers, for this browser tab only, where the visitor came from when they first opened Truckling.
-// The turbo quote form sends it along so Sam knows which Facebook post or video brought the request.
+// The turbo quote form sends it along so the owner knows which Facebook post or video brought the request.
 // Nothing is sent anywhere unless the visitor sends that form.
 export const ARRIVAL_KEY = "truckling:arrival";
 

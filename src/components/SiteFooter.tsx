@@ -8,7 +8,7 @@ export default function SiteFooter() {
       <div className="container footer-grid">
         <div>
           <p>
-            <strong>Truckling</strong> is a free, independent guide built by {site.founder} in {site.location}.
+            <strong>Truckling</strong> is a free, independent guide based in {site.location}.
           </p>
           <p className="fine">
             Truckling is not a government website. We are not affiliated with FMCSA, USDOT or any government

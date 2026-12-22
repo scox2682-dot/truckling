@@ -6,10 +6,8 @@ export const site = {
   tagline: "Your friendly dispatcher for starting and running a small trucking company.",
   description:
     "Truckling is a free, independent guide for people starting and running a small U.S. trucking company. Step-by-step checklists, deadline reminders and carrier lookups.",
-  founder: "Sam",
-  location: "Mesa, Arizona",
+  location: "Arizona",
   copyrightYear: "2026",
-  // TODO(Sam): set up this inbox, or give me the address you want shown.
   contactEmail: "hello@trucklinghq.com",
   // Mascot artwork lives in /public/brand/. To swap a pose, replace the file (or change its src/size here).
   // The poses were cut from art/mascot-sheet.webp with scripts/split-mascots.mjs.

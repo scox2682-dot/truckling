@@ -36,11 +36,11 @@ New carriers drown in paperwork: USDOT numbers, MC authority, BOC-3, UCR, IFTA. 
 
 ## Adding a guide
 
-Before drafting one, read and follow the rules in [docs/guide-topics.md](docs/guide-topics.md). Drafts wait on a branch until Sam approves them.
+Before drafting one, read and follow the rules in [docs/guide-topics.md](docs/guide-topics.md). Drafts wait on a branch until the owner approves them.
 
 ## Picking what to write
 
-Topics come from what truckers actually ask, not guesses. Sam answers questions in trucking Facebook groups and YouTube comments, and every question seen there is counted by topic. Each topic then gets a score: how often people ask it, plus how much it's searched on Google. A topic asked about again and again becomes the next guide or video, even when Google searches are low, because people with that problem ask other truckers instead.
+Topics come from what truckers actually ask, not guesses. We answer questions in trucking Facebook groups and YouTube comments, and every question seen there is counted by topic. Each topic then gets a score: how often people ask it, plus how much it's searched on Google. A topic asked about again and again becomes the next guide or video, even when Google searches are low, because people with that problem ask other truckers instead.
 
 ## How it's built
 
@@ -73,22 +73,22 @@ flowchart TD
     A --> C["Site screens animated<br>from the real pages"]
     B --> D["Only the talking shots are generated:<br>a still picture plus the voice line"]
     A --> E["Music and sound effects<br>made in code, nothing to license"]
-    C --> F["Edit on Sam's computer with ffmpeg,<br>mouth timing lined up to the voice"]
+    C --> F["Edit on our computer with ffmpeg,<br>mouth timing lined up to the voice"]
     D --> F
     E --> F
     F --> G["Automatic check"]
-    G --> H{"Sam reviews it"}
+    G --> H{"The owner reviews it"}
     H -->|"Needs work"| F
     H -->|"Approved"| I["YouTube Short, then onto its guide page"]
 ```
 
-The automatic check reuses the speech-to-text setup from a video clipping app Sam built earlier. It:
+The automatic check reuses the speech-to-text setup from a video clipping app built earlier. It:
 
 - **Listens twice.** One pass knows trucking terms like USDOT and FMCSA, and the other doesn't. Where they disagree, a viewer might mishear the word too.
 - **Looks for mistakes** like dead air, black screens and frozen frames, and measures the loudness.
 - **Saves timestamped stills,** so every scene can be looked over without scrubbing through the video.
 
-It reports problems and never changes the video. The checker runs on Sam's computer and isn't part of this repo.
+It reports problems and never changes the video. The checker runs on our computer and isn't part of this repo.
 
 ### Rocco: the story series
 
@@ -98,7 +98,7 @@ Each episode is storyboarded first from still pictures and the recorded voices, 
 
 ## Who built it
 
-[Sam](https://trucklinghq.com/about), a business developer in Mesa, Arizona, with [Claude Code](https://claude.com/claude-code).
+A small, independent project based in Arizona, built with [Claude Code](https://claude.com/claude-code).
 
 ---
 

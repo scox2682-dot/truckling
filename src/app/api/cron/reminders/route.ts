@@ -1,4 +1,4 @@
-import { timingSafeEqual } from "crypto";
+import { fromCron } from "@/lib/cron";
 import { mailReady, remindersOn, scramble, sendReminder } from "@/lib/mail";
 import { emailedOnly, nextReminders } from "@/lib/reminders";
 import { redis, redisConfig, today } from "@/lib/storage";
@@ -11,10 +11,7 @@ const KEEP_RECORD = 60 * 86400;
 
 /** Runs once a day (see vercel.json). Only Vercel knows the secret. */
 export async function GET(req: Request) {
-  const secret = process.env.CRON_SECRET;
-  const given = Buffer.from(req.headers.get("authorization") ?? "");
-  const want = Buffer.from(`Bearer ${secret}`);
-  if (!secret || given.length !== want.length || !timingSafeEqual(given, want)) return Response.json({ ok: false }, { status: 401 });
+  if (!fromCron(req)) return Response.json({ ok: false }, { status: 401 });
   if (!remindersOn) return Response.json({ ok: true, off: true });
   if (!mailReady() || !redisConfig()) return Response.json({ ok: false }, { status: 503 });
 

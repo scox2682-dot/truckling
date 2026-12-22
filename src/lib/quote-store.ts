@@ -38,8 +38,8 @@ export const quoteMailReady = () => Boolean(process.env.RESEND_API_KEY && sendTo
 
 const when = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeStyle: "short", timeZone: "America/Phoenix" });
 
-/** Emails Sam the request right away through Resend. Reply goes to the trucker, if they left an email. */
-export async function emailQuote(q: SavedQuote) {
+/** Emails the owner the request right away through Resend. Reply goes to the trucker, if they left an email. */
+export async function emailQuote(q: SavedQuote, to = sendTo()) {
   if (!quoteMailReady()) throw new Error("Quote email is not set up");
   const mail = quoteEmail(q, when.format(new Date(q.at)));
   const res = await fetch(`${process.env.RESEND_BASE_URL ?? "https://api.resend.com"}/emails`, {
@@ -47,12 +47,24 @@ export async function emailQuote(q: SavedQuote) {
     headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json", "Idempotency-Key": `quote-${q.at}` },
     body: JSON.stringify({
       from: `${site.name} quotes <quotes@${site.domain}>`,
-      to: sendTo(),
+      to,
       ...(q.email ? { reply_to: q.email } : {}),
       ...mail,
-      // A quote needs Sam to act, so it is flagged as important. Nothing else the site sends is.
+      // A quote needs the owner to act, so it is flagged as important. Only a broken-form warning is flagged the same way.
       headers: { Importance: "high", "X-Priority": "1" },
     }),
+    cache: "no-store",
+  });
+  if (!res.ok) throw new Error(`Email error ${res.status}`);
+}
+
+/** A plain note to the owner, for problems with the site itself. */
+export async function emailOwner(subject: string, text: string) {
+  if (!quoteMailReady()) throw new Error("Owner email is not set up");
+  const res = await fetch(`${process.env.RESEND_BASE_URL ?? "https://api.resend.com"}/emails`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ from: `${site.name} site check <quotes@${site.domain}>`, to: sendTo(), subject, text, headers: { Importance: "high", "X-Priority": "1" } }),
     cache: "no-store",
   });
   if (!res.ok) throw new Error(`Email error ${res.status}`);

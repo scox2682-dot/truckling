@@ -1,4 +1,4 @@
-// Turbo quote requests: what the form may send, and the email Sam gets. Pure functions, unit-tested in tests/quote.test.mts.
+// Turbo quote requests: what the form may send, and the email the owner gets. Pure functions, unit-tested in tests/quote.test.mts.
 import { cleanEmail } from "./forms.ts";
 
 /** "Is the turbo bad or the truck down?" The answer is what mostly decides how urgent a request is. */
@@ -130,7 +130,7 @@ export function cleanQuote(body: Record<string, unknown>): Quote | { error: stri
   };
 }
 
-// Hot, Warm or Cold: for Sam only, never shown to the trucker. Sam's rules (2026-12-21):
+// Hot, Warm or Cold: for the owner only, never shown to the trucker. the owner's rules (2026-12-21):
 // Hot = part number, or engine and year, AND the turbo is bad or the truck is down.
 // Cold = no real engine details, or it looks like spam. Everything else is Warm.
 export type Tier = "hot" | "warm" | "cold";
@@ -161,7 +161,7 @@ export function sourceSummary(q: Pick<Quote, "found" | "source">): string {
 
 const oneLine = (s: string) => s.replace(/[\r\n]+/g, " ").slice(0, 150);
 
-/** The email Sam gets for each request. Plain text, so nothing a visitor types can change how it looks. */
+/** The email the owner gets for each request. Plain text, so nothing a visitor types can change how it looks. */
 export function quoteEmail(q: Quote, when: string): { subject: string; text: string } {
   const tier = quoteTier(q);
   const utm = Object.entries(q.source.utm).map(([k, v]) => `${k}=${v}`).join(", ");

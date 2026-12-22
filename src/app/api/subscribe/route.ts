@@ -1,3 +1,4 @@
+import { isFormCheck, testSave } from "@/lib/form-check-server";
 import { cleanEmail, isBot } from "@/lib/forms";
 import { underDailyLimit } from "@/lib/limit";
 import { isFirstYearPlace, newsRecord } from "@/lib/news";
@@ -36,6 +37,11 @@ export async function POST(req: Request) {
 
   if (!storageReady()) {
     return Response.json({ ok: false, error: "Signups aren't switched on yet. Check back soon!" }, { status: 503 });
+  }
+
+  // Our own daily test: saved to a test spot, never to a list.
+  if (isFormCheck(req)) {
+    return Response.json({ ok: true, check: true, saved: await testSave({ email, items }).catch(() => false) });
   }
 
   try {

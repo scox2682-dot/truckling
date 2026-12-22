@@ -65,7 +65,7 @@ test("private numbers in the free-text boxes are caught", () => {
   assert.ok(!("error" in ok) && !hasPrivateInfo(quoteFreeText(ok)));
 });
 
-test("Sam's email shows the details and the source, on a one-line subject", () => {
+test("the owner's email shows the details and the source, on a one-line subject", () => {
   const q = cleanQuote({ ...good, engine: "X15\nBcc: x@y.z" });
   assert.ok(!("error" in q));
   const mail = quoteEmail(q, "Dec 21, 2026, 9:00 AM");
@@ -82,7 +82,7 @@ test("Sam's email shows the details and the source, on a one-line subject", () =
   assert.equal(sourceSummary({ found: "", source: { referrer: "", landing: "/", utm: {} } }), "source unknown");
 });
 
-test("requests are ranked Hot, Warm or Cold by Sam's rules", () => {
+test("requests are ranked Hot, Warm or Cold by the owner's rules", () => {
   const tier = (over: Record<string, unknown>) => {
     const q = cleanQuote({ ...good, ...over });
     assert.ok(!("error" in q), JSON.stringify(over));

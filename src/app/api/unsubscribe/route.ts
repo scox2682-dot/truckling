@@ -1,7 +1,7 @@
 import { cleanEmail } from "@/lib/forms";
 import { underDailyLimit } from "@/lib/limit";
 import { scramble } from "@/lib/mail";
-import { redis, redisConfig } from "@/lib/storage";
+import { addToTally, redis, redisConfig } from "@/lib/storage";
 
 /**
  * Takes someone off one list: deadline reminders, or with ?list=news, guides and updates.
@@ -9,7 +9,8 @@ import { redis, redisConfig } from "@/lib/storage";
  */
 export async function POST(req: Request) {
   const query = new URL(req.url).searchParams;
-  const key = query.get("list") === "news" ? "truckling:news" : "truckling:subscribers";
+  const news = query.get("list") === "news";
+  const key = news ? "truckling:news" : "truckling:subscribers";
   const token = query.get("t") ?? "";
   const typed = token ? null : cleanEmail((await req.json().catch(() => null))?.email);
   if (!typed && !/^[0-9a-f]{40}$/.test(token)) return Response.json({ ok: false }, { status: 400 });
@@ -17,7 +18,9 @@ export async function POST(req: Request) {
   try {
     if (typed && !(await underDailyLimit(req, "unsubscribe", 10))) return Response.json({ ok: false }, { status: 429 });
     const email = typed ?? (((await redis(["HKEYS", key])).result ?? []) as string[]).find((e) => scramble(e, "unsubscribe") === token);
-    if (email) await redis(["HDEL", key, email]);
+    const removed = email ? Number((await redis(["HDEL", key, email])).result) : 0;
+    // A plain daily count, and only when someone really left. No address is kept.
+    if (removed) await addToTally(news ? "news_left" : "reminders_left").catch(() => {});
   } catch {
     return Response.json({ ok: false }, { status: 500 });
   }

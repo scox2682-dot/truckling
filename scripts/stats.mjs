@@ -14,6 +14,9 @@ for (let i = 0; i < 30; i++) {
 console.log("Last 30 days:", totals);
 console.log("Deadline reminder signups:", await redis(["HLEN", "truckling:subscribers"]));
 console.log("Guides and updates subscribers:", await redis(["HLEN", "truckling:news"]));
+console.log("Left a list, last 30 days: updates " + (totals.news_left ?? 0) + ", reminders " + (totals.reminders_left ?? 0));
+const check = JSON.parse((await redis(["GET", "truckling:form-check"])) ?? "null");
+console.log("Daily form test: " + (check ? JSON.stringify(check) : "hasn't run yet"));
 console.log("Turbo list (old sign-up list):", (await redis(["HKEYS", "truckling:turbo-interest"])) ?? []);
 const quotes = ((await redis(["LRANGE", "truckling:quotes", 0, 19])) ?? []).map((m) => JSON.parse(m));
 console.log("Turbo quote requests, newest first (" + (await redis(["LLEN", "truckling:quotes"])) + " in all):");

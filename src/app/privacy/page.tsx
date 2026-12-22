@@ -54,7 +54,7 @@ export default function Privacy() {
           </li>
           <li>
             <strong>Feedback you send</strong> from the About page: your message, when you sent it, and your email and what
-            describes you if you choose to add them. Only Sam reads it, to improve Truckling and to write back if you
+            describes you if you choose to add them. Only we read it, to improve Truckling and to write back if you
             left an email. We keep it until it&apos;s no longer useful, or until you ask us to delete it. Please don&apos;t
             include Social Security numbers, PINs or passwords. If we spot one, we don&apos;t save the message.
           </li>
@@ -66,8 +66,9 @@ export default function Privacy() {
           </li>
           <li>
             <strong>Basic visit counts.</strong> We use Vercel&apos;s analytics to count visits, without cookies
-            and without tracking you across other sites. We also keep a plain tally of how often each tool gets used,
-            never who used it or what they typed.
+            and without tracking you across other sites. Links we share can carry a tag, like which email or post it was in, so
+            we can count visits from each one. The tag never says who you are. We also keep a plain tally of how often each tool gets used,
+            never who used it or what they typed. When someone leaves an email list, we add one to a daily count and keep no address.
           </li>
           {GA_ID && (
             <li>

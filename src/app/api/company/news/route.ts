@@ -24,8 +24,9 @@ export async function PUT(req: Request) {
   const body = await req.json().catch(() => null);
   const email = await emailOf(id);
   if (typeof body?.on !== "boolean" || !email) return reply({ ok: false }, 400);
-  if (!body.on) await redis(["HDEL", "truckling:news", email]);
-  else if (!(await isOn(email))) {
+  if (!body.on) {
+    if (Number((await redis(["HDEL", "truckling:news", email])).result)) await addToTally("news_left").catch(() => {});
+  } else if (!(await isOn(email))) {
     await saveRecord("news", newsRecord(email, "my-company"), email);
     await addToTally("news_signup").catch(() => {});
   }

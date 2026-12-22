@@ -5,13 +5,11 @@ export function isoDay(text: string): string {
   return new Date(`${text} UTC`).toISOString().slice(0, 10);
 }
 
-const founder = { "@type": "Person", name: site.founder };
 const publisher = {
   "@type": "Organization",
   name: site.name,
   url: site.url,
   logo: `${site.url}${site.mascots.badge.src}`,
-  founder,
 };
 
 export const homeData = {
@@ -41,7 +39,7 @@ export const articleData = (a: { title: string; description: string; path: strin
       url: `${site.url}${a.path}`,
       image: `${site.url}/opengraph-image.png`,
       dateModified: isoDay(a.lastVerified),
-      author: founder,
+      author: publisher,
       publisher,
     },
     {

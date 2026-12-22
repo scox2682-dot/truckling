@@ -108,7 +108,7 @@ export default function Home() {
         </div>
         <div className="container">
           <p className="question-more">
-            Don&apos;t see yours? <Link href="/guides">Look through all the guides</Link> or <Link href="/about#feedback">send me your question</Link>.
+            Don&apos;t see yours? <Link href="/guides">Look through all the guides</Link> or <Link href="/about#feedback">send us your question</Link>.
           </p>
         </div>
       </section>
@@ -126,7 +126,7 @@ export default function Home() {
             <li><strong>Private.</strong> We never ask for your SSN, USDOT PIN or passwords.</li>
             <li><strong>Honest.</strong> Every rule links back to the official source, so you can check us.</li>
           </ul>
-          <p><Link href="/about">Why I built this</Link></p>
+          <p><Link href="/about">Why we built this</Link></p>
         </div></div>
       </section>
     </>

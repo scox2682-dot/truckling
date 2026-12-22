@@ -7,10 +7,9 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Truckling turns federal trucking rules into step-by-step checklists, reminders and free tools. Built by Sam in Mesa, Arizona.",
+    "Truckling turns federal trucking rules into step-by-step checklists, reminders and free tools.",
 };
 
-// Sam's own words.
 export default function About() {
   return (
     <>
@@ -30,11 +29,10 @@ export default function About() {
 
         <h2>Who&apos;s behind it</h2>
         <p>
-          I&apos;m Sam, a business developer in Mesa, Arizona. I&apos;ve spent nearly a decade in B2B sales and
-          technology, and I&apos;m getting a heavy-duty turbo business, Melange Turbo, off the ground. Talking
-          with people in the industry, I kept hearing the same thing: the rules keep changing, and the tools
-          haven&apos;t caught up. So I built Truckling.
+          Truckling is a small, independent project based in {site.location}. It started with conversations with people
+          in trucking who kept saying the same thing: the rules keep changing, and the tools haven&apos;t caught up.
         </p>
+        <p>We also own Melange Turbo, a turbo business. When we mention it, we&apos;ll always say so.</p>
 
         <h2>What we promise</h2>
         <ul>
@@ -64,7 +62,7 @@ export default function About() {
           <h2>Help shape Truckling</h2>
           <p>
             Truckling is new, and it&apos;s being built with input from truckers like you. Spot something wrong? Wish a
-            tool existed? Have a question we haven&apos;t covered? Tell the dispatcher. I read every message. — Sam
+            tool existed? Have a question we haven&apos;t covered? Tell the dispatcher. We read every message.
           </p>
           <FeedbackForm />
         </section>

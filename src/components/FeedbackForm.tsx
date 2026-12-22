@@ -29,7 +29,7 @@ export default function FeedbackForm() {
         <Mascot pose="thumbsUp" size={110} decorative />
         <div>
           <h3>10-4, message received.</h3>
-          <p>Thanks for helping shape Truckling. If you left your email and asked a question, Sam can write back.</p>
+          <p>Thanks for helping shape Truckling. If you left your email and asked a question, we can write back.</p>
         </div>
       </div>
     );

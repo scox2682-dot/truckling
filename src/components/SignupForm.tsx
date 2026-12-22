@@ -18,10 +18,10 @@ const COPY = {
   },
   turbo: {
     title: "Want to know more?",
-    intro: "Leave your email and Sam will get in touch. Signing up doesn't commit you to anything.",
+    intro: "Leave your email and we'll get in touch. Signing up doesn't commit you to anything.",
     consent: "Yes, email me about Melange Turbo. I can ask to be removed anytime.",
     button: "Keep me posted",
-    done: "Sam will email you about the turbos. Want off the list? Just email us.",
+    done: "We'll email you about the turbos. Want off the list? Just email us.",
     stored: "We store your email for this list only. It's separate from deadline reminders.",
   },
 };

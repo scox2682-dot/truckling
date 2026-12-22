@@ -1,7 +1,9 @@
 import { hasPrivateInfo } from "@/lib/chat/logic";
+import { TEST_INBOX } from "@/lib/form-check";
+import { isFormCheck, testSave } from "@/lib/form-check-server";
 import { isBot } from "@/lib/forms";
 import { underDailyLimit } from "@/lib/limit";
-import { cleanQuote, fillSpeed, quoteFreeText } from "@/lib/quote";
+import { cleanQuote, fillSpeed, quoteFreeText, quoteTier } from "@/lib/quote";
 import { emailQuote, saveQuote } from "@/lib/quote-store";
 import { addToTally } from "@/lib/storage";
 
@@ -26,6 +28,13 @@ export async function POST(req: Request) {
     return fail("That looks like it has a Social Security number, PIN, password or card number in it. We didn't save it. Please take it out and send it again.", 400);
   }
 
+  // Our own daily test has now passed every check a real request does. It goes to a test spot and a test inbox instead.
+  if (isFormCheck(req)) {
+    const sample = { ...quote, at: new Date().toISOString(), tier: quoteTier(quote) };
+    const [ok, mail] = await Promise.allSettled([testSave(sample), emailQuote(sample, TEST_INBOX)]);
+    return Response.json({ ok: true, check: true, saved: ok.status === "fulfilled" && ok.value, emailed: mail.status === "fulfilled" });
+  }
+
   let saved;
   try {
     if (!(await underDailyLimit(req, "quote", DAILY_LIMIT))) return fail("That's all we can take from you today. Please email hello@trucklinghq.com instead.", 429);
@@ -34,7 +43,7 @@ export async function POST(req: Request) {
     console.error("quote save failed:", e instanceof Error ? e.message : "unknown");
     return fail("We couldn't send that just now. Try again in a minute, or email hello@trucklinghq.com.", 500);
   }
-  // Saved is what matters: if the email fails, Sam still sees it on the owner page.
+  // Saved is what matters: if the email fails, the owner still sees it on the owner page.
   await Promise.allSettled([
     emailQuote(saved).catch((e) => console.error("quote email failed:", e instanceof Error ? e.message : "unknown")),
     addToTally("quote_request"),
