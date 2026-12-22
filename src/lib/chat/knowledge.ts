@@ -145,4 +145,10 @@ export const starters: { question: string; answer: string; pages: string[] }[] =
       "Don't click anything yet. Be suspicious if it asks for your Social Security number or USDOT PIN, or threatens a fine if you don't answer within a day. Not sure? Type motus.dot.gov into your browser yourself, or call FMCSA at 1-800-832-5660.",
     pages: ["fmcsa-scam-emails"],
   },
+  {
+    question: "Is my turbo going bad?",
+    answer:
+      "It might be. Watch for lost power, a new noise, more smoke, oil use or leaks, or an engine running hot or burning extra fuel. Other parts can cause every one of those, so check the cheap stuff first. If the turbo is noisy or you think it's damaged, stop running the engine and call a mechanic.",
+    pages: ["turbo-warning-signs", "turbo-health"],
+  },
 ];

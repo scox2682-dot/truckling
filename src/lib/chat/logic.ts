@@ -1,6 +1,7 @@
 // The chat's rules. Pure functions, unit-tested in tests/chat.test.mts.
 import { biennialSchedule, monthName } from "../deadlines.ts";
 import { page, pages, starters, type Link, type Page } from "./knowledge.ts";
+import { turboReply } from "./turbo.ts";
 
 export type Reply = { answer: string; links: Link[]; kind: "answer" | "search" | "private" | "none" };
 
@@ -97,7 +98,9 @@ export function fixedReply(question: string): Reply | null {
   const date = biennialReply(question);
   if (date) return date;
   const s = starters.find((x) => plain(x.question) === plain(question));
-  return s ? { kind: "answer", answer: s.answer, links: linksFor(s.pages.map((id) => page(id)!)) } : null;
+  if (s) return { kind: "answer", answer: s.answer, links: linksFor(s.pages.map((id) => page(id)!)) };
+  const turbo = turboReply(question);
+  return turbo && { kind: "answer", ...turbo };
 }
 
 /** Links to our closest pages. Used with no AI, and whenever the AI can't be trusted or afforded. */
@@ -106,10 +109,11 @@ export function searchReply(question: string): Reply {
   if (found.length) return { kind: "search", answer: "Here's the closest I've got. Start with the first one.", links: linksFor(found) };
   return {
     kind: "none",
-    answer: "I don't have a page on that. I stick to trucking paperwork and deadlines. Try one of these, or ask it another way.",
+    answer: "I don't have a page on that. I know trucking paperwork, deadlines and turbo warning signs. Try one of these, or ask it another way.",
     links: [
       { label: "Startup checklist", url: "/start" },
       { label: "Deadline tracker", url: "/tracker" },
+      { label: "Turbo Health", url: "/turbo-health" },
       { label: "FMCSA contact center", url: "https://www.fmcsa.dot.gov/contact-us" },
     ],
   };
