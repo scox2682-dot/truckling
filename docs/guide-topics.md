@@ -1,6 +1,6 @@
 # Guide topics
 
-Status is one of: `todo`, `drafted`, `published`. Guides live in `src/content/guides.ts`.
+Status is one of: `todo`, `reserved`, `drafted`, `published`. Guides live in `src/content/guides.ts`.
 
 ## Rules for drafts
 
@@ -11,33 +11,35 @@ These rules win if a task's own instructions say something different.
 3. **Put the draft on a `guide/<slug>` branch and open a pull request.** The owner doesn't review on GitHub. End with a short message: the guide's title, what to double-check, and "Open your Truckling chat and say: show me the Friday guide." Don't ask the owner to merge, run commands or request indexing.
 4. **If an official page won't open** (fmcsa.dot.gov and motus.dot.gov often block automated visits), don't use memory or an unofficial site instead. Leave that fact out of the guide. List it in the pull request under "Still to check," with the page address.
 5. **Never name the owner** in the guide, branch, commits or pull request. No first or last name, city, email address or other personal details. Write "we" when the site speaks.
-6. Mark the topic `drafted` on the draft's branch. It becomes `published` when the guide goes live.
+6. **Skip any topic marked `reserved`.** It's being written by hand. Take the next `todo` topic.
+7. Mark the topic `drafted` on the draft's branch. It becomes `published` when the guide goes live.
 
 ## Write these next, in this order
 
-The order comes from a check of what people search for (Google Trends and Google's search suggestions, December 19, 2026). Work from the top. Answer the questions in the last column, because those are close to what people type.
+Order updated December 22, 2026. Work from the top, one guide a week. Answer the questions in the last column, because those are close to what people type.
 
 | # | Topic | Status | Questions to answer |
 |---|---|---|---|
-| 1 | MC number vs. DOT number: which do you need? | todo | What is an MC number? Do I need both? What does each cost? How do I apply? (Covers MC authority too) |
-| 2 | Who needs a DOT medical card? | todo | Do non-CDL drivers need one? What does the physical cover? How long does it last? |
-| 3 | Starting a box truck business: what you need | todo | Do I need a DOT number for a box truck? A CDL? What insurance and inspections? |
-| 4 | Drug and Alcohol Clearinghouse for owner-operators | todo | How do I register? What is a query? Do I have to check myself? What is a C/TPA? |
-| 5 | BOC-3: what it is and what it costs | todo | What does it mean? Who files it? How do I pick a process agent? |
-| 6 | Is this broker legit? How to check before you book | todo | How do I look up an MC number? What is double brokering? What are the warning signs? (Link to /lookup) |
-| 7 | CSA scores explained | todo | What do they mean? How do I look mine up? Do drivers have one? |
-| 8 | Detention pay: how it works | todo | What is it? Is there a law? How do I get paid? |
-| 9 | Hours of service and the short-haul exception | todo | What are the rules? Who can skip a logbook or ELD? |
-| 10 | Personal conveyance: what counts | todo | What are the rules? Is there a mileage limit? What are some examples? |
-| 11 | Form 2290 (heavy vehicle use tax) explained | todo | Who files? When is it due? What is Schedule 1? Searches peak in July and August, so publish by June. |
+| 1 | MC number vs. DOT number: which do you need? | todo | What is an MC number? Do I need both? What does each cost? How do I apply? Can you sell or buy an MC number? (Covers MC authority too) |
+| 2 | Starting a box truck business: what you need | todo | Do I need a DOT number for a box truck? A CDL? What insurance and inspections? |
+| 3 | Is it the turbo, or just the actuator? | reserved | What does the actuator do? What are the signs? What should be checked before buying a turbo? |
+| 4 | What it costs to start a trucking company, including insurance | todo | With one truck? Which costs come first? How much insurance do I need, and who files it? |
+| 5 | Leasing on, or your own authority? | todo | What is the difference? What does each cost? What are the signs of a lease-on scam? |
+| 6 | DOT number inactive or authority revoked: what to do | todo | Why did it happen? How do I get it back? |
+| 7 | Who needs a DOT medical card? | todo | Do non-CDL drivers need one? What does the physical cover? How long does it last? |
+| 8 | Is this broker legit, and what if they don't pay? | todo | How do I look up an MC number? What is double brokering? What are the warning signs? What can I do about an unpaid load? (Link to /lookup) |
+| 9 | BOC-3: what it is and what it costs | todo | What does it mean? Who files it? How do I pick a process agent? |
+| 10 | Drug and Alcohol Clearinghouse for owner-operators | todo | How do I register? What is a query? Do I have to check myself? What is a C/TPA? |
+| 11 | CSA scores explained | todo | What do they mean? How do I look mine up? Do drivers have one? |
+| 12 | Detention pay: how it works | todo | What is it? Is there a law? How do I get paid? |
+| 13 | Hours of service and the short-haul exception | todo | What are the rules? Who can skip a logbook or ELD? |
+| 14 | Personal conveyance: what counts | todo | What are the rules? Is there a mileage limit? What are some examples? |
+| 15 | Form 2290 (heavy vehicle use tax) explained | todo | Who files? When is it due? What is Schedule 1? Publish by June. |
 
 ## After those
 
 | Topic | Status | Questions to answer |
 |---|---|---|
-| DOT number inactive or authority revoked: what to do | todo | Why did it happen? How do I get it back? |
-| Insurance filings: what FMCSA needs to see | todo | How much do I need? Who files it? |
-| How much does it cost to start a trucking company? | todo | With one truck? Which costs come first? |
 | New entrant safety audit checklist | todo | What will they ask for? How do I upload it? |
 | Apportioned plates (IRP) explained | todo | Who needs them? What do they cost? How do I apply? |
 
@@ -62,7 +64,7 @@ The order comes from a check of what people search for (Google Trends and Google
 Few people search for these, or the site already covers them. Don't draft them.
 
 - What your USDOT number suffix means (covered in the checklist)
-- Double brokering on its own (part of topic 7)
+- Double brokering on its own (part of topic 8)
 - Fake registration sites on their own (belongs in the scam email guide)
 - Your first-year compliance calendar (the deadline tracker does this)
 - Rebuild vs. replace: what a turbo really costs
