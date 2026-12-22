@@ -25,8 +25,9 @@ test("the guides and updates list records what people agreed to", () => {
   assert.equal(r.consent, true);
   assert.equal(r.consentText, "Send me new guides and trucking updates (no spam, unsubscribe anytime).");
   assert.ok(Date.parse(r.signedUpAt));
-  const f = newsRecord("pat@example.com", "hotshot-guide");
+  const f = newsRecord("pat@example.com", "guide:hotshot-trucking");
   assert.equal(f.consentText, FIRST_YEAR_LABEL);
-  assert.equal(f.source, "hotshot-guide");
-  for (const bad of ["", "reminder-form", undefined, 5]) assert.equal(isFirstYearPlace(bad), false);
+  assert.equal(f.source, "guide:hotshot-trucking");
+  for (const ok of ["home-page", "start-page", "guide:mcs-150"]) assert.equal(isFirstYearPlace(ok), true);
+  for (const bad of ["", "reminder-form", "guide:", "guide:<b>", "x guide:mcs-150", undefined, 5]) assert.equal(isFirstYearPlace(bad), false);
 });

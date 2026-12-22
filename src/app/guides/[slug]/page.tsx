@@ -64,7 +64,8 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
               <ul>{g.related.map((r) => <li key={r.url}><Link href={r.url}>{r.label}</Link></li>)}</ul>
             </section>
           )}
-          {g.slug === "hotshot-trucking" && <FirstYearSignup from="hotshot-guide" />}
+          {/* Not on turbo guides: those send people to the quote form instead. */}
+          {kind !== "manufacturer" && <FirstYearSignup from={`guide:${g.slug}`} />}
           <section className="sources">
             <h2>{kind === "official" ? "Official sources" : "Where this comes from"}</h2>
             <ul>{g.sources.map((s) => <li key={s.url}><a href={s.url} target="_blank" rel="noopener noreferrer">{s.label}</a></li>)}</ul>
