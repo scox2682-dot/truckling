@@ -31,6 +31,14 @@ export const episodes: Episode[] = [
     cover: "/rocco/episode-3.jpg",
     story: "Rocco knocks on the gingerbread door. Her spell bounces off his safety vest. Then Granny finally tells him why she keeps the truckers.",
   },
+  {
+    number: 4,
+    title: "Christmas Morning",
+    link: "https://www.youtube.com/shorts/pqnEnuXbIf8",
+    uploaded: "December 23, 2026",
+    cover: "/rocco/episode-4.jpg",
+    story: "Granny wants her scroll back. Rocco promised a little girl he would be home for Christmas, and he is still on the clock.",
+  },
 ];
 
 /** The episode's video ID, or null if the link is empty or isn't a YouTube link. */
