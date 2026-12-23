@@ -39,5 +39,21 @@ export async function sendReminder(to: string, r: Reminder, opts: { once?: strin
   if (!res.ok) throw new Error(`Email error ${res.status}`);
 }
 
+/** The "click to confirm" email. Without an email key on your own computer, the link is printed instead. */
+export async function sendConfirm(to: string, mail: { subject: string; text: string }) {
+  if (!process.env.RESEND_API_KEY) {
+    if (process.env.NODE_ENV === "production") throw new Error("Email is not set up");
+    console.log(mail.text);
+    return;
+  }
+  const res = await fetch(`${process.env.RESEND_BASE_URL ?? "https://api.resend.com"}/emails`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ from: `${site.name} <signup@${site.domain}>`, to, reply_to: site.contactEmail, ...mail }),
+    cache: "no-store",
+  });
+  if (!res.ok) throw new Error(`Email error ${res.status}`);
+}
+
 /** The soonest real deadline, for the owner's test email. */
 export const sampleReminder = () => nextReminders(today()).reduce((a, b) => (b.days < a.days ? b : a));

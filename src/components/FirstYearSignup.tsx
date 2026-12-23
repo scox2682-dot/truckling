@@ -40,8 +40,8 @@ export default function FirstYearSignup({ from }: { from: FirstYearPlace }) {
       <div className="signup first-year card signup-done" role="status">
         <Mascot pose="thumbsUp" size={96} decorative />
         <div>
-          <h2>10-4, you&apos;re on the list.</h2>
-          <p>We&apos;ll email you when the next one is ready. Changed your mind? <a href="/unsubscribe">Unsubscribe</a> anytime.</p>
+          <h2>Almost done. Check your email.</h2>
+          <p>We sent you a link. Press it to finish, or you won&apos;t be added. Look in spam if you don&apos;t see it.</p>
         </div>
       </div>
     );

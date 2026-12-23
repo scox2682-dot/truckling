@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description: "What Truckling collects, why, and what we never ask for.",
 };
 
-const LAST_UPDATED = "December 21, 2026";
+const LAST_UPDATED = "December 23, 2026";
 
 export default function Privacy() {
   return (
@@ -25,6 +25,10 @@ export default function Privacy() {
 
         <h2>What we collect</h2>
         <ul>
+          <li>
+            <strong>Signing up takes one more click.</strong> We email you a link, and you&apos;re only added when you press the
+            button it opens. Until then we hold what you typed for up to 7 days, then it&apos;s deleted.
+          </li>
           <li>
             <strong>Your email address</strong>, only if you sign up for deadline reminders. We use it to send
             those reminders, and nothing else unless you also ask for new guides and updates. Every reminder has a link that takes you off the list and deletes your email

@@ -64,7 +64,8 @@ export default function SignupForm({ items = [], list = "reminders" }: { items?:
       <div className="signup card signup-done">
         <Mascot pose="thumbsUp" size={110} decorative />
         <div>
-          <h3>10-4, you&apos;re on the list.</h3>
+          <h3>Almost done. Check your email.</h3>
+          <p>We sent you a link. Press it to finish, or you won&apos;t be added. Look in spam if you don&apos;t see it.</p>
           <p>{copy.done}</p>
           {news && <p>We&apos;ll send you new guides and updates, too. You can <a href="/unsubscribe">unsubscribe</a> anytime.</p>}
         </div>
