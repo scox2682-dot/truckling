@@ -58,6 +58,11 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
               <a className="btn" href={g.action.url} target="_blank" rel="noopener noreferrer">{g.action.label} ↗</a>
             </p>
           )}
+          {g.callout && (
+            <aside className="notice">
+              <strong>{g.callout.title}</strong> {g.callout.text} <Link href={g.callout.url}>{g.callout.label} →</Link>
+            </aside>
+          )}
           {g.related && (
             <section>
               <h2>Next on Truckling</h2>

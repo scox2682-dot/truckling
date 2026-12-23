@@ -7,6 +7,7 @@ import { guideVideos, parseVideo } from "./videos.ts";
 
 export type Guide = Step & {
   related?: Source[]; // our own pages to read next
+  callout?: { title: string; text: string; label: string; url: string }; // a short box under the guide, to another page of ours
   sourceKind?: "manufacturer" | "broker"; // leave out when the sources are government or registration bodies
 };
 
@@ -253,6 +254,12 @@ export const guides: Guide[] = [
       },
     ],
     action: { label: "Apply in Motus (motus.dot.gov)", url: "https://motus.dot.gov/" },
+    callout: {
+      title: "Truck losing power?",
+      text: "A new noise or more smoke can point to the turbo, or to something cheaper. See the warning signs and what to check first.",
+      label: "Check the turbo warning signs",
+      url: "/turbo-health",
+    },
     related: [
       { label: "The full checklist, one step at a time", url: "/start" },
       { label: "Do I need a USDOT number?", url: "/guides/usdot-number" },
