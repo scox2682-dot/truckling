@@ -1,13 +1,12 @@
 // Written turbo answers, matched on common wordings. No AI. Every fact is on our turbo pages (content/turbo.ts,
 // the turbo warning signs guide and /turbo-health). Strict on purpose: an unclear question gets page links instead.
-import { page, starters, type Link } from "./knowledge.ts";
+import { starters, type Link } from "./knowledge.ts";
 
 type Answer = { answer: string; links: Link[] };
 
 const health: Link = { label: "Turbo Health", url: "/turbo-health" };
 const quote: Link = { label: "Ask for a turbo quote", url: "/turbo-health#quote" };
-const guide = (): Link => ({ label: page("turbo-warning-signs")!.title, url: page("turbo-warning-signs")!.url });
-const reply = (answer: string, ...links: Link[]): Answer => ({ answer, links: links.length ? links : [guide(), health] });
+const reply = (answer: string, ...links: Link[]): Answer => ({ answer, links: links.length ? links : [health] });
 
 const PARK = "If the turbo is noisy or you think it's damaged, stop running the engine and call a mechanic.";
 

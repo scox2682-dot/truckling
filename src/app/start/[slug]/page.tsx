@@ -73,6 +73,13 @@ export default async function StepPage({ params }: PageProps<"/start/[slug]">) {
             </p>
           )}
 
+          {step.related && (
+            <section>
+              <h2>Next on Truckling</h2>
+              <ul>{step.related.map((r) => <li key={r.url}><Link href={r.url}>{r.label}</Link></li>)}</ul>
+            </section>
+          )}
+
           <section className="sources">
             <h2>Official sources</h2>
             <ul>

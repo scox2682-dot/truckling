@@ -15,7 +15,7 @@ import { articleData, videoData } from "@/lib/seo";
 // Every guide is prerendered at build time, so a blocking route is fine here.
 export const instant = false;
 
-export const generateStaticParams = () => guides.map((g) => ({ slug: g.slug }));
+export const generateStaticParams = () => guides.filter((g) => !g.mergedInto).map((g) => ({ slug: g.slug }));
 
 export async function generateMetadata({ params }: PageProps<"/guides/[slug]">): Promise<Metadata> {
   const g = getGuide((await params).slug);

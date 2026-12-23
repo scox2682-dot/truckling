@@ -36,7 +36,6 @@ const KEYWORDS: Record<string, string> = {
   "motus-step-by-step": "motus login claim link sign in identity verification how",
   "motus-stuck": "motus stuck loading error frozen problem broken grayed greyed claim number paid payment inactive reactivate ticket manual review waiting months id check missed failed safety audit new entrant revoked out of service reapply",
   "set-up-with-brokers": "broker brokers didnt pay paid setup set up packet carrier onboarding load loads new authority age days w9 w-9 certificate insurance cargo highway factoring recourse quick pay unpaid owes money bond why wont turned down denied shippers double brokering",
-  "turbo-warning-signs": "turbo signs symptoms noise",
   "hotshot-trucking": "hotshot hot shot non cdl pickup dually gooseneck flatbed trailer 26000 26001 gvwr gcwr eld logs medical card",
   "dot-number-calls": "calls calling call called caller phone fmcsa real ringing nonstop spam robocall telemarketer solicitation stop block blowing up voicemail public do not call keep getting",
   "fmcsa-scam-emails": "scam fraud phishing fake email text letter suspicious real legit",
@@ -53,7 +52,7 @@ const toPage = (s: Step, base: string): Page => ({
 });
 
 export const pages: Page[] = [
-  ...guides.map((g) => toPage(g, "/guides")),
+  ...guides.filter((g) => !g.mergedInto).map((g) => toPage(g, "/guides")),
   ...steps.map((s) => toPage(s, "/start")),
   {
     id: "tracker",
@@ -100,11 +99,12 @@ export const pages: Page[] = [
     title: "Turbo Health",
     url: "/turbo-health",
     summary: "Is it the turbo, or something cheaper? What to check first.",
-    keywords: "turbo turbocharger smoke whistle power loss oil boost rebuild reman",
+    keywords: "turbo turbocharger smoke whistle power loss oil boost rebuild reman signs symptoms noise",
     text: [
       "A noisy or damaged turbo should be parked and looked at by a mechanic first.",
       ...signs.map((s) => `${s.title}: ${s.notice} Check first: ${s.checkFirst.join("; ")}.`),
       ...causes.map((c) => `${c.name}: ${c.text}`),
+      sectionText(guides.find((g) => g.slug === "turbo-warning-signs")!),
     ].join("\n"),
   },
   {
@@ -149,6 +149,6 @@ export const starters: { question: string; answer: string; pages: string[] }[] =
     question: "Is my turbo going bad?",
     answer:
       "It might be. Watch for lost power, a new noise, more smoke, oil use or leaks, or an engine running hot or burning extra fuel. Other parts can cause every one of those, so check the cheap stuff first. If the turbo is noisy or you think it's damaged, stop running the engine and call a mechanic.",
-    pages: ["turbo-warning-signs", "turbo-health"],
+    pages: ["turbo-health"],
   },
 ];

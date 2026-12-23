@@ -2,6 +2,8 @@
 // RULE: every fact here must be checked against an official page and logged in docs/verification-log.md.
 // When you re-check a step, update its lastVerified date.
 
+import { guides } from "./guides.ts";
+
 export type Source = { label: string; url: string };
 export type Section = {
   heading: string;
@@ -17,6 +19,7 @@ export type Step = {
   sections: Section[];
   action?: Source; // where you actually do it
   sources: Source[];
+  related?: { label: string; url: string }[];
   lastVerified: string;
 };
 
@@ -432,6 +435,17 @@ export const steps: Step[] = [
     lastVerified: VERIFIED,
   },
 ];
+
+// The first step and the old USDOT guide were two pages on one question. The step shows the fuller text.
+const usdot = guides.find((g) => g.slug === "usdot-number")!;
+Object.assign(steps[0], {
+  short: usdot.short,
+  radio: usdot.radio,
+  sections: usdot.sections,
+  sources: usdot.sources,
+  related: usdot.related?.filter((r) => !r.url.startsWith("/start/")),
+  lastVerified: usdot.lastVerified,
+});
 
 export function getStep(slug: string) {
   const i = steps.findIndex((s) => s.slug === slug);

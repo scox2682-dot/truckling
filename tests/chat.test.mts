@@ -21,7 +21,7 @@ test("questions land on the right page", () => {
     ["when is my mcs150 due", "mcs-150"], ["what does a process agent do", "boc-3"], ["how much is ucr for 4 trucks", "ucr-explained"],
     ["I got a weird email from fmcsa is it real", "fmcsa-scam-emails"], ["fuel tax due dates", "ifta-for-first-timers"], ["heavy vehicle use tax", "form-2290"],
     ["how much liability insurance do i need", "insurance-filings"], ["how long does mc authority take", "operating-authority"],
-    ["my turbo is whistling", "turbo-warning-signs"], ["clearinghouse query", "tracker"], ["do I need a dot number for my pickup", "do-i-need-a-usdot-number"],
+    ["my turbo is whistling", "turbo-health"], ["clearinghouse query", "tracker"], ["do I need a dot number for my pickup", "do-i-need-a-usdot-number"],
     ["what do the letters after my number mean", "usdot-number-suffixes"], ["motus wont let me claim my number", "motus-stuck"],
     ["I paid and motus is just loading", "motus-stuck"], ["my ID check is stuck in manual review", "motus-stuck"], ["we missed our new entrant safety audit and got shut down", "motus-stuck"], ["how do I sign in to motus", "motus-step-by-step"],
     ["who is rocco", "rocco"], ["why is everyone calling me", "dot-number-calls"], ["how do I stop all these calls after getting my dot number", "dot-number-calls"], ["fmcsa called me is it real", "dot-number-calls"],

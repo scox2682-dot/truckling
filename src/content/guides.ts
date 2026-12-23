@@ -7,6 +7,7 @@ import { guideVideos, parseVideo } from "./videos.ts";
 
 export type Guide = Step & {
   related?: Source[]; // our own pages to read next
+  mergedInto?: string; // this guide now lives on another page: its own address forwards there
   callout?: { title: string; text: string; label: string; url: string }; // a short box under the guide, to another page of ours
   sourceKind?: "manufacturer" | "broker"; // leave out when the sources are government or registration bodies
 };
@@ -69,6 +70,7 @@ export const guides: Guide[] = [
   },
   {
     slug: "usdot-number",
+    mergedInto: "/start/do-i-need-a-usdot-number",
     title: "Do I need a USDOT number?",
     short: "Most trucks over 10,000 pounds that work across state lines do. Here's how to tell, and what it costs.",
     radio: "Before we talk paperwork, tell me two things: how heavy is the rig, and where's the freight going?",
@@ -262,7 +264,7 @@ export const guides: Guide[] = [
     },
     related: [
       { label: "The full checklist, one step at a time", url: "/start" },
-      { label: "Do I need a USDOT number?", url: "/guides/usdot-number" },
+      { label: "Do I need a USDOT number?", url: "/start/do-i-need-a-usdot-number" },
       { label: "Motus, step by step", url: "/guides/motus-step-by-step" },
       { label: "IFTA for first-timers", url: "/guides/ifta-for-first-timers" },
     ],
@@ -1035,6 +1037,7 @@ export const guides: Guide[] = [
   },
   {
     slug: "turbo-warning-signs",
+    mergedInto: "/turbo-health",
     title: "Heavy-duty turbo warning signs",
     short: "Five signs to take seriously, and the cheaper things to check first.",
     radio: "Hear a new noise up front? Don't talk yourself into one more load. Let's take a look.",

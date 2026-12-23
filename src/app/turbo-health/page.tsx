@@ -5,7 +5,10 @@ import Mascot from "@/components/Mascot";
 import QuoteForm from "@/components/QuoteForm";
 import VideoSlot from "@/components/VideoSlot";
 import { causes, lastVerified, options, signs, sources } from "@/content/turbo";
+import { getGuide } from "@/content/guides";
 import { articleData } from "@/lib/seo";
+
+const mechanic = getGuide("turbo-warning-signs")!.sections.find((s) => s.heading === "What to tell your mechanic")!;
 
 export const metadata: Metadata = {
   title: "Turbo Health: signs of a failing truck turbo",
@@ -68,6 +71,9 @@ export default function TurboHealth() {
             <li><strong>Go easy when it&apos;s cold.</strong> Give the oil time to reach the turbo before you get on it.</li>
           </ul>
           <p>Your engine manual wins if it says something different.</p>
+
+          <h2>{mechanic.heading}</h2>
+          <ul>{mechanic.bullets!.map((b) => <li key={b}>{b}</li>)}</ul>
 
           <h2>Rebuild or replace?</h2>
           <p>First, be sure it&apos;s the turbo. Then you&apos;ve got three choices.</p>

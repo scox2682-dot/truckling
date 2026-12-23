@@ -7,9 +7,9 @@ import { isoDay } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    ...["", "/start", "/tracker", "/lookup", "/which-brokers", "/guides", "/rocco", "/about", "/privacy", "/disclaimer"].map((p) => ({ url: `${site.url}${p}` })),
+    ...["", "/start", "/tracker", "/lookup", "/which-brokers", "/tools", "/guides", "/rocco", "/about", "/privacy", "/disclaimer"].map((p) => ({ url: `${site.url}${p}` })),
     { url: `${site.url}/turbo-health`, lastModified: isoDay(turboVerified) },
-    ...guides.map((g) => ({ url: `${site.url}/guides/${g.slug}`, lastModified: isoDay(g.lastVerified) })),
+    ...guides.filter((g) => !g.mergedInto).map((g) => ({ url: `${site.url}/guides/${g.slug}`, lastModified: isoDay(g.lastVerified) })),
     ...steps.map((s) => ({ url: `${site.url}/start/${s.slug}`, lastModified: isoDay(s.lastVerified) })),
   ];
 }
