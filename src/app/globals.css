@@ -84,7 +84,7 @@ img { max-width: 100%; height: auto; }
 .hero-lede { font-size: 1.15rem; max-width: 36em; }
 .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
 .speech { background: var(--white); border-radius: var(--radius); padding: 14px 18px; box-shadow: var(--shadow); position: relative; font-style: italic; max-width: 22em; }
-@media (max-width: 759px) { .hero { padding: 28px 0; } .hero-art { display: none; } }
+@media (max-width: 759px) { .hero { padding: 28px 0; } .hero-art { display: none; } .hero-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .hero-actions .btn { text-align: center; justify-content: center; padding-left: 10px; padding-right: 10px; } }
 @media (min-width: 760px) {
   .hero .container { grid-template-columns: 1.4fr 1fr; }
   .hero-art { justify-self: center; text-align: center; }
@@ -102,7 +102,7 @@ img { max-width: 100%; height: auto; }
 
 /* Home page questions */
 .question-groups { display: grid; gap: 28px 20px; }
-@media (min-width: 900px) { .question-groups { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 900px) { .question-groups { grid-template-columns: repeat(2, 1fr); } }
 .question-group { scroll-margin-top: 120px; }
 .question-group h2 { margin-top: 0; }
 .question-group ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
