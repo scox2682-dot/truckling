@@ -23,7 +23,7 @@ export default function TurboHealth() {
       <section className="page-head">
         <div className="container head-with-art">
           <div>
-            <h1>Turbo Health</h1>
+            <h1>Signs of a failing truck turbo</h1>
             <p>Your truck sounds different, or it&apos;s lost its pull. Let&apos;s figure out if it&apos;s the turbo before you spend money on one.</p>
             <p><a className="btn" href="#quote">Need a turbo? Get a quote</a></p>
             <p className="verified">Last verified against manufacturer sources: {lastVerified}</p>

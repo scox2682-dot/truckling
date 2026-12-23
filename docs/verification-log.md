@@ -217,3 +217,7 @@ Re-checked against the live pages on December 19, 2026. fmcsa.dot.gov's copy of 
 - Exact IFTA license/decal fees (set by each state).
 - Form 2290 tax amounts by weight (we link to the IRS instead).
 - Whether FMCSA's process-agent page wording about "when all URS provisions are implemented" still applies under Motus.
+
+## Recheck, December 23, 2026: UCR and IFTA (no changes needed)
+- UCR fees, deadline, who must register, which vehicles count, non-participating states and help line: match plan.ucr.gov (fee brackets, do I need to register, FAQ, participating states, December 2026 Dispatch). The Federal Register notice did not load this time.
+- IFTA qualified vehicle, members, due dates, records, renewal and grace period, penalty, recreational vehicle exclusion: match iftach.org (Carrier Information, 2027 Renewal Grace Period memo, Procedures Manual, Articles of Agreement). Arizona's fees were not rechecked (azdot.gov refused the page).

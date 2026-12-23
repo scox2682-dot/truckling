@@ -16,7 +16,7 @@ export default function LookupPage() {
       <section className="page-head">
         <div className="container head-with-art">
           <div>
-            <h1>DOT / MC lookup</h1>
+            <h1>Free USDOT and MC number lookup</h1>
             <p>Got a number? Let&apos;s run it. See who they are, whether their authority is active, and what insurance is on file.</p>
             <p className="verified">Data definitions last verified against official sources: December 18, 2026</p>
           </div>
