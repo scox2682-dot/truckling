@@ -2,9 +2,9 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { linkRedirects, socialName, socialVisit } from "../src/lib/social.ts";
 
-test("each short link lands on the start page and is counted", () => {
+test("each short link lands on its page and is counted", () => {
   for (const r of linkRedirects()) {
-    assert.match(r.destination, /^\/start\?/);
+    assert.match(r.destination, r.source === "/turbo" ? /^\/turbo-health\?/ : /^\/start\?/);
     assert.ok(socialVisit(r.destination.slice(r.destination.indexOf("?"))), r.source);
   }
   assert.equal(socialVisit("?utm_source=tiktok&utm_medium=ad"), "tiktok-ad");

@@ -8,17 +8,18 @@ export const ACCOUNTS = [
   { name: "Facebook", url: "https://www.facebook.com/profile.php?id=61596272445546" },
 ] as const;
 
-/** Short address, then the account it belongs to and how it was shared. "tt" is for TikTok ads. */
+/** Short address, then where it was shared and how. "tt" is for TikTok ads, "turbo" is shown in turbo videos. Most land on /start. */
 export const LINKS = [
   { path: "tiktok", source: "tiktok", medium: "bio" },
   { path: "tt", source: "tiktok", medium: "ad" },
   { path: "instagram", source: "instagram", medium: "bio" },
   { path: "youtube", source: "youtube", medium: "bio" },
   { path: "facebook", source: "facebook", medium: "bio" },
+  { path: "turbo", source: "video", medium: "turbo", to: "/turbo-health" },
 ] as const;
 
 export const linkRedirects = () =>
-  LINKS.map((l) => ({ source: "/" + l.path, destination: `/start?utm_source=${l.source}&utm_medium=${l.medium}`, permanent: false }));
+  LINKS.map((l) => ({ source: "/" + l.path, destination: `${"to" in l ? l.to : "/start"}?utm_source=${l.source}&utm_medium=${l.medium}`, permanent: false }));
 
 /** The name a visit is counted under, like "tiktok-bio". Only our own links are accepted. */
 export const socialName = (v: string | null) => (v && LINKS.some((l) => `${l.source}-${l.medium}` === v) ? v : null);
