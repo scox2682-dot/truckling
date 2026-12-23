@@ -1,5 +1,7 @@
 # Guide topics
 
+**Read [strategy.md](strategy.md) first.** It has the goals, in order, that every guide should help.
+
 Status is one of: `todo`, `reserved`, `drafted`, `published`. Guides live in `src/content/guides.ts`.
 
 ## Rules for drafts
