@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import AdSlot from "@/components/AdSlot";
 import JsonLd from "@/components/JsonLd";
 import Mascot from "@/components/Mascot";
-import QuoteForm from "@/components/QuoteForm";
+import MelangeQuoteButton from "@/components/MelangeQuoteButton";
 import VideoSlot from "@/components/VideoSlot";
 import { causes, lastVerified, options, signs, sources } from "@/content/turbo";
 import { getGuide } from "@/content/guides";
@@ -25,7 +25,8 @@ export default function TurboHealth() {
           <div>
             <h1>Signs of a failing truck turbo</h1>
             <p>Your truck sounds different, or it&apos;s lost its pull. Let&apos;s figure out if it&apos;s the turbo before you spend money on one.</p>
-            <p><a className="btn" href="#quote">Need a turbo? Get a quote</a></p>
+            <p><MelangeQuoteButton /></p>
+            <p className="fine-muted">Opens Melange Turbo, which has the same owner as Truckling.</p>
             <p className="verified">Last verified against manufacturer sources: {lastVerified}</p>
           </div>
           <Mascot pose="wink" size={170} className="head-art" decorative />
@@ -104,7 +105,8 @@ export default function TurboHealth() {
             we&apos;ll get back to you with a price. The guides on this site stay free whether you buy or not.
           </p>
           <p>Prices come by quote only. We don&apos;t take payment on this site.</p>
-          <QuoteForm />
+          <p><MelangeQuoteButton /></p>
+          <p className="fine-muted">The button opens melangeturbo.com. Melange Turbo has the same owner as Truckling.</p>
         </section>
 
         <div className="prose sources">
