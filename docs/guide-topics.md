@@ -22,7 +22,7 @@ Order updated December 22, 2026. Work from the top, one guide a week. Answer the
 
 | # | Topic | Status | Questions to answer |
 |---|---|---|---|
-| 1 | MC number vs. DOT number: which do you need? | todo | What is an MC number? Do I need both? What does each cost? How do I apply? Can you sell or buy an MC number? (Covers MC authority too) |
+| 1 | MC number vs. DOT number: which do you need? | drafted | What is an MC number? Do I need both? What does each cost? How do I apply? Can you sell or buy an MC number? (Covers MC authority too) |
 | 2 | Starting a box truck business: what you need | todo | Do I need a DOT number for a box truck? A CDL? What insurance and inspections? |
 | 3 | Is it the turbo, or just the actuator? | reserved | What does the actuator do? What are the signs? What should be checked before buying a turbo? |
 | 4 | What it costs to start a trucking company, including insurance | todo | With one truck? Which costs come first? How much insurance do I need, and who files it? |
