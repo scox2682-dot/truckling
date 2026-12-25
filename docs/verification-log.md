@@ -3,6 +3,23 @@
 Every fact on the checklist pages was checked against an official page on the date shown.
 If a fact isn't here, it isn't on the site.
 
+## Checked December 25, 2026
+
+### Guide: MC number vs. DOT number: which do you need?
+Pages were read through a fetching tool that served saved copies taken between November 10 and December 24, 2026.
+- Who needs operating authority (interstate, for pay, regulated cargo owned by others or arranging it, or passengers; USDOT number also needed); not required for private carriers, exempt-commodity-only carriers, or commercial-zone-only carriers; "MC," "FF" or "MX"; $300 per authority, separate fee for each kind, no refunds: fmcsa.dot.gov/registration/get-mc-number-authority-operate (no date shown; parts still mention the old URS, so the guide's how-to-apply step follows the newer FAQ below).
+- New applicants begin in Motus with a credit card; existing USDOT holders use the OP-1 series; $300 per authority, non-refundable: FMCSA FAQ "How do I get operating authority (MC number)?" (updated May 20, 2023).
+- No charge for a USDOT number: FMCSA FAQ "Who needs to get a USDOT number?" (updated May 20, 2023).
+- Weight test and interstate requirement: fmcsa.dot.gov/registration/do-i-need-usdot-number (updated September 3, 2025).
+- Private carrier hauls its own cargo, needs a USDOT number but not an MC number: FMCSA FAQ "What is a private motor carrier?" (updated May 26, 2023).
+- Can't operate until the certificate or permit is issued, applying isn't enough; another $300 to change type after grant, no fee while pending: AskFMCSA page 6 (answers updated May 24 and May 26, 2023).
+- Leasing your services to another carrier while waiting, under 49 CFR 376.11: AskFMCSA page 7 (answer updated May 23, 2023).
+- Motus still issues MC/MX/FF docket numbers, one per new authority, randomized; existing numbers don't change: "Changes to FMCSA Registrations in Motus" page (updated May 18, 2026) and fact sheet PDF (May 2026).
+- USDOT number belongs to the same legal person forever, can't be sold, transferred, rented or leased; authority can't be sold, leased or rented; transfers recorded only in legitimate corporate transactions; inactivation and revocation: FMCSA FAQ "Can I sell my USDOT or MC number?" (updated March 13, 2026) and FMCSA bulletin (March 19, 2026).
+- Transfers in a merger or acquisition reported by both parties through an Ask FMCSA ticket: FMCSA FAQ on operating authority ownership changes (updated May 22, 2023).
+- Left out: how long authority takes to be granted (the "25 business days" answer came back only in a summary, and the older page says "20-25 business days" for URS). The checklist step keeps its December 18 wording.
+- Not reopened today: FMCSA's "Cost of operating authority" FAQ and the operating authority AskFMCSA topic page (the fetch was refused). The same facts were confirmed on the pages above.
+
 ## Checked December 19, 2026
 
 ### Tool: Which brokers will take me?

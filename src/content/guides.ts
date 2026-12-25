@@ -470,6 +470,103 @@ export const guides: Guide[] = [
     lastVerified: "December 20, 2026",
   },
   {
+    slug: "mc-vs-dot-number",
+    title: "MC number vs. DOT number: which do you need?",
+    short: "Your USDOT number says who you are. Your MC number lets you haul other people's freight for pay. Most new carriers need both.",
+    radio: "Quick question before we file anything: whose freight is on that trailer, and who's paying you to move it?",
+    sections: [
+      {
+        heading: "The short answer",
+        paragraphs: [
+          "If you haul other people's freight for pay across state lines, you need both: a USDOT number and operating authority, which most people call an MC number.",
+          "If you only haul your own goods, you need the USDOT number but not the MC number.",
+        ],
+      },
+      {
+        heading: "What each one is",
+        bullets: [
+          "USDOT number: your company's ID with FMCSA. Companies hauling cargo or passengers across state lines need one when they run a vehicle that meets FMCSA's tests, like 10,001 pounds or more. The checklist step below walks through the tests.",
+          "MC number: the docket number that comes with your operating authority. Authority is what lets you work for hire. FMCSA uses MC for most carriers, plus MX and FF for some other types.",
+        ],
+      },
+      {
+        heading: "Who needs an MC number",
+        paragraphs: ["FMCSA says you need operating authority, on top of a USDOT number, if you work across state lines for a fee or other pay and you:"],
+        bullets: [
+          "Haul federally regulated freight that belongs to someone else, or arrange for it to be hauled.",
+          "Carry passengers.",
+        ],
+      },
+      {
+        heading: "Who doesn't",
+        bullets: [
+          "Private carriers: a business hauling its own cargo, like a contractor moving its own materials. A USDOT number is still required.",
+          "For-hire carriers that haul only exempt commodities.",
+          "Carriers that run only inside a federally designated commercial zone.",
+        ],
+        paragraphs: [
+          "Not sure if your freight is exempt? Check with FMCSA before you skip the authority.",
+        ],
+      },
+      {
+        heading: "What each costs",
+        table: {
+          head: ["", "Cost"],
+          rows: [
+            ["USDOT number", "Free"],
+            ["Operating authority (MC number)", "$300 for each type of authority, not refundable"],
+          ],
+        },
+        paragraphs: [
+          "Pick your authority type carefully. FMCSA says that once an authority is granted, switching to a different type means paying another $300. If it's still pending, you can ask to change it at no extra cost.",
+        ],
+      },
+      {
+        heading: "How to apply",
+        paragraphs: [
+          "Brand new? Start in Motus at motus.dot.gov. You'll apply for your USDOT number and your authority there, and you'll need a credit card.",
+          "Already have a USDOT number? FMCSA points you to the OP-1 series forms.",
+          "Motus gives each new authority its own docket number, and new numbers are randomized to fight fraud. Numbers people already have don't change.",
+        ],
+      },
+      {
+        heading: "Don't run before it's active",
+        paragraphs: [
+          "Applying isn't enough. FMCSA says you can't operate for hire until your authority has actually been issued.",
+          "Want to start earning while you wait? FMCSA says you can lease your services to a carrier that already has authority and run under theirs, following the federal leasing rules.",
+        ],
+      },
+      {
+        heading: "Can I buy or sell an MC number?",
+        paragraphs: [
+          "No. FMCSA says a USDOT number belongs to the same company forever and can't be sold, transferred, rented or leased. Authority can't be sold, leased or rented either.",
+          "If someone online offers an \"aged MC\" for sale, walk away. FMCSA says it will move to shut down a USDOT number used by anyone other than its owner, and revoke the authority that goes with it.",
+          "There is one real exception: a legitimate merger or purchase of a whole company. In that case FMCSA may record a transfer of authority, and both companies send it the details through an Ask FMCSA ticket.",
+        ],
+      },
+    ],
+    action: { label: "Apply in Motus (motus.dot.gov)", url: "https://motus.dot.gov/" },
+    related: [
+      { label: "Checklist step: Get operating authority (MC number)", url: "/start/operating-authority" },
+      { label: "Checklist step: Do I need a USDOT number?", url: "/start/do-i-need-a-usdot-number" },
+      { label: "Motus, step by step", url: "/guides/motus-step-by-step" },
+      { label: "Track your dates in the deadline tracker", url: "/tracker" },
+    ],
+    sources: [
+      { label: "FMCSA: Get operating authority (docket number)", url: "https://www.fmcsa.dot.gov/registration/get-mc-number-authority-operate" },
+      { label: "FMCSA: How do I get operating authority (MC number)?", url: "https://www.fmcsa.dot.gov/faq/how-do-i-get-operating-authority-mc-number" },
+      { label: "FMCSA: Who needs to get a USDOT number?", url: "https://www.fmcsa.dot.gov/faq/who-needs-get-usdot-number" },
+      { label: "FMCSA: Do I need a USDOT number?", url: "https://www.fmcsa.dot.gov/registration/do-i-need-usdot-number" },
+      { label: "FMCSA: What is a private motor carrier?", url: "https://www.fmcsa.dot.gov/faq/what-private-motor-carrier" },
+      { label: "FMCSA: Registration FAQs (AskFMCSA)", url: "https://www.fmcsa.dot.gov/registration/ask-fmcsa?page=6" },
+      { label: "FMCSA: Changes to FMCSA registrations in Motus", url: "https://www.fmcsa.dot.gov/registration/changes-fmcsa-registrations-motus" },
+      { label: "FMCSA: Can I sell my USDOT or MC number?", url: "https://www.fmcsa.dot.gov/faq/can-i-sell-my-usdot-or-mc-ie-operating-authority" },
+      { label: "FMCSA: Do not sell, purchase or lease USDOT or MC numbers", url: "https://www.fmcsa.dot.gov/newsroom/do-not-sell-purchase-or-lease-usdot-or-mc-numbers" },
+      { label: "FMCSA: Notifying FMCSA of an authority ownership change", url: "https://www.fmcsa.dot.gov/faq/how-do-i-notify-fmcsa-my-operating-authority-oa-ownership-change" },
+    ],
+    lastVerified: "December 25, 2026",
+  },
+  {
     slug: "ucr-explained",
     title: "UCR explained: who needs it and what it costs",
     short: "A yearly registration for anyone running trucks across state lines. 2027 starts at $55.",
