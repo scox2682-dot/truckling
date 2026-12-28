@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import FirstYearSignup from "@/components/FirstYearSignup";
 import JsonLd from "@/components/JsonLd";
 import Mascot from "@/components/Mascot";
 import VideoSlot from "@/components/VideoSlot";
-import { episodes } from "@/content/rocco";
 import { homeData } from "@/lib/seo";
 
 // Google Search Console's ownership tag. Shows up only when the code is set.
@@ -42,7 +40,6 @@ const cards: { id: string; title: string; main: [string, string]; links: [string
 ];
 
 export default function Home() {
-  const rocco = episodes[episodes.length - 1];
   return (
     <>
       <JsonLd data={homeData} />
@@ -79,13 +76,6 @@ export default function Home() {
       </section>
 
       <div className="container"><FirstYearSignup from="home-page" /></div>
-
-      <div className="container">
-        <Link href="/rocco" className="rocco-strip">
-          <Image src={episodes[0].cover} alt="" width={56} height={100} />
-          <span><strong>Here from Rocco?</strong> Watch episode {rocco.number} →</span>
-        </Link>
-      </div>
 
       <div className="container"><VideoSlot placement="home" /></div>
 

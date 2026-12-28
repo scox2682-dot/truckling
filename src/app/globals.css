@@ -245,10 +245,6 @@ legend { font-weight: 700; margin-bottom: 8px; }
 .episode .video { width: min(300px, 100%); }
 .episode h2 { margin-top: 0; }
 @media (min-width: 760px) { .episode { grid-template-columns: 300px 1fr; gap: 36px; align-items: center; justify-items: start; max-width: 780px; } }
-.rocco-strip { display: flex; align-items: center; gap: 14px; margin-top: 20px; padding: 10px 16px 10px 10px; background: var(--teal-dark); color: var(--white); border-radius: var(--radius); text-decoration: none; }
-.rocco-strip:hover { background: var(--teal); color: var(--white); }
-.rocco-strip img { width: 56px; height: 56px; object-fit: cover; object-position: 50% 92%; border-radius: 10px; flex: none; }
-.rocco-strip strong { display: block; }
 
 /* Turbo Health */
 .turbo .card ul { margin: 0; padding-left: 1.2em; }
