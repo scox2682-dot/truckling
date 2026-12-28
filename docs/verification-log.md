@@ -3,6 +3,13 @@
 Every fact on the checklist pages was checked against an official page on the date shown.
 If a fact isn't here, it isn't on the site.
 
+## Checked December 27, 2026
+
+### Guide: MC number vs. DOT number, reviewed on the live pages
+- fmcsa.dot.gov/registration/get-mc-number-authority-operate now returns "page not found". Replaced by FMCSA FAQs "What is Operating Authority (MC number) and who needs it?" and "What is the cost for obtaining operating authority?" (updated May 20, 2023).
+- Typically granted within 25 business days, longer with extra review: AskFMCSA page 7, read live.
+- Sale and purchase rules rewritten to match the live FAQ "Can I sell my USDOT# or MC#?": sole proprietors, corporations, transfers, equipment leasing.
+
 ## Checked December 25, 2026
 
 ### Guide: MC number vs. DOT number: which do you need?
