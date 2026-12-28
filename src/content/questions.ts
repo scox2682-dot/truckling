@@ -8,6 +8,7 @@ export const groups: { id: string; title: string; questions: { q: string; hint: 
       { q: "How do I start a trucking company?", hint: "The whole list, one step at a time.", href: "/start" },
       { q: "Do I need a USDOT number?", hint: "It depends on weight and where you drive. It's free.", href: "/start/do-i-need-a-usdot-number" },
       { q: "How do I get an MC number?", hint: "Who needs one, what it costs and how long it takes.", href: "/start/operating-authority" },
+      { q: "MC number or DOT number: do I need both?", hint: "What each one is, what each costs, and why you can't buy an MC.", href: "/guides/mc-vs-dot-number" },
       { q: "What do I need for hotshot?", hint: "CDL or not, plus insurance and what to carry.", href: "/guides/hotshot-trucking" },
       { q: "How much insurance do I need?", hint: "The federal minimums, and who files the proof.", href: "/start/insurance-filings" },
       { q: "Which brokers will take me?", hint: "Enter how long you've had authority and see where you stand.", href: "/which-brokers" },
