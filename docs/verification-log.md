@@ -226,6 +226,13 @@ Re-checked against the live pages on December 19, 2026. fmcsa.dot.gov's copy of 
 - More than 90% oil-related: Garrett, "Why do turbochargers fail?"
 - "What to tell your mechanic" is general advice, not a sourced claim.
 
+## Search pages, December 29, 2026 (new lines only; the rest of each page was not rechecked)
+- BMC-91 and BMC-91X meanings and 30-day cancellation notice: 49 CFR 387.311 and 387.313.
+- Cargo insurance not required for property carriers, required for household goods: fmcsa.dot.gov/registration/types-operating-authority.
+- Insurers keep their own BMC forms; 25 business days and vetting: AskFMCSA pages 6 and 7.
+- Who doesn't need authority: AskFMCSA operating authority topic.
+- Left out: what a carrier still needing 2026 UCR should do (not checked).
+
 ## Could NOT verify (left off the site)
 - USDOT number guide: any penalty for running without a USDOT number (no FMCSA page we opened states one); FMCSA's USDOT Wizard page itself (not opened, only the "Find Out Now" button that links to it).
 - UCR: fines for not registering (set by each state); whether the pending court challenge to the 2027 fees will change anything. The UCR Plan home page still listed the 2026 amounts in its 2027 fee box on December 18, 2026. The guide follows the fee page and the Federal Register.

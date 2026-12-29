@@ -263,6 +263,8 @@ export const guides: Guide[] = [
       url: "/turbo-health",
     },
     related: [
+      { label: "Get your trucking authority", url: "/start/operating-authority" },
+      { label: "BMC-91 insurance filing", url: "/start/insurance-filings" },
       { label: "The full checklist, one step at a time", url: "/start" },
       { label: "Do I need a USDOT number?", url: "/start/do-i-need-a-usdot-number" },
       { label: "Motus, step by step", url: "/guides/motus-step-by-step" },
@@ -453,6 +455,8 @@ export const guides: Guide[] = [
       },
     ],
     related: [
+      { label: "Get your trucking authority", url: "/start/operating-authority" },
+      { label: "BMC-91 insurance filing", url: "/start/insurance-filings" },
       { label: "Look up a broker by USDOT or MC number", url: "/lookup" },
       { label: "Is this FMCSA email a scam?", url: "/guides/fmcsa-scam-emails" },
       { label: "How do I get set up with brokers?", url: "/guides/set-up-with-brokers" },
@@ -550,6 +554,7 @@ export const guides: Guide[] = [
     ],
     action: { label: "Apply in Motus (motus.dot.gov)", url: "https://motus.dot.gov/" },
     related: [
+      { label: "BMC-91 insurance filing", url: "/start/insurance-filings" },
       { label: "Checklist step: Get operating authority (MC number)", url: "/start/operating-authority" },
       { label: "Checklist step: Do I need a USDOT number?", url: "/start/do-i-need-a-usdot-number" },
       { label: "Motus, step by step", url: "/guides/motus-step-by-step" },
@@ -575,13 +580,14 @@ export const guides: Guide[] = [
     slug: "ucr-explained",
     title: "UCR explained: who needs it and what it costs",
     short: "A yearly registration for anyone running trucks across state lines. 2027 starts at $55.",
-    radio: "New year, new UCR. Get it done before the ball drops and it's off your plate.",
+    searchTitle: "UCR Registration 2027: Who Needs It and What It Costs",
+    radio: "New year, new UCR. Not done yet? Get it off your plate.",
     sections: [
       {
         heading: "The short answer",
         paragraphs: [
           "If you haul across state lines, plan on registering for UCR every year. It stands for Unified Carrier Registration. For 2027, it costs $55 if you run up to two vehicles, and more for bigger fleets.",
-          "Register and pay before January 1, 2027. The 2027 registration is open now at ucr.gov.",
+          "The 2027 registration is open at ucr.gov, and it's due before January 1, 2027. Haven't done it yet? Do it before your next run.",
         ],
       },
       {

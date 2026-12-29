@@ -15,6 +15,8 @@ export type Step = {
   slug: string;
   title: string;
   short: string;
+  searchTitle?: string; // the title search results show, when it should differ from the heading
+  searchDescription?: string;
   radio: string; // the dispatcher's one-liner
   sections: Section[];
   action?: Source; // where you actually do it
@@ -115,8 +117,24 @@ export const steps: Step[] = [
     slug: "operating-authority",
     title: "Get operating authority (MC number)",
     short: "Hauling for pay across state lines? You need authority, not just a USDOT number.",
+    searchTitle: "How to Get Your Trucking Authority (MC Number)",
+    searchDescription: "What it costs, how long it takes, and the steps in order: Motus, the $300 fee, BOC-3 and insurance.",
     radio: "USDOT number says who you are. Authority says you're allowed to haul for hire. You want both.",
     sections: [
+      {
+        heading: "The steps, in order",
+        table: {
+          head: ["Step", "What to do"],
+          rows: [
+            ["1", "Get insurance quotes before you pay any fees."],
+            ["2", "Set up your Motus account and pass the ID check."],
+            ["3", "Apply for your USDOT number and authority. It's $300 for each type of authority, and you don't get it back."],
+            ["4", "Have a process agent file your BOC-3."],
+            ["5", "Have your insurance company file your proof of insurance."],
+            ["6", "Wait until FMCSA's records show your authority as granted. Don't haul for hire across state lines before that."],
+          ],
+        },
+      },
       {
         heading: "Who needs it",
         paragraphs: ["You need operating authority, on top of a USDOT number, if you:"],
@@ -124,6 +142,15 @@ export const steps: Step[] = [
           "Haul for hire (for a fee or other pay), and",
           "Move passengers or federally regulated cargo, or arrange for it to move, in interstate commerce.",
         ],
+      },
+      {
+        heading: "Who doesn't need it",
+        bullets: [
+          "Private carriers, who haul their own cargo.",
+          "For-hire carriers that haul only exempt commodities (cargo that isn't federally regulated).",
+          "Carriers that stay entirely inside a federally designated commercial zone that's exempt from authority rules.",
+        ],
+        paragraphs: ["You may still need a USDOT number or authority from your state."],
       },
       {
         heading: "How to apply",
@@ -153,6 +180,12 @@ export const steps: Step[] = [
       { label: "FMCSA FAQ: What is operating authority and who needs it?", url: "https://www.fmcsa.dot.gov/registration/ask-fmcsa?keyword=&topic=22986" },
       { label: "FMCSA FAQ: Cost of operating authority", url: "https://www.fmcsa.dot.gov/faq/what-cost-obtaining-operating-authority-mcffmx-number" },
       { label: "FMCSA Registration Alerts", url: "https://www.fmcsa.dot.gov/registration/registration-alerts" },
+      { label: "FMCSA FAQ: What is the vetting process?", url: "https://www.fmcsa.dot.gov/registration/ask-fmcsa?page=7" },
+    ],
+    related: [
+      { label: "Set up your Motus account", url: "/start/motus-account" },
+      { label: "File your BOC-3 (process agent)", url: "/start/boc-3" },
+      { label: "BMC-91 insurance filing", url: "/start/insurance-filings" },
     ],
     lastVerified: VERIFIED,
   },
@@ -195,12 +228,25 @@ export const steps: Step[] = [
     slug: "insurance-filings",
     title: "Get your insurance filed",
     short: "Your insurance company files proof with FMCSA. You can't do it yourself.",
+    searchTitle: "BMC-91 and BMC-91X: Trucking Insurance Filing Explained",
+    searchDescription: "What the BMC-91 and BMC-91X are, who files them, how much coverage you need, and the 20-day deadline.",
     radio: "Call your agent the day you get your docket number. The clock starts ticking fast.",
     sections: [
       {
         heading: "How it works",
         paragraphs: [
           "You buy the policy. Then your insurance company files a form with FMCSA proving you're covered (usually BMC-91 or BMC-91X). FMCSA won't grant your authority until the right coverage is on file.",
+        ],
+      },
+      {
+        heading: "What is a BMC-91?",
+        paragraphs: [
+          "It's the form your insurance company sends FMCSA to prove you have liability coverage. You don't fill it out. FMCSA doesn't hand it out either: the insurance company has its own.",
+          "Either form can work. Ask your agent, \"Which one did you file, and on what date?\"",
+        ],
+        bullets: [
+          "BMC-91: one filing for the full amount of coverage you're required to have.",
+          "BMC-91X: can also show the full amount, or one company's share when two or more companies split the coverage. Then each company files its own.",
         ],
       },
       {
@@ -226,6 +272,18 @@ export const steps: Step[] = [
         ],
       },
       {
+        heading: "If your policy gets canceled",
+        paragraphs: [
+          "A filing generally can't be canceled until 30 days after the cancellation notice is sent to FMCSA. A replacement filing can end it sooner. Get new coverage filed before the old one ends, because your authority depends on having proof on file.",
+        ],
+      },
+      {
+        heading: "Do I have to file cargo insurance?",
+        paragraphs: [
+          "For regular freight, no. FMCSA doesn't require cargo insurance for property carriers. Household goods movers do need it. Many brokers still ask for cargo coverage before they'll work with you.",
+        ],
+      },
+      {
         heading: "Names must match",
         paragraphs: [
           "Your business name and address must match exactly everywhere: your state filings, your application and your insurance. Even small differences can delay your authority.",
@@ -235,6 +293,14 @@ export const steps: Step[] = [
     action: { label: "FMCSA insurance requirements chart", url: "https://www.fmcsa.dot.gov/registration/insurance-filing-requirements" },
     sources: [
       { label: "FMCSA: Insurance Filing Requirements", url: "https://www.fmcsa.dot.gov/registration/insurance-filing-requirements" },
+      { label: "49 CFR 387.311: what the certificates cover", url: "https://www.ecfr.gov/current/title-49/section-387.311" },
+      { label: "49 CFR 387.313: forms and cancellation notice", url: "https://www.ecfr.gov/current/title-49/section-387.313" },
+      { label: "FMCSA: Types of Operating Authority (cargo insurance)", url: "https://www.fmcsa.dot.gov/registration/types-operating-authority" },
+      { label: "FMCSA FAQ: Who provides the forms?", url: "https://www.fmcsa.dot.gov/registration/ask-fmcsa?page=6" },
+    ],
+    related: [
+      { label: "Get operating authority (MC number)", url: "/start/operating-authority" },
+      { label: "Which brokers work with new authority?", url: "/which-brokers" },
     ],
     lastVerified: VERIFIED,
   },

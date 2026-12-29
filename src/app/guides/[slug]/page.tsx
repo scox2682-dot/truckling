@@ -19,7 +19,7 @@ export const generateStaticParams = () => guides.filter((g) => !g.mergedInto).ma
 
 export async function generateMetadata({ params }: PageProps<"/guides/[slug]">): Promise<Metadata> {
   const g = getGuide((await params).slug);
-  return g ? { title: g.title, description: g.short } : {};
+  return g ? { title: g.searchTitle ?? g.title, description: g.short } : {};
 }
 
 export default async function GuidePage({ params }: PageProps<"/guides/[slug]">) {

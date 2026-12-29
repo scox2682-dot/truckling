@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: PageProps<"/start/[slug]">): 
   const { slug } = await params;
   const found = getStep(slug);
   if (!found) return {};
-  return { title: found.step.title, description: found.step.short };
+  return { title: found.step.searchTitle ?? found.step.title, description: found.step.searchDescription ?? found.step.short };
 }
 
 export default async function StepPage({ params }: PageProps<"/start/[slug]">) {
