@@ -296,3 +296,189 @@ legend { font-weight: 700; margin-bottom: 8px; }
 .btn-danger { background: var(--brick); }
 .btn-danger:hover { background: #9E3323; }
 .notice .btn { margin-top: 4px; }
+
+/* Home page: one clear way in */
+.start-hero { background: var(--sand); padding: 20px 0 36px; text-align: center; }
+.start-hero .container { display: grid; gap: 8px; justify-items: center; align-items: center; }
+.start-art img { height: 130px; width: auto; }
+.start-hero h1 { font-size: clamp(2.6rem, 11vw, 4.6rem); line-height: 0.98; text-transform: uppercase; margin-bottom: 14px; text-wrap: balance; }
+.start-btn { display: block; font-size: 1.25rem; padding: 17px 36px; max-width: 420px; margin: 0 auto; box-shadow: 0 5px 0 var(--orange-dark); }
+.start-btn:active { translate: 0 3px; box-shadow: 0 2px 0 var(--orange-dark); }
+.start-second { margin: 18px 0 6px; font-weight: 700; }
+.start-note { margin: 0; color: var(--muted); font-size: 0.85rem; }
+.start-questions { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 36px; }
+.start-questions a { display: block; background: var(--white); border-radius: 999px; padding: 11px 18px; font-weight: 600; text-decoration: none; box-shadow: var(--shadow); }
+.quiet-cards .task-card h2 { text-transform: uppercase; font-size: 1.7rem; }
+@media (min-width: 960px) { .quiet-cards { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 760px) {
+  .start-hero { padding: 56px 0; text-align: left; }
+  .start-hero .container { grid-template-columns: 1.5fr 1fr; gap: 32px; justify-items: start; }
+  .start-art { order: 2; justify-self: center; }
+  .start-art img { height: 260px; }
+  .start-btn { display: inline-block; margin: 0; }
+}
+/* "Will my truck work?" in the hotshot guide */
+.truck-headline { font-size: 1.3rem; font-weight: 800; color: var(--teal); margin-top: 16px; }
+.truck-list { padding-left: 1.2em; }
+.truck-list li { margin-bottom: 8px; }
+
+/* Build your rig (test page) */
+
+/* Truck customizer box */
+
+
+/* 2026 design: dark road-night page tops, tall headlines, sharp white panels */
+:root { --night: #0B2326; --line: #E3E0D8; --radius: 16px; --shadow: 0 1px 2px rgba(11, 35, 38, 0.06), 0 10px 28px rgba(11, 35, 38, 0.08); }
+body { background: #F6F5F1; }
+h1, h2, .brand-name { font-family: var(--font-tall), var(--font-nunito), sans-serif; font-weight: 800; }
+h1 { font-size: clamp(2.6rem, 9vw, 4.4rem); line-height: 0.98; text-transform: uppercase; text-wrap: balance; }
+h2 { font-size: clamp(1.8rem, 5vw, 2.5rem); line-height: 1.04; }
+.brand-name { font-size: 1.8rem; }
+.card { border: 1px solid var(--line); border-top: 4px solid var(--teal); }
+.btn { box-shadow: 0 4px 0 var(--orange-dark); }
+.btn:active { translate: 0 3px; box-shadow: 0 1px 0 var(--orange-dark); }
+.btn-ghost, .btn-ghost:active { box-shadow: none; translate: none; }
+.page-head, .start-hero { position: relative; color: var(--white); background: radial-gradient(90% 120% at 90% 0%, #157278 0, transparent 60%), linear-gradient(160deg, var(--night), var(--teal-dark)); }
+/* the dashed lane line under every page top */
+.page-head::after, .start-hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: repeating-linear-gradient(90deg, var(--amber) 0 34px, transparent 34px 58px); }
+.page-head { padding-top: 34px; padding-bottom: 40px; }
+.page-head h1, .start-hero h1, .page-head .verified, .page-head .eyebrow, .page-head .fine-muted, .start-hero .start-note { color: var(--white); }
+.page-head a:not(.btn), .start-hero a:not(.btn) { color: var(--white); }
+.page-head .verified, .page-head .fine-muted, .start-hero .start-note { opacity: 0.75; }
+.page-head .btn-ghost { border-color: var(--white); color: var(--white); }
+.start-questions a, .page-head .btn-ghost:hover { color: var(--teal); }
+.page-head .btn-ghost:hover { background: var(--white); }
+
+/* Home: the tools */
+.tool-grid { display: grid; gap: 20px; align-items: start; margin-bottom: 36px; }
+.tool-grid > * { min-width: 0; }
+.tool-side { display: grid; gap: 20px; }
+.lookup-mini h2 { margin-top: 0; }
+.lookup-mini div { display: flex; gap: 10px; }
+.lookup-mini input { flex: 1; min-width: 0; font: inherit; font-size: 1.2rem; font-weight: 700; padding: 10px 14px; border: 2px solid #c9bba0; border-radius: 12px; }
+@media (min-width: 900px) { .tool-grid { grid-template-columns: 1.35fr 1fr; } }
+
+/* Turbo: tap what you're seeing */
+.sign-chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 18px; }
+.sign-chips button { font: inherit; font-weight: 700; padding: 11px 18px; border-radius: 999px; border: 2px solid var(--teal); background: var(--white); color: var(--teal); cursor: pointer; }
+.sign-chips button[aria-pressed="true"] { background: var(--orange); border-color: var(--orange); color: var(--white); }
+.sign-cards .card { transition: transform 0.2s ease; }
+.sign-cards .card.on { border-color: var(--orange); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .page-head .container > *, .start-hero .container > *, .tool-grid > *, .sign-cards .card { animation: rise 0.55s ease both; }
+  .page-head .container > :nth-child(2), .start-hero .container > :nth-child(2), .tool-grid > :nth-child(2) { animation-delay: 0.09s; }
+  @keyframes rise { from { opacity: 0; translate: 0 16px; } to { opacity: 1; translate: 0 0; } }
+}
+
+.page-head p:not(.verified) { color: rgba(255, 255, 255, 0.9); }
+.page-head .verified { opacity: 1; color: var(--teal); }
+
+/* Home: the truck check is the top of the page */
+.start-hero { padding: 14px 0 28px; }
+.start-hero .container { display: block; }
+.quick-head { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.start-hero .quick-head h1 { font-size: clamp(2.3rem, 9vw, 3.8rem); margin: 0; }
+.quick-lede { font-size: 0.95rem; margin: 6px 0 12px; opacity: 0.92; }
+.start-hero .start-note { margin: 14px 0 0; }
+.quick { display: grid; gap: 12px; text-align: left; }
+.quick > * { min-width: 0; }
+.truck-art { margin: 0; background: linear-gradient(#DCEBEA, #F4E4C9 78%, #8C8578 78%); border-radius: 16px; padding: 8px 8px 2px; }
+.truck-art svg { display: block; width: 100%; max-height: 190px; }
+.truck-art figcaption { font-size: 0.75rem; text-align: center; color: var(--charcoal); }
+.quick-panel { background: var(--white); color: var(--charcoal); border-radius: 18px; padding: 14px; }
+.quick-numbers { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.quick-numbers label { display: grid; gap: 4px; font-weight: 700; font-size: 0.9rem; min-width: 0; }
+.quick-numbers input { width: 100%; font: inherit; font-size: 1.4rem; font-weight: 800; padding: 10px; border: 2px solid #c9bba0; border-radius: 12px; }
+.quick-numbers input:disabled { background: #eee; }
+.quick-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.quick-tap { font: inherit; font-weight: 700; padding: 10px 16px; border-radius: 999px; border: 2px solid var(--teal); background: var(--white); color: var(--teal); cursor: pointer; }
+.quick-tap[aria-pressed="true"] { background: var(--teal); color: var(--white); }
+.quick-tap.big { flex: 1 1 30%; padding: 14px 10px; font-size: 1.05rem; }
+.quick-help { font-size: 0.8rem; color: var(--muted); margin: 8px 0 0; }
+.quick-ask { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 12px; }
+.quick-ask p { font-weight: 800; margin: 0; }
+.quick-panel .truck-headline { margin: 14px 0 6px; }
+.quick-panel a:not(.btn) { color: var(--teal); }
+.quick-panel .btn { display: block; text-align: center; font-size: 1.2rem; padding: 15px; margin-top: 12px; }
+@media (min-width: 800px) {
+  .quick { grid-template-columns: 1fr 1fr; align-items: start; gap: 20px; }
+  .quick .truck-art { grid-column: 2; grid-row: 1; position: sticky; top: 90px; }
+  .quick .quick-panel { grid-column: 1; grid-row: 1; }
+  .quick .truck-art svg { max-height: 260px; }
+  .quick-head, .quick-lede, .start-hero .start-note { justify-content: flex-start; text-align: left; }
+}
+@media (max-width: 639px) { .chat-open > span { display: none; } .chat-open { padding: 4px; } }
+@media (min-width: 960px) { .tool-grid { grid-template-columns: 1fr 1fr; } }
+@media (prefers-reduced-motion: no-preference) {
+  .truck-art .trailer { animation: hitch 0.6s ease both; }
+  .quick-ask, .quick-answer { animation: rise 0.35s ease both; }
+  @keyframes hitch { from { opacity: 0; translate: 40px 0; } to { opacity: 1; translate: 0 0; } }
+}
+
+.truck-art { background: linear-gradient(#DCEBEA, #F4E4C9 80%, #8C8578 80%); padding: 6px 6px 2px; }
+.truck-stage { position: relative; aspect-ratio: 2 / 1; }
+.truck-stage img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.truck-live { position: absolute; inset: 0; pointer-events: none; }
+.truck-live:has(canvas) { pointer-events: auto; }
+.truck-live canvas { display: block; }
+.truck-spin { position: absolute; right: 4px; top: 4px; font: inherit; font-weight: 800; font-size: 0.85rem; padding: 7px 14px; border-radius: 999px; border: 0; background: var(--night); color: var(--white); cursor: pointer; }
+.quick-result:empty { display: none; }
+.quick-result [role="status"] > :first-child, .quick-result .truck-headline { margin-top: 0; }
+@media (min-width: 800px) {
+  .quick .quick-panel:not(.quick-result) { grid-column: 1; grid-row: 1 / span 2; }
+  .quick .truck-art { position: static; }
+  .quick .quick-result { grid-column: 2; grid-row: 2; }
+}
+.truck-art { background: linear-gradient(#DCEBEA, #F4E4C9 64%, #8C8578 64%); }
+@media (min-width: 800px) {
+  .quick .quick-panel:not(.quick-result) { grid-row: 1; }
+  .quick .quick-result { grid-column: 1 / -1; grid-row: 2; }
+}
+
+.truck-art figcaption { color: var(--white); background: var(--night); width: fit-content; margin: 2px auto 4px; padding: 2px 12px; border-radius: 999px; }
+
+.truck-art.photo { background: var(--night); padding: 0 0 2px; overflow: hidden; }
+.truck-art.photo .truck-stage { aspect-ratio: 16 / 9; }
+
+/* ---- the new look on the rest of the pages ---- */
+.page-body h2::before { content: ""; display: block; width: 46px; height: 5px; margin-bottom: 8px; background: repeating-linear-gradient(90deg, var(--amber) 0 18px, transparent 18px 28px); }
+.page-body .card h2::before { content: none; }
+/* yes / no choices are big tap buttons, like the home page */
+label:has(> input[type="radio"]) { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 8px 18px; margin: 0 8px 8px 0; border: 2px solid var(--teal); border-radius: 999px; background: var(--white); color: var(--teal); font-weight: 700; cursor: pointer; }
+label:has(> input[type="radio"]:checked) { background: var(--teal); color: var(--white); }
+label:has(> input[type="radio"]:focus-visible) { outline: 3px solid var(--orange); outline-offset: 2px; }
+label > input[type="radio"] { position: absolute; opacity: 0; width: 1px; height: 1px; }
+label:has(> input[type="radio"]) { position: relative; }
+.step-link { transition: translate 0.15s, box-shadow 0.15s; }
+.step-link:hover { translate: 0 -2px; box-shadow: 0 10px 24px rgb(0 0 0 / 0.12); }
+.step-list { max-width: none; }
+@media (min-width: 800px) { .step-list { grid-template-columns: repeat(2, 1fr); gap: 14px; } .step-list > li > .step-link { height: 100%; } }
+/* the monthly email box is a dark band */
+.first-year { max-width: none; background: linear-gradient(160deg, var(--night), var(--teal-dark)); color: var(--white); border-top-color: var(--amber); }
+.first-year h2, .first-year h3, .first-year p, .first-year label { color: var(--white); }
+.first-year a { color: var(--white); }
+.tool-tiles { list-style: none; margin: 24px 0; padding: 0; display: grid; gap: 16px; }
+@media (min-width: 700px) { .tool-tiles { grid-template-columns: repeat(2, 1fr); } }
+.tool-tiles a { display: block; height: 100%; padding: 24px 22px; border-radius: var(--radius); background: var(--white); border: 1px solid var(--line); border-top: 5px solid var(--teal); box-shadow: var(--shadow); text-decoration: none; color: var(--muted); transition: translate 0.15s; }
+.tool-tiles a:hover { translate: 0 -3px; }
+.tool-tiles strong { display: block; margin-bottom: 6px; font-family: var(--font-tall); font-size: 1.7rem; line-height: 1.1; text-transform: uppercase; color: var(--teal); }
+.tool-tiles em { display: inline-block; margin-top: 14px; font-style: normal; font-weight: 700; color: var(--orange-dark); }
+.tool-tiles li:first-child a { background: linear-gradient(160deg, var(--night), var(--teal-dark)); border-top-color: var(--amber); color: var(--white); }
+.tool-tiles li:first-child strong, .tool-tiles li:first-child em { color: var(--white); }
+.sign-hint { display: none; }
+@media (max-width: 639px) {
+  .sign-cards.none-picked { display: none; }
+  .sign-hint { display: block; color: var(--muted); }
+}
+
+.guide-check { margin: 24px 0; padding: 18px 14px; border-radius: 20px; background: linear-gradient(160deg, var(--night), var(--teal-dark)); }
+.page-body .guide-check h2 { color: var(--white); margin: 0 0 12px; }
+.page-body .guide-check h2::before { content: none; }
+.quick.plain { grid-template-columns: minmax(0, 1fr); }
+.quick.plain .quick-panel:not(.quick-result), .quick.plain .quick-result { grid-column: 1; grid-row: auto; }
+.quick.plain .quick-result [role="status"]:empty { display: none; }
+/* On phones Ask sits in the empty corner of the top bar, so it never covers the page. */
+@media (max-width: 639px) { .chat { top: 6px; right: 12px; bottom: auto; } .chat .chat-open { padding: 2px; } .chat .chat-open img { width: 34px; height: 34px; } }
+/* On computers the footer leaves room under its links for the button. */
+@media (min-width: 640px) { .site-footer { padding-bottom: 92px; } }

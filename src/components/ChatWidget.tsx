@@ -91,7 +91,7 @@ export default function ChatWidget({ starters, disclaimer, maxLength, avatar }: 
         </div>
       )}
       {!open && (
-        <button ref={opener} type="button" className="chat-open" onClick={() => setOpen(true)} aria-haspopup="dialog">
+        <button ref={opener} type="button" className="chat-open" aria-label="Ask the Dispatcher" onClick={() => setOpen(true)} aria-haspopup="dialog">
           {avatar}
           <span>Ask the Dispatcher</span>
         </button>

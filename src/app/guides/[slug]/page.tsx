@@ -8,6 +8,7 @@ import IndependenceNotice from "@/components/IndependenceNotice";
 import JsonLd from "@/components/JsonLd";
 import Mascot from "@/components/Mascot";
 import Sections from "@/components/Sections";
+import QuickCheck from "@/components/QuickCheck";
 import VideoPlayer from "@/components/VideoPlayer";
 import { getGuide, guides, guideVideo } from "@/content/guides";
 import { articleData, videoData } from "@/lib/seo";
@@ -48,6 +49,13 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
             </section>
           )}
           <IndependenceNotice />
+          {/* The hotshot guide opens with its tool; the full text follows. */}
+          {g.slug === "hotshot-trucking" && (
+            <section className="guide-check" aria-labelledby="guide-check-title">
+              <h2 id="guide-check-title">Will my truck work?</h2>
+              <QuickCheck />
+            </section>
+          )}
           <div className="radio">
             <Mascot pose="wink" size={72} decorative />
             <p>{g.radio}</p>

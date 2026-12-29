@@ -3,21 +3,17 @@ import Link from "next/link";
 import FirstYearSignup from "@/components/FirstYearSignup";
 import JsonLd from "@/components/JsonLd";
 import Mascot from "@/components/Mascot";
+import CountedLink from "@/components/CountedLink";
+import QuickCheck from "@/components/QuickCheck";
 import VideoSlot from "@/components/VideoSlot";
 import { homeData } from "@/lib/seo";
 
 // Google Search Console's ownership tag. Shows up only when the code is set.
 export const metadata: Metadata = { verification: { google: process.env.GOOGLE_SITE_VERIFICATION || undefined } };
 
-// Four cards, one for each reason people come. Each has one main button and two quick links.
+// The top of the page sends new truckers to the checklist. These cards cover the other reasons people come.
 // Every other question is on /guides (content/questions.ts).
 const cards: { id: string; title: string; main: [string, string]; links: [string, string][]; note?: string }[] = [
-  {
-    id: "starting",
-    title: "I'm just starting",
-    main: ["Follow the checklist", "/start"],
-    links: [["Do I need a USDOT number?", "/start/do-i-need-a-usdot-number"], ["Which brokers will take me?", "/which-brokers"]],
-  },
   {
     id: "running",
     title: "I'm already running",
@@ -43,24 +39,43 @@ export default function Home() {
   return (
     <>
       <JsonLd data={homeData} />
-      <section className="hero">
+      <section className="start-hero">
         <div className="container">
-          <div>
-            <h1>What do you need to do?</h1>
-            <p className="hero-lede">Free help for truckers. Pick one.</p>
+          <div className="quick-head">
+            <Mascot pose="badge" size={56} decorative />
+            <h1>Will your truck work?</h1>
           </div>
-          <div className="hero-art">
-            <Mascot pose="badgeTruck" size={180} />
-          </div>
+          <p className="quick-lede">
+            Start your trucking company, one step at a time. No truck yet? <CountedLink event="home_checklist" href="/start">Start my checklist</CountedLink>
+          </p>
+          <QuickCheck home />
+          <p className="start-note">
+            Independent, not the government. <CountedLink event="home_due_dates" href="/tracker">Already running? See my due dates</CountedLink>
+          </p>
         </div>
       </section>
 
       <section className="section">
-        <div className="container task-cards">
+        <ul className="container start-questions">
+          <li><Link href="/start/do-i-need-a-usdot-number">Do I need a USDOT number?</Link></li>
+          <li><Link href="/which-brokers">Which brokers will take me?</Link></li>
+        </ul>
+        <div className="container tool-grid">
+            <form className="card lookup-mini" action="/lookup">
+              <h2>Look up a company</h2>
+              <p>Type a USDOT number to see the public record.</p>
+              <div>
+                <input name="q" inputMode="numeric" maxLength={30} autoComplete="off" required aria-label="USDOT number" placeholder="USDOT number" />
+                <input type="hidden" name="type" value="dot" />
+                <button className="btn" type="submit">Look it up</button>
+              </div>
+            </form>
+        </div>
+        <div className="container task-cards quiet-cards">
           {cards.map((c) => (
             <section key={c.id} id={c.id} className="task-card" aria-labelledby={`${c.id}-title`}>
               <h2 id={`${c.id}-title`}>{c.title}</h2>
-              <Link href={c.main[1]} className="btn">{c.main[0]}</Link>
+              {c.id === "running" ? <CountedLink event="home_due_dates" href={c.main[1]} className="btn btn-ghost">{c.main[0]}</CountedLink> : <Link href={c.main[1]} className="btn btn-ghost">{c.main[0]}</Link>}
               <ul>
                 {c.links.map(([label, href]) => <li key={href}><Link href={href}>{label}</Link></li>)}
               </ul>

@@ -3,6 +3,7 @@ import AdSlot from "@/components/AdSlot";
 import JsonLd from "@/components/JsonLd";
 import Mascot from "@/components/Mascot";
 import MelangeQuoteButton from "@/components/MelangeQuoteButton";
+import SignPicker from "@/components/SignPicker";
 import VideoSlot from "@/components/VideoSlot";
 import { causes, lastVerified, options, signs, sources } from "@/content/turbo";
 import { getGuide } from "@/content/guides";
@@ -41,18 +42,9 @@ export default function TurboHealth() {
           </p>
 
           <h2>Five signs to watch for</h2>
-          <p>Here&apos;s the catch: other parts can cause every one of these. Check the cheap stuff first.</p>
+          <p>Tap what you&apos;re seeing. Other parts can cause every one of these, so check the cheap stuff first.</p>
         </div>
-        <div className="cards">
-          {signs.map((s) => (
-            <div className="card" key={s.title}>
-              <h3>{s.title}</h3>
-              <p>{s.notice}</p>
-              <p className="check-first">Check first</p>
-              <ul>{s.checkFirst.map((c) => <li key={c}>{c}</li>)}</ul>
-            </div>
-          ))}
-        </div>
+        <SignPicker signs={signs} />
 
         <VideoSlot placement="turbo" />
         <AdSlot placement="article" />

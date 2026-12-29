@@ -252,3 +252,14 @@ Re-checked against the live pages on December 19, 2026. fmcsa.dot.gov's copy of 
 ## Recheck, December 23, 2026: UCR and IFTA (no changes needed)
 - UCR fees, deadline, who must register, which vehicles count, non-participating states and help line: match plan.ucr.gov (fee brackets, do I need to register, FAQ, participating states, December 2026 Dispatch). The Federal Register notice did not load this time.
 - IFTA qualified vehicle, members, due dates, records, renewal and grace period, penalty, recreational vehicle exclusion: match iftach.org (Carrier Information, 2027 Renewal Grace Period memo, Procedures Manual, Articles of Agreement). Arizona's fees were not rechecked (azdot.gov refused the page).
+
+## "Will my truck work?" tool (hotshot guide), checked December 28, 2026
+- CDL groups A and B, and hazmat placards at any weight: eCFR 49 CFR 383.5 and 383.91.
+- 10,001 pounds in interstate commerce, or placarded hazmat: 49 CFR 390.5 and FMCSA "Do I need a USDOT number?". Inspection of each unit: 396.17. Medical certificate: 391.41. Marking: 390.21. Records of duty status: 395.8.
+- Operating authority for hire, with exempt commodities: FMCSA "What is operating authority and who needs it?".
+- $300,000 and $750,000 minimums: 49 CFR 387.303 tables.
+- IFTA qualified motor vehicle: iftach.org Carrier Information.
+- UCR: follows the UCR guide's checked facts. Own goods under 10,001 pounds shown as "Likely no".
+
+## Recheck, December 28, 2026: UCR (no changes needed)
+- Fees, dates, who registers, vehicles, base states and help line match plan.ucr.gov, ucr.gov and the Federal Register final rule (91 FR 56063).
