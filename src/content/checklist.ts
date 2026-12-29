@@ -111,6 +111,7 @@ export const steps: Step[] = [
       { label: "FMCSA Registration Alerts", url: "https://www.fmcsa.dot.gov/registration/registration-alerts" },
       { label: "FMCSA Motus Resources Hub", url: "https://www.fmcsa.dot.gov/registration/resources-hub" },
     ],
+    related: [{ label: "Motus, step by step", url: "/guides/motus-step-by-step" }],
     lastVerified: VERIFIED,
   },
   {

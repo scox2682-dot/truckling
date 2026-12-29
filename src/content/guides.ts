@@ -769,6 +769,7 @@ export const guides: Guide[] = [
     slug: "motus-step-by-step",
     title: "Motus: FMCSA's new registration system, step by step",
     short: "What to have ready, how to sign in, and how to claim a number you already have.",
+    searchTitle: "Motus Login and Registration: Step-by-Step Guide",
     radio: "Phone charged? License in your hand? Good. That's most of it.",
     sections: [
       {
