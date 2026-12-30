@@ -16,6 +16,11 @@ export const LINKS = [
   { path: "youtube", source: "youtube", medium: "bio" },
   { path: "facebook", source: "facebook", medium: "bio" },
   { path: "turbo", source: "video", medium: "turbo", to: "/turbo-health" },
+  // One per video, so we can tell which videos bring people. To add one, add a line. To point one somewhere else, change "to".
+  { path: "trailer", source: "video", medium: "trailer", to: "/guides/hotshot-trucking" }, // long video 1
+  { path: "authority", source: "video", medium: "authority", to: "/start/operating-authority" }, // long video 2
+  { path: "lease", source: "video", medium: "lease", to: "/guides/hotshot-trucking" }, // long video 3, until it has its own guide
+  { path: "truck", source: "video", medium: "truck", to: "/" }, // "Will your truck work?" demo
 ] as const;
 
 export const linkRedirects = () =>
