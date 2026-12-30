@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description: "What Truckling collects, why, and what we never ask for.",
 };
 
-const LAST_UPDATED = "December 23, 2026";
+const LAST_UPDATED = "December 30, 2026";
 
 export default function Privacy() {
   return (
@@ -118,7 +118,7 @@ export default function Privacy() {
         <p>
           There&apos;s a limit of 10 questions a day. To count them, we keep a scrambled version of your internet
           address for one day. It isn&apos;t linked to your questions. The feedback and email signup forms
-          have daily limits that work the same way.
+          have daily limits that work the same way, and so do the company lookup and our usage tally.
         </p>
         {process.env.CHAT_AI === "on" && (
           <p>

@@ -1,8 +1,12 @@
 import type { NextRequest } from "next/server";
 import { lookupCarrier, quickCarrier } from "@/lib/carrier/lookup";
 import { parseQuery } from "@/lib/carrier/normalize";
+import { underDailyLimit } from "@/lib/limit";
 
 export const maxDuration = 60; // FMCSA's big census file is slow
+
+// Per visitor per day. One search makes two requests, and answers served from the shared cache never get here.
+const DAILY_LIMIT = 120;
 
 const reply = (body: object, status: number, cache: string) =>
   Response.json(body, { status, headers: { "Cache-Control": cache } });
@@ -16,6 +20,11 @@ export async function GET(req: NextRequest) {
       400,
       "no-store",
     );
+  }
+
+  // If the counter can't be reached, the lookup still works.
+  if (!(await underDailyLimit(req, "lookup", DAILY_LIMIT).catch(() => true))) {
+    return reply({ ok: false, error: "That's a lot of lookups for one day. Please come back tomorrow." }, 429, "no-store");
   }
 
   // The page asks for this and the full answer together, and shows this one while it waits.

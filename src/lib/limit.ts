@@ -16,7 +16,7 @@ export async function underDailyCap(name: string, limit: number): Promise<boolea
  * Counts one visitor's uses of something today, and says whether they're still within the limit.
  * Their address is scrambled with a secret, and the count is gone in a day.
  */
-export async function underDailyLimit(req: Request, what: "chat" | "feedback" | "signup" | "unsubscribe" | "quote", limit: number): Promise<boolean> {
+export async function underDailyLimit(req: Request, what: "chat" | "feedback" | "signup" | "unsubscribe" | "quote" | "lookup" | "count", limit: number): Promise<boolean> {
   const cfg = redisConfig();
   if (!cfg) return true;
   const ip = req.headers.get("x-real-ip") ?? "unknown";
