@@ -10,17 +10,19 @@ const merged = guides.filter((g) => g.mergedInto).map((g) => ({ source: `/guides
 // each visit. Anything new that loads from another site (ads, a chat tool, an embed) has to be added here.
 const dev = process.env.NODE_ENV === "development";
 const signIn = "https://clerk.trucklinghq.com" + (dev ? " https://*.clerk.accounts.dev" : "");
+// The sign-in service loads its own bot check from here.
+const signInCheck = "https://*.protect.clerk.com";
 const google = "https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com";
 const contentPolicy = [
   "default-src 'self'",
   // wasm: unpacks the 3D truck
-  `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'${dev ? " 'unsafe-eval'" : ""} https://*.googletagmanager.com ${signIn} https://challenges.cloudflare.com`,
+  `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'${dev ? " 'unsafe-eval'" : ""} https://*.googletagmanager.com ${signIn} ${signInCheck} https://challenges.cloudflare.com`,
   "style-src 'self' 'unsafe-inline'",
   `img-src 'self' data: blob: https://img.clerk.com ${google}`,
   "font-src 'self' data:",
-  `connect-src 'self' data: blob: ${google} ${signIn} https://clerk-telemetry.com${dev ? " ws:" : ""}`,
+  `connect-src 'self' data: blob: ${google} ${signIn} ${signInCheck} https://clerk-telemetry.com${dev ? " ws:" : ""}`,
   "worker-src 'self' blob:",
-  "frame-src https://www.youtube-nocookie.com https://challenges.cloudflare.com",
+  "frame-src https://www.youtube-nocookie.com https://challenges.cloudflare.com https://*.protect.clerk.com",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
