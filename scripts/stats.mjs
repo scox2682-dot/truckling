@@ -18,6 +18,8 @@ console.log("Left a list, last 30 days: updates " + (totals.news_left ?? 0) + ",
 const visits = (await redis(["HGETALL", "truckling:email-visits"])) ?? [];
 console.log("Visits from each email: " + JSON.stringify(Object.fromEntries(visits.flatMap((v, i) => (i % 2 ? [] : [[v, Number(visits[i + 1])]])))));
 const social = (await redis(["HGETALL", "truckling:social-visits"])) ?? [];
+const ai = (await redis(["HGETALL", "truckling:ai-visits"])) ?? [];
+console.log("Visits from AI apps: " + JSON.stringify(Object.fromEntries(ai.flatMap((v, i) => (i % 2 ? [] : [[v, Number(ai[i + 1])]])))));
 console.log("Visits from social links: " + JSON.stringify(Object.fromEntries(social.flatMap((v, i) => (i % 2 ? [] : [[v, Number(social[i + 1])]])))));
 const check = JSON.parse((await redis(["GET", "truckling:form-check"])) ?? "null");
 console.log("Daily form test: " + (check ? JSON.stringify(check) : "hasn't run yet"));

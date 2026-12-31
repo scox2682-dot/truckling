@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description: "What Truckling collects, why, and what we never ask for.",
 };
 
-const LAST_UPDATED = "December 30, 2026";
+const LAST_UPDATED = "December 31, 2026";
 
 export default function Privacy() {
   return (
@@ -71,7 +71,7 @@ export default function Privacy() {
             and without tracking you across other sites. Links we share can carry a tag, like which email or post it was in, so
             we can count visits from each one. The tag never says who you are. For our own emails, we keep a
             total of visits for each email, and for each of the short links on our social accounts and in our videos. We also keep a plain tally of how often each tool gets used,
-            never who used it or what they typed. When someone leaves an email list, we add one to a daily count and keep no address.
+            never who used it or what they typed. If you arrive from an AI app like ChatGPT, we add one to that app&apos;s total. When someone leaves an email list, we add one to a daily count and keep no address.
           </li>
           {GA_ID && (
             <li>
